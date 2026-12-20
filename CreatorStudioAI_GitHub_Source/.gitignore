@@ -1,6 +1,25 @@
 __pycache__/
+*.py[cod]
 .venv/
+video_env/
+vision_env/
 node_modules/
 dist/
 .env
+.env.*
 *.log
+*.tmp
+.DS_Store
+
+# User media and generated deliverables
+/media/
+/01_RAW_DATA/
+/03_EDITED_VIDEOS/
+/04_SHORTS/
+/05_ASSETS/
+/06_SUBTITLES/
+/07_THUMBNAILS/
+/08_ARCHIVE/
+
+# Large local model weights are stored locally, not in source control
+*.onnx
