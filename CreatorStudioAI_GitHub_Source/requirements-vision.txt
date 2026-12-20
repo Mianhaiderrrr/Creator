@@ -1,0 +1,5 @@
+# Optional local Florence-2 ONNX environment (CPU)
+numpy==1.26.4
+onnxruntime==1.19.2
+transformers==4.45.2
+Pillow==11.1.0

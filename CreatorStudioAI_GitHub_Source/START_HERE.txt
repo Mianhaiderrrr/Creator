@@ -1,6 +1,12 @@
-1. Extract this ZIP into C:\CreatorStudioAI.
-2. Open PowerShell in that folder.
+CreatorStudio AI — Start Here
+
+1. Extract the contents of this project folder into C:\CreatorStudioAI (merge with your existing project; make a backup first).
+2. Open PowerShell in C:\CreatorStudioAI.
 3. Run: Set-ExecutionPolicy -Scope Process Bypass
 4. Run: .\install.ps1
 5. Run: .\verify.ps1
-6. Read CLAUDE.md and use the Phase 1 prompt in README.md.
+6. Start the app with: .\run.ps1
+7. Read README.md for module layout, tests, optional Florence-2 setup and known limitations.
+
+Do not delete your existing media, project history, backups, or local model weights while merging.
+The Florence-2 ONNX weights are not part of the Git source archive and must remain in models\florence2.

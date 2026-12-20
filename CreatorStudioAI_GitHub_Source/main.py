@@ -3221,8 +3221,8 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
 @app.post("/jobs/{job_id}/premiere-export")
 def export_premiere_xml(job_id: str, request: PremiereExportRequest):
 
-    with jobs_lock:
-        job = jobs.get(job_id)
+    # Restore completed jobs from their saved project files after a backend restart.
+    job = get_or_restore_job(job_id)
 
     if not job:
         raise HTTPException(status_code=404, detail="Transcription job not found")

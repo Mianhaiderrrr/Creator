@@ -79,6 +79,32 @@ def pick_fps(fps):
     return 60 if fps > 45 else 30
 
 
+def output_dimensions(src_w, src_h, want_height=None, max_dimension=1080):
+    """Return even-pixel output dimensions without changing the source aspect ratio.
+
+    Explicit height wins. Otherwise, cap portrait width or landscape height at
+    1080 pixels without upscaling either source dimension.
+    """
+    src_w = max(2, int(src_w))
+    src_h = max(2, int(src_h))
+    ratio = src_w / src_h
+
+    def even(value):
+        return max(2, int(round(float(value) / 2.0) * 2))
+
+    if want_height:
+        height = even(want_height)
+        width = even(height * ratio)
+    elif ratio < 1.0:
+        width = even(min(src_w, max_dimension))
+        height = even(width / ratio)
+    else:
+        height = even(min(src_h, max_dimension))
+        width = even(height * ratio)
+
+    return width, height
+
+
 def out_height(src_h, want=None):
     if want:
         return int(want)
@@ -115,12 +141,20 @@ def build_page(work, style_id, story="story.js", out="page.html", skill_url="/sk
     """Write the preview/render page for this project."""
     meta = style_meta(style_id)
     tpl = open(os.path.join(SKILL_DIR, "engine", "page.html"), encoding="utf-8").read()
+    footage_path = os.path.join(work, footage)
+    footage_info = probe(footage_path)
+    canvas_width, canvas_height = output_dimensions(
+        footage_info["width"], footage_info["height"]
+    )
     html = (tpl.replace("{{TITLE}}", f"{meta['title']} edit")
                .replace("{{SKILL}}", skill_url)
                .replace("{{STYLE}}", style_id)
                .replace("{{STORY}}", story)
                .replace("{{FONTS}}", json.dumps(meta["fonts"]))
-               .replace("{{FOOTAGE}}", json.dumps(footage)))
+               .replace("{{FOOTAGE}}", json.dumps(footage))
+               .replace("{{ASPECT_RATIO}}", f"{footage_info['width']} / {footage_info['height']}")
+               .replace("{{CANVAS_WIDTH}}", str(canvas_width))
+               .replace("{{CANVAS_HEIGHT}}", str(canvas_height)))
     open(os.path.join(work, out), "w", encoding="utf-8").write(html)
     return os.path.join(work, out)
 
