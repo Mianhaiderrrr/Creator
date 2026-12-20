@@ -25,9 +25,16 @@
       <div class="detail" id="projectPath"></div>
       <div class="detail" id="sequenceName"></div>
       <div class="detail" id="premiereVersion"></div>
+      <p id="projectSafety" class="safety-note">Connect to inspect the project save location.</p>
+    </section>
+    <section class="action-card">
+      <div class="section-label">MEDIA INTAKE</div>
+      <p class="action-copy">Import source media into the Premiere Project panel. This does not add clips to a sequence or timeline.</p>
+      <button id="importButton" class="secondary" disabled>Import Media to Project</button>
+      <p id="importMessage" class="action-message">Connect to Premiere first. Save a working copy before importing.</p>
     </section>
     <footer>
-      <span>Local-first</span><span>•</span><span>No timeline changes in this test</span>
+      <span>Local-first</span><span>•</span><span>Timeline remains untouched</span>
     </footer>
   </main>
   <script src="cep_bridge.js"></script>
