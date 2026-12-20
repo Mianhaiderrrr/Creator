@@ -41,7 +41,7 @@ The CEP file-origin is allowed by the local CORS middleware as `null`; the backe
 
 The host adapter uses the Premiere Pro 23.x ExtendScript object model:
 
-- `ProjectItem.createSubClip()` to create a separate subclip for each kept source range.
+- `ProjectItem.createSubClip()` to create a separate subclip for each kept source range. The call follows Adobe's PProPanel sample flag order: `hasHardBoundaries, takeVideo, takeAudio`, so video-only source files retain their picture stream.
 - `Project.createNewSequenceFromClips()` to build a new sequence from those subclips.
 - `Project.openSequence()` to open the newly created timeline.
 - `Project.save()` to save the working project.

@@ -15,19 +15,31 @@ foreach ($path in @($mainPath, $panelPath, $hostPath, $manifestPath)) {
     }
 }
 
+# Avoid passing Python source code through PowerShell's native-command
+# argument parser; it can strip quotes from embedded string literals.
 $python = Get-Command python -ErrorAction Stop
-$pythonCheck = 'import ast; from pathlib import Path; ast.parse(Path(r"' + $mainPath + '").read_text(encoding="utf-8-sig")); print("Backend Python syntax: PASS")'
-& $python.Source -c $pythonCheck
+& $python.Source -m py_compile $mainPath
 if ($LASTEXITCODE -ne 0) { throw "Backend Python syntax check failed." }
+Write-Host "Backend Python syntax: PASS" -ForegroundColor Green
 
 $node = Get-Command node -ErrorAction Stop
 & $node.Source --check $panelPath
 if ($LASTEXITCODE -ne 0) { throw "CEP panel JavaScript syntax check failed." }
 Write-Host "CEP panel JavaScript syntax: PASS" -ForegroundColor Green
 
-$hostCheck = 'const fs=require("fs"); new Function(fs.readFileSync(process.argv[1],"utf8")); console.log("ExtendScript host syntax: PASS");'
-& $node.Source -e $hostCheck $hostPath
-if ($LASTEXITCODE -ne 0) { throw "ExtendScript host syntax check failed." }
+# Node does not accept the .jsx extension for --check in all versions.
+# Copying it to a temporary .js path lets Node parse the same source safely.
+$tempHostPath = Join-Path $env:TEMP ("CreatorStudioAI-host-check-" + [guid]::NewGuid().ToString("N") + ".js")
+try {
+    Copy-Item -LiteralPath $hostPath -Destination $tempHostPath -Force
+    & $node.Source --check $tempHostPath
+    if ($LASTEXITCODE -ne 0) { throw "ExtendScript host syntax check failed." }
+    Write-Host "ExtendScript host syntax: PASS" -ForegroundColor Green
+} finally {
+    if (Test-Path -LiteralPath $tempHostPath) {
+        Remove-Item -LiteralPath $tempHostPath -Force
+    }
+}
 
 try {
     [xml]$manifest = Get-Content -LiteralPath $manifestPath -Raw
@@ -52,4 +64,4 @@ foreach ($marker in @(
 Write-Host "Premiere backend bridge routes and local CORS: PASS" -ForegroundColor Green
 
 Write-Host ""
-Write-Host "All local static checks passed. Restart the FastAPI backend and Premiere Pro to load the updated bridge." -ForegroundColor Cyan
+Write-Host "All static checks passed. This does not replace a live Premiere timeline test." -ForegroundColor Cyan
