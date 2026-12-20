@@ -1,0 +1,662 @@
+[
+  {
+    "image": "neutral_frame_013.jpg",
+    "candidate": "frame_013",
+    "method": "neutral",
+    "caption": "A computer generated image of a forest scene.",
+    "seconds": 4.896,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_017.jpg",
+    "candidate": "frame_017",
+    "method": "neutral",
+    "caption": "A cartoon of a snail on a log in a forest.",
+    "seconds": 5.146,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_073.jpg",
+    "candidate": "frame_073",
+    "method": "neutral",
+    "caption": "A cartoon of a man and a woman with a flag.",
+    "seconds": 4.986,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_077.jpg",
+    "candidate": "frame_077",
+    "method": "neutral",
+    "caption": "A cartoon character with a little girl sitting in a chair.",
+    "seconds": 5.274,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_133.jpg",
+    "candidate": "frame_133",
+    "method": "neutral",
+    "caption": "A cartoon character with big eyes and long hair.",
+    "seconds": 5.087,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_137.jpg",
+    "candidate": "frame_137",
+    "method": "neutral",
+    "caption": "A computer generated image of a pink bird sitting on top of a field.",
+    "seconds": 5.363,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_193.jpg",
+    "candidate": "frame_193",
+    "method": "neutral",
+    "caption": "A cartoon of a man and two women with hats.",
+    "seconds": 4.844,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_197.jpg",
+    "candidate": "frame_197",
+    "method": "neutral",
+    "caption": "A cartoon of a man and a woman with different colored hair.",
+    "seconds": 5.134,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_253.jpg",
+    "candidate": "frame_253",
+    "method": "neutral",
+    "caption": "A cartoon character sleeping on a couch with a book.",
+    "seconds": 4.475,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_257.jpg",
+    "candidate": "frame_257",
+    "method": "neutral",
+    "caption": "A cartoon character sitting on a rock with a blue outfit.",
+    "seconds": 4.505,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_313.jpg",
+    "candidate": "frame_313",
+    "method": "neutral",
+    "caption": "A cartoon character with yellow eyes and a green mouth.",
+    "seconds": 4.861,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_317.jpg",
+    "candidate": "frame_317",
+    "method": "neutral",
+    "caption": "A person in a blue shirt is playing a video game.",
+    "seconds": 5.737,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_373.jpg",
+    "candidate": "frame_373",
+    "method": "neutral",
+    "caption": "A computer screen showing a picture of a spider web.",
+    "seconds": 4.943,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_377.jpg",
+    "candidate": "frame_377",
+    "method": "neutral",
+    "caption": "A cartoon of a man with a weird face.",
+    "seconds": 4.984,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_433.jpg",
+    "candidate": "frame_433",
+    "method": "neutral",
+    "caption": "A doll with black hair holding a box of cigarettes.",
+    "seconds": 4.975,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_437.jpg",
+    "candidate": "frame_437",
+    "method": "neutral",
+    "caption": "A video game screen showing a row of green monster eyes.",
+    "seconds": 4.995,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_493.jpg",
+    "candidate": "frame_493",
+    "method": "neutral",
+    "caption": "A cartoon of a girl laying on the ground.",
+    "seconds": 4.785,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_497.jpg",
+    "candidate": "frame_497",
+    "method": "neutral",
+    "caption": "A doll with black hair and blue eyes laying down.",
+    "seconds": 4.547,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_553.jpg",
+    "candidate": "frame_553",
+    "method": "neutral",
+    "caption": "A landscape with a pink sky and clouds.",
+    "seconds": 4.634,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_557.jpg",
+    "candidate": "frame_557",
+    "method": "neutral",
+    "caption": "A colorful sunset with the words \"sprite Fright\" in the foreground.",
+    "seconds": 4.948,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_613.jpg",
+    "candidate": "frame_613",
+    "method": "neutral",
+    "caption": "A blurry image of a computer screen with words on it.",
+    "seconds": 4.558,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_617.jpg",
+    "candidate": "frame_617",
+    "method": "neutral",
+    "caption": "A blurry screen with the words \"Spite Fright is an Open Movie\" on it.",
+    "seconds": 4.998,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_013.jpg",
+    "candidate": "frame_013",
+    "method": "preserved",
+    "caption": "A computer generated image of a forest scene.",
+    "seconds": 4.428,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_017.jpg",
+    "candidate": "frame_017",
+    "method": "preserved",
+    "caption": "A cartoon of a snail on a log in a forest.",
+    "seconds": 4.705,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_073.jpg",
+    "candidate": "frame_073",
+    "method": "preserved",
+    "caption": "A group of cartoon characters with a flag on their chest.",
+    "seconds": 4.867,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_077.jpg",
+    "candidate": "frame_077",
+    "method": "preserved",
+    "caption": "A cartoon character sitting in a chair with a girl in her hair.",
+    "seconds": 4.911,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_133.jpg",
+    "candidate": "frame_133",
+    "method": "preserved",
+    "caption": "A cartoon character with long hair and big eyes.",
+    "seconds": 4.625,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_137.jpg",
+    "candidate": "frame_137",
+    "method": "preserved",
+    "caption": "A computer generated image of a pink mouse.",
+    "seconds": 4.644,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_193.jpg",
+    "candidate": "frame_193",
+    "method": "preserved",
+    "caption": "A cartoon of a man and a woman with a hat.",
+    "seconds": 4.762,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_197.jpg",
+    "candidate": "frame_197",
+    "method": "preserved",
+    "caption": "A cartoon of a man and a woman with red hair.",
+    "seconds": 4.707,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_253.jpg",
+    "candidate": "frame_253",
+    "method": "preserved",
+    "caption": "A cartoon character laying in a bed in the water.",
+    "seconds": 4.578,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_257.jpg",
+    "candidate": "frame_257",
+    "method": "preserved",
+    "caption": "A cartoon character with blue eyes and pink ears.",
+    "seconds": 4.488,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_313.jpg",
+    "candidate": "frame_313",
+    "method": "preserved",
+    "caption": "A cartoon character with yellow eyes and a green face.",
+    "seconds": 4.664,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_317.jpg",
+    "candidate": "frame_317",
+    "method": "preserved",
+    "caption": "A person in a dark cave with a person in the water.",
+    "seconds": 5.098,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_373.jpg",
+    "candidate": "frame_373",
+    "method": "preserved",
+    "caption": "A computer screen showing a picture of a person in a spider web.",
+    "seconds": 4.998,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_377.jpg",
+    "candidate": "frame_377",
+    "method": "preserved",
+    "caption": "A man with a fake mustache and fake eyes.",
+    "seconds": 4.686,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_433.jpg",
+    "candidate": "frame_433",
+    "method": "preserved",
+    "caption": "A doll with dark hair and blue eyes in a dark room.",
+    "seconds": 4.452,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_437.jpg",
+    "candidate": "frame_437",
+    "method": "preserved",
+    "caption": "A dark image of a cartoon character with yellow eyes.",
+    "seconds": 4.57,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_493.jpg",
+    "candidate": "frame_493",
+    "method": "preserved",
+    "caption": "A girl laying on the ground in a dark room.",
+    "seconds": 4.467,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_497.jpg",
+    "candidate": "frame_497",
+    "method": "preserved",
+    "caption": "A cartoon character lying on the ground with a smile on his face.",
+    "seconds": 4.707,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_553.jpg",
+    "candidate": "frame_553",
+    "method": "preserved",
+    "caption": "A landscape with trees and a cloudy sky.",
+    "seconds": 4.46,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_557.jpg",
+    "candidate": "frame_557",
+    "method": "preserved",
+    "caption": "A picture of a sunset with the words \"sprite right\" in red.",
+    "seconds": 4.964,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_613.jpg",
+    "candidate": "frame_613",
+    "method": "preserved",
+    "caption": "A screen with a bunch of words on it.",
+    "seconds": 4.703,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_617.jpg",
+    "candidate": "frame_617",
+    "method": "preserved",
+    "caption": "A screen with a purple background and words on it.",
+    "seconds": 4.334,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_013.jpg",
+    "candidate": "frame_013",
+    "method": "stretched",
+    "caption": "A forest filled with lots of green plants and trees.",
+    "seconds": 4.894,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_017.jpg",
+    "candidate": "frame_017",
+    "method": "stretched",
+    "caption": "A painting of a snail on a log in a forest.",
+    "seconds": 4.986,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_073.jpg",
+    "candidate": "frame_073",
+    "method": "stretched",
+    "caption": "A group of cartoon characters standing in front of a tree.",
+    "seconds": 4.482,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_077.jpg",
+    "candidate": "frame_077",
+    "method": "stretched",
+    "caption": "A cartoon of a girl in a red dress and a man in a red suit.",
+    "seconds": 4.859,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_133.jpg",
+    "candidate": "frame_133",
+    "method": "stretched",
+    "caption": "A cartoon character with big eyes and a surprised look.",
+    "seconds": 4.505,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_137.jpg",
+    "candidate": "frame_137",
+    "method": "stretched",
+    "caption": "A cartoon character with a pink shoe and feet.",
+    "seconds": 4.368,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_193.jpg",
+    "candidate": "frame_193",
+    "method": "stretched",
+    "caption": "A group of cartoon characters standing next to each other.",
+    "seconds": 5.032,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_197.jpg",
+    "candidate": "frame_197",
+    "method": "stretched",
+    "caption": "A group of cartoon characters standing next to each other.",
+    "seconds": 4.46,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_253.jpg",
+    "candidate": "frame_253",
+    "method": "stretched",
+    "caption": "A cartoon character laying on a couch in the dark.",
+    "seconds": 4.525,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_257.jpg",
+    "candidate": "frame_257",
+    "method": "stretched",
+    "caption": "A cartoon character sitting on a bed in a dark room.",
+    "seconds": 4.763,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_313.jpg",
+    "candidate": "frame_313",
+    "method": "stretched",
+    "caption": "A green cartoon face with a mouth open.",
+    "seconds": 4.651,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_317.jpg",
+    "candidate": "frame_317",
+    "method": "stretched",
+    "caption": "A person walking through a cave with pink flowers.",
+    "seconds": 4.834,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_373.jpg",
+    "candidate": "frame_373",
+    "method": "stretched",
+    "caption": "A picture of a spider web with a spider on it.",
+    "seconds": 4.959,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_377.jpg",
+    "candidate": "frame_377",
+    "method": "stretched",
+    "caption": "A woman with a large open mouth holding two small objects in her hands.",
+    "seconds": 5.175,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_433.jpg",
+    "candidate": "frame_433",
+    "method": "stretched",
+    "caption": "A cartoon character holding a box of snacks.",
+    "seconds": 4.676,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_437.jpg",
+    "candidate": "frame_437",
+    "method": "stretched",
+    "caption": "A group of cartoon characters standing in a dark room.",
+    "seconds": 4.396,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_493.jpg",
+    "candidate": "frame_493",
+    "method": "stretched",
+    "caption": "A girl floating in the water with a pink balloon.",
+    "seconds": 4.83,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_497.jpg",
+    "candidate": "frame_497",
+    "method": "stretched",
+    "caption": "A cartoon character with big eyes and a big smile.",
+    "seconds": 4.489,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_553.jpg",
+    "candidate": "frame_553",
+    "method": "stretched",
+    "caption": "A landscape with trees and a pink sky.",
+    "seconds": 4.708,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_557.jpg",
+    "candidate": "frame_557",
+    "method": "stretched",
+    "caption": "A painting of a field with the words \"sprite right\" in red.",
+    "seconds": 4.85,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_613.jpg",
+    "candidate": "frame_613",
+    "method": "stretched",
+    "caption": "A screen shot of a movie title with the words \"Welch Vollers\" in the middle.",
+    "seconds": 4.932,
+    "tokens": 23,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_617.jpg",
+    "candidate": "frame_617",
+    "method": "stretched",
+    "caption": "A screen shot of a computer screen with a quote from Studio Blender.org.",
+    "seconds": 5.158,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  }
+]

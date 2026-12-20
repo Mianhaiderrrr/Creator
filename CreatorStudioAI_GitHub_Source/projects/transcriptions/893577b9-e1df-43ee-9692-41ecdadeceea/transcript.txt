@@ -1,0 +1,9 @@
+# Transcript of the original video
+# 6 words, video length 8.0s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[0.00-0.98] w0-w0: Umm,~
+(pause 3.4s)
+[4.42-4.44] w1-w1: okay,~
+(pause 0.8s)
+[5.20-6.74] w2-w5: let~ me~ start~ again.~

@@ -1,0 +1,157 @@
+{
+  "status": "completed",
+  "source": "visual_analysis.json",
+  "classification_method": "caption_keyword_heuristic",
+  "frame_count": 6,
+  "classified_frames": 6,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "before",
+      "timestamp_seconds": 0.0,
+      "caption": "A blurry picture of a window with a vase.",
+      "primary_category": "object_scene",
+      "scene_tags": [
+        "object_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "object_scene",
+          "matched_terms": [
+            "window",
+            "vase"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 0.567,
+      "caption": "A white couch sitting inside of a living room.",
+      "primary_category": "indoor",
+      "scene_tags": [
+        "indoor",
+        "furniture"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "indoor",
+          "matched_terms": [
+            "living room"
+          ]
+        },
+        {
+          "category": "furniture",
+          "matched_terms": [
+            "couch"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 4.205,
+      "caption": "A picture of a couch with a $500,000 sign.",
+      "primary_category": "furniture",
+      "scene_tags": [
+        "furniture",
+        "object_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "furniture",
+          "matched_terms": [
+            "couch"
+          ]
+        },
+        {
+          "category": "object_scene",
+          "matched_terms": [
+            "sign"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 5.205,
+      "caption": "A picture of a plane with the words $25,000 on it.",
+      "primary_category": "vehicle",
+      "scene_tags": [
+        "vehicle"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "vehicle",
+          "matched_terms": [
+            "plane"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 4.305,
+      "caption": "A picture of a room with a price tag on it.",
+      "primary_category": "object_scene",
+      "scene_tags": [
+        "object_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "object_scene",
+          "matched_terms": [
+            "price tag"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 5.305,
+      "caption": "A picture of a plane with two beds.",
+      "primary_category": "vehicle",
+      "scene_tags": [
+        "vehicle"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "vehicle",
+          "matched_terms": [
+            "plane"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    }
+  ],
+  "note": "Heuristic labels based only on machine-generated captions. They are unverified suggestions, not automatic editing decisions."
+}

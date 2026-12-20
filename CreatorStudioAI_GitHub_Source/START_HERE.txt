@@ -1,0 +1,6 @@
+1. Extract this ZIP into C:\CreatorStudioAI.
+2. Open PowerShell in that folder.
+3. Run: Set-ExecutionPolicy -Scope Process Bypass
+4. Run: .\install.ps1
+5. Run: .\verify.ps1
+6. Read CLAUDE.md and use the Phase 1 prompt in README.md.

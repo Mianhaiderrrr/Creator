@@ -1,0 +1,92 @@
+[
+  {
+    "name": "pause_29",
+    "start": 29.15,
+    "end": 29.55,
+    "expected": "silence",
+    "mean_db": -37.54,
+    "quiet_frames": 40,
+    "total_frames": 40,
+    "quiet_percent": 100.0
+  },
+  {
+    "name": "speech_before_29",
+    "start": 28.95,
+    "end": 29.1,
+    "expected": "speech",
+    "mean_db": -17.47,
+    "quiet_frames": 2,
+    "total_frames": 15,
+    "quiet_percent": 13.3
+  },
+  {
+    "name": "speech_after_29",
+    "start": 29.65,
+    "end": 29.85,
+    "expected": "speech",
+    "mean_db": -18.14,
+    "quiet_frames": 0,
+    "total_frames": 20,
+    "quiet_percent": 0.0
+  },
+  {
+    "name": "pause_35",
+    "start": 35.4,
+    "end": 35.6,
+    "expected": "silence",
+    "mean_db": -36.38,
+    "quiet_frames": 20,
+    "total_frames": 20,
+    "quiet_percent": 100.0
+  },
+  {
+    "name": "speech_before_35",
+    "start": 35.15,
+    "end": 35.35,
+    "expected": "speech",
+    "mean_db": -16.1,
+    "quiet_frames": 1,
+    "total_frames": 20,
+    "quiet_percent": 5.0
+  },
+  {
+    "name": "speech_after_35",
+    "start": 35.65,
+    "end": 35.85,
+    "expected": "speech",
+    "mean_db": -18.18,
+    "quiet_frames": 1,
+    "total_frames": 20,
+    "quiet_percent": 5.0
+  },
+  {
+    "name": "pause_76",
+    "start": 76.27,
+    "end": 76.47,
+    "expected": "silence",
+    "mean_db": -36.13,
+    "quiet_frames": 20,
+    "total_frames": 20,
+    "quiet_percent": 100.0
+  },
+  {
+    "name": "speech_before_76",
+    "start": 76.02,
+    "end": 76.22,
+    "expected": "speech",
+    "mean_db": -16.76,
+    "quiet_frames": 1,
+    "total_frames": 20,
+    "quiet_percent": 5.0
+  },
+  {
+    "name": "speech_after_76",
+    "start": 76.52,
+    "end": 76.72,
+    "expected": "speech",
+    "mean_db": -23.12,
+    "quiet_frames": 9,
+    "total_frames": 20,
+    "quiet_percent": 45.0
+  }
+]

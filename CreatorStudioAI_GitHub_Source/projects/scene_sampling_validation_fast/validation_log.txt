@@ -1,0 +1,11 @@
+===== FAST SCENE VALIDATION STARTED =====
+Video: C:\CreatorStudioAI\media\bc8ec955-b678-43f5-afe2-639239ad2d0e.mp4
+Output: C:\CreatorStudioAI\projects\scene_sampling_validation_fast
+===== VALIDATION FINISHED =====
+Status: completed
+Candidates: 367
+Elapsed seconds: 46.96
+Selected: 30
+Fully extracted candidates: 30
+Partially extracted candidates: 0
+Failed candidates: 0

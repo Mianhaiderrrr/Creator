@@ -1,0 +1,4 @@
+﻿"Prompt","Images","AverageSeconds","AverageTokens","AverageWords","EOSCount","EOSPercent","RepeatedWords","RepeatedBigrams"
+"Describe in detail what is shown in the image.","10","2.534","37.2","33.6","10","100","128","66"
+"Describe the image, including the setting, people, activities and important objects.","10","0.689","11.5","10.2","10","100","12","0"
+"Describe the main subjects, their actions, and the setting shown in the image.","10","1.525","22.3","19.4","10","100","77","47"

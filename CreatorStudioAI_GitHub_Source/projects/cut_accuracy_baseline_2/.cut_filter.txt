@@ -1,0 +1,1 @@
+[0:v]fps=24,scale=1280:720:force_original_aspect_ratio=increase:flags=bicubic,crop=1280:720,setsar=1,select='between(n,15,211)+between(n,222,3560)+between(n,3571,3671)+between(n,3680,5379)+between(n,5399,5415)+between(n,5425,6447)+between(n,6485,11280)+between(n,11290,12677)+between(n,12685,14903)',setpts=N/(24*TB)[v]

@@ -1,0 +1,416 @@
+{
+  "status": "completed",
+  "source_files": [
+    "scene_analysis.json",
+    "visual_analysis.json",
+    "scene_classification.json",
+    "transcript.json"
+  ],
+  "duration_seconds": 184.67,
+  "detected_boundary_count": 6,
+  "scene_interval_count": 7,
+  "scene_intervals": [
+    {
+      "scene_id": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 0.333,
+      "duration_seconds": 0.333,
+      "start_boundary": null,
+      "end_boundary": {
+        "timestamp_seconds": 0.333,
+        "candidate_id": 0,
+        "score": 65.112,
+        "change_strength": "high",
+        "boundary_position": "opening",
+        "review_status": "pending"
+      },
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "insufficient_evidence",
+      "sample_count": 0,
+      "usable_caption_count": 0,
+      "visual_samples": [],
+      "dialogue_segments": [
+        {
+          "start": 0.0,
+          "end": 29.86,
+          "text": "Umm, okay, let me start again."
+        }
+      ],
+      "dialogue_status": "available",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 1,
+      "start_seconds": 0.333,
+      "end_seconds": 56.458,
+      "duration_seconds": 56.125,
+      "start_boundary": {
+        "timestamp_seconds": 0.333,
+        "candidate_id": 0,
+        "score": 65.112,
+        "change_strength": "high",
+        "boundary_position": "opening",
+        "review_status": "pending"
+      },
+      "end_boundary": {
+        "timestamp_seconds": 56.458,
+        "candidate_id": 1,
+        "score": 17.201,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "primary_category": "mixed_or_conflicting",
+      "scene_tags": [
+        "animation",
+        "editing_software",
+        "indoor",
+        "person_scene"
+      ],
+      "classification_confidence": "low",
+      "sample_count": 2,
+      "usable_caption_count": 2,
+      "visual_samples": [
+        {
+          "candidate_id": 0,
+          "frame_label": "after",
+          "timestamp_seconds": 0.833,
+          "caption": "A screen shot of a blender animation studio.",
+          "caption_status": "generated",
+          "primary_category": "editing_software",
+          "scene_tags": [
+            "editing_software",
+            "animation"
+          ],
+          "classification_confidence": "medium",
+          "evidence_quality": {
+            "brightness": 194.33,
+            "contrast": 10.37,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        },
+        {
+          "candidate_id": 1,
+          "frame_label": "before",
+          "timestamp_seconds": 55.958,
+          "caption": "A cartoon of a group of people in a room.",
+          "caption_status": "generated",
+          "primary_category": "animation",
+          "scene_tags": [
+            "animation",
+            "indoor",
+            "person_scene"
+          ],
+          "classification_confidence": "medium",
+          "evidence_quality": {
+            "brightness": 122.93,
+            "contrast": 58.98,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        }
+      ],
+      "dialogue_segments": [
+        {
+          "start": 0.0,
+          "end": 29.86,
+          "text": "Umm, okay, let me start again."
+        }
+      ],
+      "dialogue_status": "available",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 2,
+      "start_seconds": 56.458,
+      "end_seconds": 106.667,
+      "duration_seconds": 50.209,
+      "start_boundary": {
+        "timestamp_seconds": 56.458,
+        "candidate_id": 1,
+        "score": 17.201,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "end_boundary": {
+        "timestamp_seconds": 106.667,
+        "candidate_id": 2,
+        "score": 17.12,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "primary_category": "mixed_or_conflicting",
+      "scene_tags": [
+        "animation",
+        "indoor",
+        "person_scene",
+        "physical_action"
+      ],
+      "classification_confidence": "low",
+      "sample_count": 2,
+      "usable_caption_count": 2,
+      "visual_samples": [
+        {
+          "candidate_id": 1,
+          "frame_label": "after",
+          "timestamp_seconds": 56.958,
+          "caption": "A man flying through the air in front of a bunch of tall buildings.",
+          "caption_status": "generated",
+          "primary_category": "person_scene",
+          "scene_tags": [
+            "person_scene",
+            "physical_action"
+          ],
+          "classification_confidence": "low",
+          "evidence_quality": {
+            "brightness": 197.8,
+            "contrast": 13.45,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        },
+        {
+          "candidate_id": 2,
+          "frame_label": "before",
+          "timestamp_seconds": 106.167,
+          "caption": "A cartoon of a family in a room.",
+          "caption_status": "generated",
+          "primary_category": "animation",
+          "scene_tags": [
+            "animation",
+            "indoor",
+            "person_scene"
+          ],
+          "classification_confidence": "medium",
+          "evidence_quality": {
+            "brightness": 122.19,
+            "contrast": 58.79,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        }
+      ],
+      "dialogue_segments": [],
+      "dialogue_status": "no_transcript_segment",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 3,
+      "start_seconds": 106.667,
+      "end_seconds": 161.0,
+      "duration_seconds": 54.333,
+      "start_boundary": {
+        "timestamp_seconds": 106.667,
+        "candidate_id": 2,
+        "score": 17.12,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "end_boundary": {
+        "timestamp_seconds": 161.0,
+        "candidate_id": 3,
+        "score": 11.594,
+        "change_strength": "low",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "primary_category": "mixed_or_conflicting",
+      "scene_tags": [
+        "gaming",
+        "person_scene",
+        "physical_action"
+      ],
+      "classification_confidence": "low",
+      "sample_count": 2,
+      "usable_caption_count": 2,
+      "visual_samples": [
+        {
+          "candidate_id": 2,
+          "frame_label": "after",
+          "timestamp_seconds": 107.167,
+          "caption": "A person jumping in the air in a video game.",
+          "caption_status": "generated",
+          "primary_category": "gaming",
+          "scene_tags": [
+            "gaming",
+            "person_scene",
+            "physical_action"
+          ],
+          "classification_confidence": "medium",
+          "evidence_quality": {
+            "brightness": 197.82,
+            "contrast": 12.93,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        },
+        {
+          "candidate_id": 3,
+          "frame_label": "before",
+          "timestamp_seconds": 160.5,
+          "caption": "A woman sitting on a chair in a dark room.",
+          "caption_status": "generated",
+          "primary_category": "person_scene",
+          "scene_tags": [
+            "person_scene"
+          ],
+          "classification_confidence": "low",
+          "evidence_quality": {
+            "brightness": 34.81,
+            "contrast": 20.23,
+            "width": 480,
+            "height": 202,
+            "extraction_status": "extracted"
+          },
+          "review_status": "pending",
+          "visually_verified": false
+        }
+      ],
+      "dialogue_segments": [
+        {
+          "start": 136.96,
+          "end": 138.36,
+          "text": "Oh"
+        }
+      ],
+      "dialogue_status": "available",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 4,
+      "start_seconds": 161.0,
+      "end_seconds": 164.125,
+      "duration_seconds": 3.125,
+      "start_boundary": {
+        "timestamp_seconds": 161.0,
+        "candidate_id": 3,
+        "score": 11.594,
+        "change_strength": "low",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "end_boundary": {
+        "timestamp_seconds": 164.125,
+        "candidate_id": 4,
+        "score": 16.309,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "insufficient_evidence",
+      "sample_count": 0,
+      "usable_caption_count": 0,
+      "visual_samples": [],
+      "dialogue_segments": [],
+      "dialogue_status": "no_transcript_segment",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 5,
+      "start_seconds": 164.125,
+      "end_seconds": 179.125,
+      "duration_seconds": 15.0,
+      "start_boundary": {
+        "timestamp_seconds": 164.125,
+        "candidate_id": 4,
+        "score": 16.309,
+        "change_strength": "moderate",
+        "boundary_position": "middle",
+        "review_status": "pending"
+      },
+      "end_boundary": {
+        "timestamp_seconds": 179.125,
+        "candidate_id": 5,
+        "score": 28.922,
+        "change_strength": "moderate",
+        "boundary_position": "ending",
+        "review_status": "pending"
+      },
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "insufficient_evidence",
+      "sample_count": 0,
+      "usable_caption_count": 0,
+      "visual_samples": [],
+      "dialogue_segments": [
+        {
+          "start": 174.6,
+          "end": 176.0,
+          "text": "Help!"
+        }
+      ],
+      "dialogue_status": "available",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    },
+    {
+      "scene_id": 6,
+      "start_seconds": 179.125,
+      "end_seconds": 184.67,
+      "duration_seconds": 5.545,
+      "start_boundary": {
+        "timestamp_seconds": 179.125,
+        "candidate_id": 5,
+        "score": 28.922,
+        "change_strength": "moderate",
+        "boundary_position": "ending",
+        "review_status": "pending"
+      },
+      "end_boundary": null,
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "insufficient_evidence",
+      "sample_count": 0,
+      "usable_caption_count": 0,
+      "visual_samples": [],
+      "dialogue_segments": [],
+      "dialogue_status": "no_transcript_segment",
+      "review_status": "pending",
+      "visually_verified": false,
+      "editing_decision": "not_made"
+    }
+  ],
+  "continuity_groups": [],
+  "continuity_grouping_status": "deferred_insufficient_temporal_evidence",
+  "notes": [
+    "Intervals are provisional timeline regions between detected boundary candidates.",
+    "A detected boundary is not automatically an editing cut.",
+    "Captions and keyword classifications are machine-generated and unverified.",
+    "Sparse or conflicting samples are not treated as reliable scene identity.",
+    "Continuity groups require denser temporal sampling before they can be assigned safely.",
+    "No editing decisions or media modifications were made."
+  ]
+}

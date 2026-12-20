@@ -1,0 +1,220 @@
+{
+  "source_file": "C:\\CreatorStudioAI\\projects\\transcriptions\\c9e4e8ca-565e-4d00-851c-a316f3168eb1\\scene_analysis.json",
+  "method": "score >= 30; strongest candidate within each 3-second cluster",
+  "total_review_candidates": 10,
+  "reviewed_count": 1,
+  "pending_count": 9,
+  "candidates": [
+    {
+      "id": 33,
+      "frame": 1690,
+      "timestamp_seconds": 56.423,
+      "score": 32.142,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 142,
+      "frame": 8150,
+      "timestamp_seconds": 271.972,
+      "score": 37.261,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 246,
+      "frame": 13441,
+      "timestamp_seconds": 448.515,
+      "score": 30.8,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 255,
+      "frame": 13841,
+      "timestamp_seconds": 461.861,
+      "score": 42.668,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 267,
+      "frame": 14299,
+      "timestamp_seconds": 477.143,
+      "score": 33.123,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 271,
+      "frame": 14453,
+      "timestamp_seconds": 482.282,
+      "score": 33.937,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 278,
+      "frame": 14711,
+      "timestamp_seconds": 490.89,
+      "score": 39.969,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 318,
+      "frame": 17052,
+      "timestamp_seconds": 569.002,
+      "score": 30.438,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    },
+    {
+      "id": 324,
+      "frame": 17473,
+      "timestamp_seconds": 583.049,
+      "score": 37.322,
+      "classification": "same_scene_new_shot",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "visually_reviewed",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": true,
+      "scene_boundary": false,
+      "confidence": "high",
+      "review_note": "Precision frames show a camera-angle change while the activity and setting remain continuous."
+    },
+    {
+      "id": 346,
+      "frame": 18797,
+      "timestamp_seconds": 627.227,
+      "score": 47.055,
+      "classification": "pending_review",
+      "change_strength": "high",
+      "boundary_position": "middle",
+      "classification_basis": "FFmpeg scene-change score and timestamp",
+      "classification_confidence": "technical_only",
+      "semantic_review_status": "pending",
+      "review_status": "pending",
+      "visually_verified": false,
+      "frame_evidence": {
+        "status": "not_attempted_limit",
+        "frames": []
+      },
+      "shot_boundary": null,
+      "scene_boundary": null,
+      "confidence": "not_assessed"
+    }
+  ]
+}

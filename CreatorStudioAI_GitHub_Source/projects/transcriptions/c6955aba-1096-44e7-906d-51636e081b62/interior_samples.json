@@ -1,0 +1,30 @@
+{
+  "source_video": "C:\\CreatorStudioAI\\media\\c871935c-da62-4c41-ad2d-3667394d5839.mp4",
+  "duration": 184.67,
+  "sampling_method": "interior one-third and two-thirds for long intervals; midpoint for short intervals",
+  "sample_count": 2,
+  "samples": [
+    {
+      "interval": 0,
+      "interval_start": 0.0,
+      "interval_end": 184.67,
+      "timestamp": 61.557,
+      "filename": "interval_00_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 51.02,
+      "contrast": 39.01
+    },
+    {
+      "interval": 0,
+      "interval_start": 0.0,
+      "interval_end": 184.67,
+      "timestamp": 123.113,
+      "filename": "interval_00_sample_2.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 74.35,
+      "contrast": 33.62
+    }
+  ]
+}

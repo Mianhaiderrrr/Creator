@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "frame_count": 6,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 0.833,
+      "frame_file": "scene_evidence/scene_000_after.jpg",
+      "caption": "A screen shot of a blender animation studio.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 194.33,
+        "contrast": 10.37,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 55.958,
+      "frame_file": "scene_evidence/scene_001_before.jpg",
+      "caption": "A cartoon of a group of people in a room.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 122.93,
+        "contrast": 58.98,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 56.958,
+      "frame_file": "scene_evidence/scene_001_after.jpg",
+      "caption": "A man flying through the air in front of a bunch of tall buildings.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 197.8,
+        "contrast": 13.45,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 106.167,
+      "frame_file": "scene_evidence/scene_002_before.jpg",
+      "caption": "A cartoon of a family in a room.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 122.19,
+        "contrast": 58.79,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 107.167,
+      "frame_file": "scene_evidence/scene_002_after.jpg",
+      "caption": "A person jumping in the air in a video game.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 197.82,
+        "contrast": 12.93,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 3,
+      "frame_label": "before",
+      "timestamp_seconds": 160.5,
+      "frame_file": "scene_evidence/scene_003_before.jpg",
+      "caption": "A woman sitting on a chair in a dark room.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 34.81,
+        "contrast": 20.23,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are not automatic editing decisions.",
+  "successful_captions": 6
+}

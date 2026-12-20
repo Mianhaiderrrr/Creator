@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "frame_count": 6,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "before",
+      "timestamp_seconds": 0.0,
+      "frame_file": "scene_evidence/scene_000_before.jpg",
+      "caption": "A blurry picture of a window with a vase.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 155.86,
+        "contrast": 57.85,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 0.567,
+      "frame_file": "scene_evidence/scene_000_after.jpg",
+      "caption": "A white couch sitting inside of a living room.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 159.82,
+        "contrast": 50.53,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 4.205,
+      "frame_file": "scene_evidence/scene_001_before.jpg",
+      "caption": "A picture of a couch with a $500,000 sign.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 145.44,
+        "contrast": 89.36,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 5.205,
+      "frame_file": "scene_evidence/scene_001_after.jpg",
+      "caption": "A picture of a plane with the words $25,000 on it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 121.31,
+        "contrast": 75.48,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 4.305,
+      "frame_file": "scene_evidence/scene_002_before.jpg",
+      "caption": "A picture of a room with a price tag on it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 142.41,
+        "contrast": 91.44,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 5.305,
+      "frame_file": "scene_evidence/scene_002_after.jpg",
+      "caption": "A picture of a plane with two beds.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 121.86,
+        "contrast": 75.71,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are not automatic editing decisions.",
+  "successful_captions": 6
+}

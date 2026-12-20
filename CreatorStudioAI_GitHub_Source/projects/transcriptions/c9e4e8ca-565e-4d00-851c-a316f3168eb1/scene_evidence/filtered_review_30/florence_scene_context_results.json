@@ -1,0 +1,294 @@
+{
+  "status": "completed",
+  "prompt": "Describe the main subject, what it is visibly doing, and the surrounding environment. Mention only details clearly visible in the image.",
+  "decoding": "greedy",
+  "max_new_tokens": 80,
+  "image_count": 20,
+  "results": [
+    {
+      "filename": "candidate_01_after.jpg",
+      "caption": "smiling",
+      "token_ids": [
+        2,
+        0,
+        9426,
+        7022
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.172
+    },
+    {
+      "filename": "candidate_01_before.jpg",
+      "caption": "flying a plane",
+      "token_ids": [
+        2,
+        0,
+        28781,
+        10,
+        3286
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.203
+    },
+    {
+      "filename": "candidate_02_after.jpg",
+      "caption": "flying jet",
+      "token_ids": [
+        2,
+        0,
+        28781,
+        4900
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.156
+    },
+    {
+      "filename": "candidate_02_before.jpg",
+      "caption": "airplane",
+      "token_ids": [
+        2,
+        0,
+        2456,
+        28885
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.172
+    },
+    {
+      "filename": "candidate_03_after.jpg",
+      "caption": "looking at something in the background.",
+      "token_ids": [
+        2,
+        0,
+        3690,
+        23,
+        402,
+        11,
+        5,
+        3618,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.375
+    },
+    {
+      "filename": "candidate_03_before.jpg",
+      "caption": "man in black shirt smiling at camera",
+      "token_ids": [
+        2,
+        0,
+        397,
+        11,
+        909,
+        6399,
+        12382,
+        23,
+        2280
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.344
+    },
+    {
+      "filename": "candidate_04_after.jpg",
+      "caption": "smiling man in black shirt looking at woman in black shirt.",
+      "token_ids": [
+        2,
+        0,
+        9426,
+        7022,
+        313,
+        11,
+        909,
+        6399,
+        546,
+        23,
+        693,
+        11,
+        909,
+        6399,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.672
+    },
+    {
+      "filename": "candidate_04_before.jpg",
+      "caption": "smiling man",
+      "token_ids": [
+        2,
+        0,
+        9426,
+        7022,
+        313
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.203
+    },
+    {
+      "filename": "candidate_05_after.jpg",
+      "caption": "blurry",
+      "token_ids": [
+        2,
+        0,
+        3662,
+        27358
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.187
+    },
+    {
+      "filename": "candidate_05_before.jpg",
+      "caption": "blimp",
+      "token_ids": [
+        2,
+        0,
+        3662,
+        11850
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.187
+    },
+    {
+      "filename": "candidate_06_after.jpg",
+      "caption": "racing",
+      "token_ids": [
+        2,
+        0,
+        338,
+        7575
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.203
+    },
+    {
+      "filename": "candidate_06_before.jpg",
+      "caption": "talking",
+      "token_ids": [
+        2,
+        0,
+        34982
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.141
+    },
+    {
+      "filename": "candidate_07_after.jpg",
+      "caption": "driving",
+      "token_ids": [
+        2,
+        0,
+        10241
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.141
+    },
+    {
+      "filename": "candidate_07_before.jpg",
+      "caption": "i heart karl's mom",
+      "token_ids": [
+        2,
+        0,
+        118,
+        1144,
+        449,
+        11278,
+        18,
+        3795
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.375
+    },
+    {
+      "filename": "candidate_08_after.jpg",
+      "caption": "talking",
+      "token_ids": [
+        2,
+        0,
+        34982
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.141
+    },
+    {
+      "filename": "candidate_08_before.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.219
+    },
+    {
+      "filename": "candidate_09_after.jpg",
+      "caption": "man laying down on bed",
+      "token_ids": [
+        2,
+        0,
+        397,
+        11963,
+        159,
+        15,
+        3267
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.312
+    },
+    {
+      "filename": "candidate_09_before.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.25
+    },
+    {
+      "filename": "candidate_10_after.jpg",
+      "caption": "seabeltts",
+      "token_ids": [
+        2,
+        0,
+        1090,
+        873,
+        6607,
+        1872
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.297
+    },
+    {
+      "filename": "candidate_10_before.jpg",
+      "caption": "flying in an airplane with a lot of windows. Mention only details visible.",
+      "token_ids": [
+        2,
+        0,
+        28781,
+        11,
+        41,
+        16847,
+        19,
+        10,
+        319,
+        9,
+        6410,
+        4,
+        256,
+        19774,
+        129,
+        1254,
+        7097,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.812
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+
+from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from typing import Literal
+from concurrent.futures import ThreadPoolExecutor
+import subprocess
+import os
+import uuid
+import json
+import threading
+import sys
+import xml.etree.ElementTree as ET
+
+app = FastAPI(title="CreatorStudio AI")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MEDIA_DIR = os.path.join(BASE_DIR, "media")
+PROJECTS_DIR = os.path.join(BASE_DIR, "projects")
+TRANSCRIBE_SCRIPT = os.path.join(
+    BASE_DIR,
+    ".claude",
+    "skills",
+    "ai-video-editor",
+    "ai-video-editor",
+    "scripts",
+    "transcribe.py"
+)
+
+CUT_SCRIPT = os.path.join(BASE_DIR, ".claude", "skills", "ai-video-editor", "ai-video-editor", "scripts", "cut.py")
+
+VIDEO_PYTHON = os.path.join(
+    BASE_DIR,
+    "video_env",
+    "Scripts",
+    "python.exe"
+)
+
+os.makedirs(MEDIA_DIR, exist_ok=True)
+os.makedirs(PROJECTS_DIR, exist_ok=True)
+
+# One transcription at a time to avoid overloading the CPU.
+executor = ThreadPoolExecutor(max_workers=1)
+
+jobs = {}
+jobs_lock = threading.Lock()
+
+
+class TranscriptionRequest(BaseModel):
+    filename: str
+    language: Literal["en", "hi"] = "en"
+class EditingPlanRequest(BaseModel):
+    remove_pauses: bool = True
+    intensity: Literal["Light", "Balanced", "Aggressive"] = "Balanced"
+
+class ApprovedEditsRequest(BaseModel):
+    approved_ids: list[int] = []
+class PremiereExportRequest(BaseModel):
+    pass
+
+
+@app.get("/")
+def home():
+    return {
+        "app": "CreatorStudio AI",
+        "status": "running",
+        "features": [
+            "Video Import",
+            "Video Metadata",
+            "Video Playback",
+            "Local Whisper Transcription",
+            "Word-Level Timestamps",
+            "Transcription Job Tracking"
+        ]
+    }
+
+
+@app.post("/import-video")
+async def import_video(file: UploadFile = File(...)):
+
+    extension = os.path.splitext(file.filename or "")[1].lower()
+
+    allowed_extensions = [
+        ".mp4", ".mov", ".mkv", ".avi", ".webm"
+    ]
+
+    if extension not in allowed_extensions:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported video format"
+        )
+
+    filename = str(uuid.uuid4()) + extension
+    path = os.path.join(MEDIA_DIR, filename)
+
+    try:
+        with open(path, "wb") as output:
+            while chunk := await file.read(1024 * 1024):
+                output.write(chunk)
+
+        result = subprocess.run(
+            [
+                "ffprobe",
+                "-v", "error",
+                "-show_format",
+                "-show_streams",
+                "-of", "json",
+                path
+            ],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        metadata = json.loads(result.stdout)
+
+        video_stream = next(
+            (
+                stream
+                for stream in metadata.get("streams", [])
+                if stream.get("codec_type") == "video"
+            ),
+            {}
+        )
+
+        format_data = metadata.get("format", {})
+
+        return {
+            "filename": filename,
+            "original_name": file.filename,
+            "duration": float(format_data.get("duration", 0)),
+            "size_bytes": int(format_data.get("size", 0)),
+            "width": video_stream.get("width"),
+            "height": video_stream.get("height"),
+            "metadata": metadata
+        }
+
+    except (subprocess.CalledProcessError, json.JSONDecodeError):
+        if os.path.exists(path):
+            os.remove(path)
+
+        raise HTTPException(
+            status_code=422,
+            detail="Could not read video metadata"
+        )
+
+    except Exception:
+        if os.path.exists(path):
+            os.remove(path)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Video import failed"
+        )
+
+    finally:
+        await file.close()
+
+
+def run_transcription(job_id, video_path, work_path, language, model):
+
+    with jobs_lock:
+        jobs[job_id]["status"] = "processing"
+        jobs[job_id]["message"] = "Transcription is running"
+
+    command = [
+        VIDEO_PYTHON,
+        TRANSCRIBE_SCRIPT,
+        video_path,
+        "--lang", language,
+        "--model", model,
+        "--device", "cpu",
+        "--work", work_path
+    ]
+
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace"
+        )
+
+        if result.returncode != 0:
+            error_message = result.stderr[-3000:] or "Transcription failed"
+
+            with jobs_lock:
+                jobs[job_id]["status"] = "failed"
+                jobs[job_id]["message"] = error_message
+
+            return
+
+        transcript_path = os.path.join(work_path, "transcript.txt")
+        words_path = os.path.join(work_path, "transcript.json")
+
+        if not os.path.isfile(transcript_path):
+            raise RuntimeError("Transcript text file was not generated")
+
+        if not os.path.isfile(words_path):
+            raise RuntimeError("Word-level transcript was not generated")
+
+        with jobs_lock:
+            jobs[job_id]["status"] = "completed"
+            jobs[job_id]["message"] = "Transcription completed"
+            jobs[job_id]["transcript_available"] = True
+
+    except Exception as error:
+        with jobs_lock:
+            jobs[job_id]["status"] = "failed"
+            jobs[job_id]["message"] = str(error)
+
+
+@app.post("/transcribe")
+def start_transcription(request: TranscriptionRequest):
+
+    filename = request.filename
+
+    if os.path.basename(filename) != filename:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid video filename"
+        )
+
+    video_path = os.path.join(MEDIA_DIR, filename)
+
+    if not os.path.isfile(video_path):
+        raise HTTPException(
+            status_code=404,
+            detail="Imported video not found"
+        )
+
+    if not os.path.isfile(VIDEO_PYTHON):
+        raise HTTPException(
+            status_code=500,
+            detail="Python 3.12 video environment not found"
+        )
+
+    if not os.path.isfile(TRANSCRIBE_SCRIPT):
+        raise HTTPException(
+            status_code=500,
+            detail="Transcription engine not found"
+        )
+
+    job_id = str(uuid.uuid4())
+
+    work_path = os.path.join(
+        PROJECTS_DIR,
+        "transcriptions",
+        job_id
+    )
+
+    os.makedirs(work_path, exist_ok=True)
+
+    model = "small.en" if request.language == "en" else "large-v3-turbo"
+
+    with jobs_lock:
+        jobs[job_id] = {
+            "job_id": job_id,
+            "filename": filename,
+            "status": "queued",
+            "message": "Waiting for the transcription engine",
+            "language": request.language,
+            "model": model,
+            "transcript_available": False,
+            "work_path": work_path
+        }
+
+    executor.submit(
+        run_transcription,
+        job_id,
+        video_path,
+        work_path,
+        request.language,
+        model
+    )
+
+    return {
+        "job_id": job_id,
+        "status": "queued",
+        "message": "Transcription job created"
+    }
+
+
+@app.get("/jobs/{job_id}")
+def get_job_status(job_id: str):
+
+    with jobs_lock:
+        job = jobs.get(job_id)
+
+        if not job:
+            raise HTTPException(
+                status_code=404,
+                detail="Job not found"
+            )
+
+        return {
+            key: value
+            for key, value in job.items()
+            if key != "work_path"
+        }
+
+
+@app.get("/jobs/{job_id}/transcript")
+def get_transcript(job_id: str):
+
+    with jobs_lock:
+        job = jobs.get(job_id)
+
+        if not job:
+            raise HTTPException(
+                status_code=404,
+                detail="Job not found"
+            )
+
+        if job["status"] != "completed":
+            raise HTTPException(
+                status_code=409,
+                detail="Transcription is not completed yet"
+            )
+
+        work_path = job["work_path"]
+
+    transcript_path = os.path.join(work_path, "transcript.txt")
+    words_path = os.path.join(work_path, "transcript.json")
+
+    try:
+        with open(transcript_path, "r", encoding="utf-8") as file:
+            transcript_text = file.read()
+
+        with open(words_path, "r", encoding="utf-8") as file:
+            transcript_words = json.load(file)
+
+        return {
+            "job_id": job_id,
+            "transcript": transcript_text,
+            "words": transcript_words
+        }
+
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(
+            status_code=500,
+            detail="Could not read transcript files"
+        )
+
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
+
+@app.get("/media/{filename}")
+def get_media(filename: str):
+
+    safe_name = os.path.basename(filename)
+
+    if safe_name != filename:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid filename"
+        )
+
+    path = os.path.join(MEDIA_DIR, safe_name)
+
+    if not os.path.isfile(path):
+        raise HTTPException(
+            status_code=404,
+            detail="Video not found"
+        )
+
+    return FileResponse(path)
+
+@app.post("/jobs/{job_id}/editing-plan")
+def create_editing_plan(job_id: str, request: EditingPlanRequest):
+    with jobs_lock:
+        job = jobs.get(job_id)
+
+    if not job:
+        raise HTTPException(status_code=404, detail="Transcription job not found")
+
+    if job.get("status") != "completed":
+        raise HTTPException(status_code=400, detail="Transcription is not completed")
+
+    work_path = job.get("work_path")
+
+    if not work_path or not os.path.isdir(work_path):
+        raise HTTPException(status_code=404, detail="Project folder not found")
+
+    transcript_path = os.path.join(work_path, "transcript.json")
+    plan_path = os.path.join(work_path, "cut_plan.json")
+
+    if not os.path.isfile(transcript_path):
+        raise HTTPException(status_code=404, detail="Transcript file not found")
+
+    if not os.path.isfile(CUT_SCRIPT):
+        raise HTTPException(status_code=500, detail="Cut script not found")
+
+    if not os.path.isfile(VIDEO_PYTHON):
+        raise HTTPException(status_code=500, detail="Video Python environment not found")
+
+    min_gap_by_intensity = {
+        "Light": "0.9",
+        "Balanced": "0.6",
+        "Aggressive": "0.4",
+    }
+
+    command = [
+        VIDEO_PYTHON,
+        CUT_SCRIPT,
+        work_path,
+        "--pause", "0.3",
+        "--min-gap", min_gap_by_intensity[request.intensity],
+        "--dry-run",
+    ]
+
+    if request.remove_pauses:
+        command.append("--silence")
+    else:
+        command.append("--no-silence")
+
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+        )
+    except subprocess.TimeoutExpired:
+        raise HTTPException(status_code=504, detail="Editing plan took too long")
+
+    if result.returncode != 0:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not create editing plan: " + result.stderr[-1500:],
+        )
+
+    if not os.path.isfile(plan_path):
+        raise HTTPException(status_code=500, detail="Editing plan file was not created")
+
+    try:
+        with open(plan_path, "r", encoding="utf-8") as file:
+            plan = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Could not read editing plan")
+
+    suggestions = []
+
+    for index, item in enumerate(plan.get("removed", [])):
+        if len(item) < 3:
+            continue
+
+        suggestions.append({
+            "id": index,
+            "from_s": float(item[0]),
+            "to_s": float(item[1]),
+            "reason": str(item[2]),
+            "text": str(item[3]) if len(item) > 3 else "",
+            "approved": False,
+        })
+
+    return {
+        "job_id": job_id,
+        "summary": plan.get("summary", {}),
+        "suggestions": suggestions,
+        "message": "Preview plan created. No video was rendered.",
+    }
+
+
+
+
+
+
+@app.post("/jobs/{job_id}/editing-plan/approve")
+def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
+    with jobs_lock:
+        job = jobs.get(job_id)
+
+    if not job:
+        raise HTTPException(status_code=404, detail="Transcription job not found")
+
+    if job.get("status") != "completed":
+        raise HTTPException(status_code=400, detail="Transcription is not completed")
+
+    work_path = job.get("work_path")
+
+    if not work_path or not os.path.isdir(work_path):
+        raise HTTPException(status_code=404, detail="Project folder not found")
+
+    plan_path = os.path.join(work_path, "cut_plan.json")
+
+    if not os.path.isfile(plan_path):
+        raise HTTPException(status_code=404, detail="Editing plan not found")
+
+    try:
+        with open(plan_path, "r", encoding="utf-8") as file:
+            plan = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Could not read editing plan")
+
+    removed = plan.get("removed", [])
+
+    valid_ids = set(range(len(removed)))
+
+    if any(item_id not in valid_ids for item_id in request.approved_ids):
+        raise HTTPException(status_code=400, detail="Invalid suggestion ID")
+
+    approved = []
+
+    for item_id in sorted(set(request.approved_ids)):
+        item = removed[item_id]
+
+        if len(item) < 3:
+            continue
+
+        approved.append({
+            "id": item_id,
+            "from_s": float(item[0]),
+            "to_s": float(item[1]),
+            "reason": str(item[2]),
+            "text": str(item[3]) if len(item) > 3 else "",
+        })
+
+    save_path = os.path.join(work_path, "approved_edits.json")
+
+    data = {
+        "job_id": job_id,
+        "approved_count": len(approved),
+        "approved_edits": approved,
+        "rendered": False,
+    }
+
+    try:
+        with open(save_path, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=2, ensure_ascii=False)
+    except OSError:
+        raise HTTPException(status_code=500, detail="Could not save approved edits")
+
+    return {
+        "message": "Approved editing decisions saved successfully.",
+        "approved_count": len(approved),
+        "rendered": False,
+    }
+
+
+@app.post("/jobs/{job_id}/premiere-export")
+def export_premiere_xml(job_id: str, request: PremiereExportRequest):
+
+    with jobs_lock:
+        job = jobs.get(job_id)
+
+    if not job:
+        raise HTTPException(status_code=404, detail="Transcription job not found")
+
+    if job.get("status") != "completed":
+        raise HTTPException(status_code=400, detail="Transcription is not completed")
+
+    filename = job.get("filename")
+
+    if not filename or os.path.basename(filename) != filename:
+        raise HTTPException(status_code=400, detail="Invalid video filename")
+
+    video_path = os.path.join(MEDIA_DIR, filename)
+
+    if not os.path.isfile(video_path):
+        raise HTTPException(status_code=404, detail="Original video not found")
+
+    work_path = job.get("work_path")
+
+    if not work_path or not os.path.isdir(work_path):
+        raise HTTPException(status_code=404, detail="Project folder not found")
+
+    approved_path = os.path.join(work_path, "approved_edits.json")
+
+    if not os.path.isfile(approved_path):
+        raise HTTPException(status_code=404, detail="Save approved edits first")
+
+    try:
+        with open(approved_path, "r", encoding="utf-8") as file:
+            approved_data = json.load(file)
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Could not read approved edits")
+
+    probe = subprocess.run(
+        [
+            "ffprobe", "-v", "error",
+            "-show_format", "-show_streams",
+            "-of", "json", video_path
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+
+    if probe.returncode != 0:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not inspect original video"
+        )
+
+    try:
+        metadata = json.loads(probe.stdout)
+
+        video_stream = next(
+            stream for stream in metadata["streams"]
+            if stream.get("codec_type") == "video"
+        )
+
+        audio_stream = next(
+            (
+                stream for stream in metadata["streams"]
+                if stream.get("codec_type") == "audio"
+            ),
+            None
+        )
+
+        duration = float(metadata["format"]["duration"])
+        width = int(video_stream["width"])
+        height = int(video_stream["height"])
+
+        rate_text = (
+            video_stream.get("avg_frame_rate")
+            or video_stream.get("r_frame_rate")
+        )
+        numerator, denominator = map(int, rate_text.split("/"))
+        if denominator == 0:
+            raise ValueError("Invalid video frame rate")
+        fps = numerator / denominator
+
+        audio_channels = (
+            int(audio_stream.get("channels", 2))
+            if audio_stream else 0
+        )
+
+        audio_sample_rate = (
+            int(audio_stream.get("sample_rate", 48000))
+            if audio_stream else 0
+        )
+
+        audio_depth_text = (
+            (audio_stream.get("bits_per_raw_sample") or
+             audio_stream.get("bits_per_sample") or "16")
+            if audio_stream else "16"
+        )
+        audio_depth = (
+            int(audio_depth_text)
+            if str(audio_depth_text).isdigit()
+            else 16
+        )
+
+        if duration <= 0 or fps <= 0:
+            raise ValueError("Invalid video timing")
+
+    except (KeyError, ValueError, TypeError, StopIteration, ZeroDivisionError):
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid video metadata"
+        )
+
+    approved = approved_data.get("approved_edits", [])
+
+    cuts = []
+
+    for item in approved:
+        start = float(item["from_s"])
+        end = float(item["to_s"])
+
+        if start < 0 or end <= start or end > duration:
+            raise HTTPException(status_code=422, detail="Invalid approved cut range")
+
+        cuts.append((start, end))
+
+    cuts.sort()
+
+    merged_cuts = []
+
+    for start, end in cuts:
+        if merged_cuts and start <= merged_cuts[-1][1]:
+            merged_cuts[-1] = (
+                merged_cuts[-1][0],
+                max(merged_cuts[-1][1], end),
+            )
+        else:
+            merged_cuts.append((start, end))
+
+    kept_ranges = []
+    cursor = 0.0
+
+    for start, end in merged_cuts:
+        if start > cursor:
+            kept_ranges.append((cursor, start))
+        cursor = max(cursor, end)
+
+    if cursor < duration:
+        kept_ranges.append((cursor, duration))
+
+    # Remove segments that are shorter than one video frame.
+    kept_ranges = [
+        (start, end)
+        for start, end in kept_ranges
+        if round((end - start) * fps) > 0
+    ]
+
+    if not kept_ranges:
+        raise HTTPException(status_code=422, detail="No footage remains")
+
+    root = ET.Element("xmeml", {"version": "5"})
+    sequence = ET.SubElement(root, "sequence", {"id": "sequence-1"})
+
+    ET.SubElement(sequence, "name").text = "CreatorStudio AI - Approved Edit"
+
+    rate = ET.SubElement(sequence, "rate")
+    ET.SubElement(rate, "timebase").text = str(round(fps))
+    ET.SubElement(rate, "ntsc").text = "FALSE"
+
+    total_frames = round(sum(end - start for start, end in kept_ranges) * fps)
+    ET.SubElement(sequence, "duration").text = str(total_frames)
+
+    media = ET.SubElement(sequence, "media")
+    video = ET.SubElement(media, "video")
+    track = ET.SubElement(video, "track")
+
+    source_url = "file:///" + video_path.replace("\\", "/")
+
+    timeline_cursor = 0
+
+    for index, (start, end) in enumerate(kept_ranges):
+        clip_frames = round((end - start) * fps)
+
+        clip = ET.SubElement(track, "clipitem", {"id": f"clip-{index + 1}"})
+        ET.SubElement(clip, "name").text = filename
+        ET.SubElement(clip, "duration").text = str(clip_frames)
+        ET.SubElement(clip, "start").text = str(timeline_cursor)
+        ET.SubElement(clip, "end").text = str(timeline_cursor + clip_frames)
+        ET.SubElement(clip, "in").text = str(round(start * fps))
+        ET.SubElement(clip, "out").text = str(round(end * fps))
+
+        clip_rate = ET.SubElement(clip, "rate")
+        ET.SubElement(clip_rate, "timebase").text = str(round(fps))
+        ET.SubElement(clip_rate, "ntsc").text = "FALSE"
+
+        file_element = ET.SubElement(clip, "file", {"id": "source-1"})
+        ET.SubElement(file_element, "name").text = filename
+        ET.SubElement(file_element, "pathurl").text = source_url
+
+        file_rate = ET.SubElement(file_element, "rate")
+        ET.SubElement(file_rate, "timebase").text = str(round(fps))
+        ET.SubElement(file_rate, "ntsc").text = "FALSE"
+
+        file_media = ET.SubElement(file_element, "media")
+        file_video = ET.SubElement(file_media, "video")
+        sample = ET.SubElement(file_video, "samplecharacteristics")
+        ET.SubElement(sample, "width").text = str(width)
+        ET.SubElement(sample, "height").text = str(height)
+
+        ET.SubElement(clip, "enabled").text = "TRUE"
+        ET.SubElement(clip, "anamorphic").text = "FALSE"
+        ET.SubElement(clip, "pixelaspectratio").text = "square"
+        ET.SubElement(clip, "fielddominance").text = "none"
+
+        timeline_cursor += clip_frames
+
+    # Add a synchronized audio track when the source contains audio.
+    if audio_stream and audio_channels > 0:
+        audio = ET.SubElement(media, "audio")
+        ET.SubElement(audio, "numOutputChannels").text = str(audio_channels)
+        audio_track = ET.SubElement(audio, "track")
+        audio_timeline_cursor = 0
+
+        for index, (start, end) in enumerate(kept_ranges):
+            clip_frames = round((end - start) * fps)
+            audio_clip = ET.SubElement(
+                audio_track,
+                "clipitem",
+                {"id": f"audio-clip-{index + 1}"}
+            )
+            ET.SubElement(audio_clip, "name").text = filename
+            ET.SubElement(audio_clip, "duration").text = str(clip_frames)
+            ET.SubElement(audio_clip, "start").text = str(audio_timeline_cursor)
+            ET.SubElement(audio_clip, "end").text = str(
+                audio_timeline_cursor + clip_frames
+            )
+            ET.SubElement(audio_clip, "in").text = str(round(start * fps))
+            ET.SubElement(audio_clip, "out").text = str(round(end * fps))
+
+            audio_clip_rate = ET.SubElement(audio_clip, "rate")
+            ET.SubElement(audio_clip_rate, "timebase").text = str(round(fps))
+            ET.SubElement(audio_clip_rate, "ntsc").text = "FALSE"
+
+            source_track = ET.SubElement(audio_clip, "sourcetrack")
+            ET.SubElement(source_track, "mediatype").text = "audio"
+            ET.SubElement(source_track, "trackindex").text = "1"
+
+            audio_file = ET.SubElement(
+                audio_clip, "file", {"id": "source-audio-1"}
+            )
+            ET.SubElement(audio_file, "name").text = filename
+            ET.SubElement(audio_file, "pathurl").text = source_url
+
+            audio_file_rate = ET.SubElement(audio_file, "rate")
+            ET.SubElement(audio_file_rate, "timebase").text = str(round(fps))
+            ET.SubElement(audio_file_rate, "ntsc").text = "FALSE"
+
+            audio_file_media = ET.SubElement(audio_file, "media")
+            file_audio = ET.SubElement(audio_file_media, "audio")
+            audio_sample = ET.SubElement(
+                file_audio, "samplecharacteristics"
+            )
+            ET.SubElement(audio_sample, "depth").text = str(audio_depth)
+            ET.SubElement(audio_sample, "samplerate").text = str(
+                audio_sample_rate
+            )
+            ET.SubElement(file_audio, "channelcount").text = str(
+                audio_channels
+            )
+
+            ET.SubElement(audio_clip, "enabled").text = "TRUE"
+            audio_timeline_cursor += clip_frames
+
+    xml_path = os.path.join(work_path, "premiere_edit.xml")
+
+    try:
+        tree = ET.ElementTree(root)
+        ET.indent(tree, space="  ")
+        tree.write(xml_path, encoding="utf-8", xml_declaration=True)
+    except OSError:
+        raise HTTPException(status_code=500, detail="Could not create Premiere XML")
+
+    return {
+        "message": "Premiere XML timeline created.",
+        "filename": "premiere_edit.xml",
+        "clip_count": len(kept_ranges),
+        "duration_seconds": round(total_frames / fps, 3),
+        "width": width,
+        "height": height,
+        "frame_rate": fps,
+        "rendered": False,
+    }
+
+
+
+@app.post("/jobs/{job_id}/restore")
+def restore_job(job_id: str):
+
+    if not job_id.replace("-", "").isalnum():
+        raise HTTPException(status_code=400, detail="Invalid job ID")
+
+    work_path = os.path.join(PROJECTS_DIR, "transcriptions", job_id)
+
+    edit_path = os.path.join(work_path, "edit.json")
+    approved_path = os.path.join(work_path, "approved_edits.json")
+    transcript_path = os.path.join(work_path, "transcript.json")
+
+    if not os.path.isfile(edit_path):
+        raise HTTPException(status_code=404, detail="Saved project not found")
+
+    if not os.path.isfile(approved_path):
+        raise HTTPException(status_code=404, detail="Approved edits not found")
+
+    if not os.path.isfile(transcript_path):
+        raise HTTPException(status_code=404, detail="Transcript not found")
+
+    try:
+        with open(edit_path, "r", encoding="utf-8") as file:
+            edit_data = json.load(file)
+
+        with open(approved_path, "r", encoding="utf-8") as file:
+            approved_data = json.load(file)
+
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Could not read saved project")
+
+    if approved_data.get("job_id") != job_id:
+        raise HTTPException(status_code=400, detail="Project ID mismatch")
+
+    source_path = edit_data.get("source")
+
+    if not source_path or not os.path.isfile(source_path):
+        raise HTTPException(status_code=404, detail="Original video not found")
+
+    filename = os.path.basename(source_path)
+
+    with jobs_lock:
+        jobs[job_id] = {
+            "job_id": job_id,
+            "filename": filename,
+            "status": "completed",
+            "message": "Saved project restored",
+            "language": edit_data.get("language", "en"),
+            "model": edit_data.get("whisper_model", "small.en"),
+            "transcript_available": True,
+            "work_path": work_path,
+        }
+
+    return {
+        "message": "Saved project restored successfully",
+        "job_id": job_id,
+        "filename": filename,
+        "approved_count": approved_data.get("approved_count", 0),
+    }

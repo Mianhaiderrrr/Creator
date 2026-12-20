@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "analysis_type": "interior_scene_samples",
+  "frame_count": 4,
+  "results": [
+    {
+      "interval": "candidate_01_before",
+      "interval_start": null,
+      "interval_end": null,
+      "timestamp_seconds": null,
+      "frame_file": "candidate_01_before.jpg",
+      "caption": "A reflection of a plane in the sky.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": null,
+        "contrast": null,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "interval": "candidate_01_after",
+      "interval_start": null,
+      "interval_end": null,
+      "timestamp_seconds": null,
+      "frame_file": "candidate_01_after.jpg",
+      "caption": "A group of people standing in a field with one man pointing at the camera.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": null,
+        "contrast": null,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "interval": "candidate_09_before",
+      "interval_start": null,
+      "interval_end": null,
+      "timestamp_seconds": null,
+      "frame_file": "candidate_09_before.jpg",
+      "caption": "A person's hands are reaching out to grab something.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": null,
+        "contrast": null,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "interval": "candidate_09_after",
+      "interval_start": null,
+      "interval_end": null,
+      "timestamp_seconds": null,
+      "frame_file": "candidate_09_after.jpg",
+      "caption": "A man is being lifted by another man.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": null,
+        "contrast": null,
+        "width": null,
+        "height": null
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are visual evidence, not automatic editing decisions.",
+  "successful_captions": 4
+}

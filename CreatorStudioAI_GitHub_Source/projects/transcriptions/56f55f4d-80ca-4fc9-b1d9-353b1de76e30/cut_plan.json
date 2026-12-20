@@ -1,0 +1,36 @@
+{
+ "summary": {
+  "original_seconds": 15.64,
+  "edited_seconds": 14.1,
+  "removed_seconds": 1.54,
+  "removed_by_reason": {
+   "pause": 1.53
+  },
+  "pieces_kept": 2,
+  "fps": 30,
+  "audio_levels": {
+   "floor_db": -29.5,
+   "speech_db": -21.0,
+   "threshold_db": -23.5
+  },
+  "mistake_cuts": []
+ },
+ "keep_frames": [
+  [
+   0,
+   363
+  ],
+  [
+   409,
+   469
+  ]
+ ],
+ "removed": [
+  [
+   12.110000000000001,
+   13.639999999999999,
+   "pause",
+   ""
+  ]
+ ]
+}

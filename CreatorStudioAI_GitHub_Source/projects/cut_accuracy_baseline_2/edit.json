@@ -1,0 +1,18 @@
+{
+ "source": "C:\\CreatorStudioAI\\projects\\cut_accuracy_baseline_2\\source_test.mp4",
+ "language": "en",
+ "whisper_model": "small.en",
+ "source_info": {
+  "width": 1718,
+  "height": 720,
+  "fps": 24.0,
+  "duration": 629.88771,
+  "has_audio": true,
+  "audio_rate": 44100
+ },
+ "fps": 24,
+ "silence_cut": true,
+ "cut_seconds": 615.833,
+ "width": 1280,
+ "height": 720
+}

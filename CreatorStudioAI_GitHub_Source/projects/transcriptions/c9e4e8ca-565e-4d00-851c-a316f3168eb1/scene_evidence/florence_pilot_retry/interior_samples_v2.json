@@ -1,0 +1,21 @@
+{
+    "samples":  [
+                    {
+                        "filename":  "candidate_01_before.jpg",
+                        "interval":  "candidate_01_before"
+                    },
+                    {
+                        "filename":  "candidate_01_after.jpg",
+                        "interval":  "candidate_01_after"
+                    },
+                    {
+                        "filename":  "candidate_09_before.jpg",
+                        "interval":  "candidate_09_before"
+                    },
+                    {
+                        "filename":  "candidate_09_after.jpg",
+                        "interval":  "candidate_09_after"
+                    }
+                ],
+    "status":  "prepared"
+}

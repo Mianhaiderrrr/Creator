@@ -1,0 +1,52 @@
+{
+"source": "C:\\CreatorStudioAI\\media\\44a8b1a7-1334-418f-8f1f-ceace8218329.mp4",
+"language": "en",
+"model": "small.en",
+"duration": 18.4,
+"words": [
+{
+"i": 0,
+"w": "The",
+"s": 16.96,
+"e": 18.36,
+"p": 0.008
+},
+{
+"i": 1,
+"w": "forecast",
+"s": 18.36,
+"e": 18.38,
+"p": 0.968
+},
+{
+"i": 2,
+"w": "is",
+"s": 18.36,
+"e": 18.38,
+"p": 0.284
+},
+{
+"i": 3,
+"w": "cloudy",
+"s": 18.36,
+"e": 18.38,
+"p": 0.945
+},
+{
+"i": 4,
+"w": "tonight.",
+"s": 18.36,
+"e": 18.38,
+"p": 0.945
+}
+],
+"segments": [
+{
+"s": 16.96,
+"e": 18.36,
+"w0": 0,
+"w1": 4,
+"text": "The forecast is cloudy tonight."
+}
+]
+}

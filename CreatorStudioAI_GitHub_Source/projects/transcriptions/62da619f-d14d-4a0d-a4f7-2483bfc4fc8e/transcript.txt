@@ -1,0 +1,11 @@
+# Transcript of the original video
+# 24 words, video length 17.1s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[0.00-3.32] w0-w4: Eye~ you're~ ready,~ like…~ Yeah!~
+(pause 2.1s)
+[5.44-6.92] w5-w8: Show~ the~ backside~ babe!~
+(pause 1.1s)
+[7.98-8.82] w9-w10: Hurricane booth!~
+(pause 0.7s)
+[9.54-13.78] w11-w23: Ain't nowhere~ you can weather this song,~ aye~ a~ little~ crib,~ let's go!

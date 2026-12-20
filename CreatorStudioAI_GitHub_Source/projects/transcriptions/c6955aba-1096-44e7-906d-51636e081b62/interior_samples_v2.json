@@ -1,0 +1,119 @@
+{
+  "source_video": "C:\\CreatorStudioAI\\media\\c871935c-da62-4c41-ad2d-3667394d5839.mp4",
+  "duration": 184.67,
+  "boundary_count": 6,
+  "interval_count": 7,
+  "sample_count": 10,
+  "samples": [
+    {
+      "interval": 1,
+      "interval_start": 0.333,
+      "interval_end": 56.458,
+      "timestamp": 19.041,
+      "filename": "interval_01_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 54.18,
+      "contrast": 27.04
+    },
+    {
+      "interval": 1,
+      "interval_start": 0.333,
+      "interval_end": 56.458,
+      "timestamp": 37.75,
+      "filename": "interval_01_sample_2.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 156.2,
+      "contrast": 54.98
+    },
+    {
+      "interval": 2,
+      "interval_start": 56.458,
+      "interval_end": 106.667,
+      "timestamp": 73.194,
+      "filename": "interval_02_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 73.32,
+      "contrast": 32.18
+    },
+    {
+      "interval": 2,
+      "interval_start": 56.458,
+      "interval_end": 106.667,
+      "timestamp": 89.931,
+      "filename": "interval_02_sample_2.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 161.52,
+      "contrast": 48.98
+    },
+    {
+      "interval": 3,
+      "interval_start": 106.667,
+      "interval_end": 161.0,
+      "timestamp": 124.778,
+      "filename": "interval_03_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 77.97,
+      "contrast": 30.02
+    },
+    {
+      "interval": 3,
+      "interval_start": 106.667,
+      "interval_end": 161.0,
+      "timestamp": 142.889,
+      "filename": "interval_03_sample_2.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 192.25,
+      "contrast": 23.34
+    },
+    {
+      "interval": 4,
+      "interval_start": 161.0,
+      "interval_end": 164.125,
+      "timestamp": 162.562,
+      "filename": "interval_04_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 0.0,
+      "contrast": 0.0
+    },
+    {
+      "interval": 5,
+      "interval_start": 164.125,
+      "interval_end": 179.125,
+      "timestamp": 169.125,
+      "filename": "interval_05_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 127.57,
+      "contrast": 29.89
+    },
+    {
+      "interval": 5,
+      "interval_start": 164.125,
+      "interval_end": 179.125,
+      "timestamp": 174.125,
+      "filename": "interval_05_sample_2.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 131.44,
+      "contrast": 35.46
+    },
+    {
+      "interval": 6,
+      "interval_start": 179.125,
+      "interval_end": 184.67,
+      "timestamp": 181.897,
+      "filename": "interval_06_sample_1.jpg",
+      "width": 640,
+      "height": 268,
+      "brightness": 0.0,
+      "contrast": 0.0
+    }
+  ]
+}

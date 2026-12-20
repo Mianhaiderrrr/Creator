@@ -1,0 +1,181 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "analysis_type": "interior_scene_samples",
+  "frame_count": 10,
+  "results": [
+    {
+      "interval": 1,
+      "interval_start": 0.333,
+      "interval_end": 56.458,
+      "timestamp_seconds": 19.041,
+      "frame_file": "interval_01_sample_1.jpg",
+      "caption": "A video game scene with people in a dark room.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 54.18,
+        "contrast": 27.04,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 1,
+      "interval_start": 0.333,
+      "interval_end": 56.458,
+      "timestamp_seconds": 37.75,
+      "frame_file": "interval_01_sample_2.jpg",
+      "caption": "A cartoon of a city with a lot of tall buildings.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 156.2,
+        "contrast": 54.98,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 2,
+      "interval_start": 56.458,
+      "interval_end": 106.667,
+      "timestamp_seconds": 73.194,
+      "frame_file": "interval_02_sample_1.jpg",
+      "caption": "A pink and purple image of a room with a large structure.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 73.32,
+        "contrast": 32.18,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 2,
+      "interval_start": 56.458,
+      "interval_end": 106.667,
+      "timestamp_seconds": 89.931,
+      "frame_file": "interval_02_sample_2.jpg",
+      "caption": "A cartoon image of a woman riding a car.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 161.52,
+        "contrast": 48.98,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 3,
+      "interval_start": 106.667,
+      "interval_end": 161.0,
+      "timestamp_seconds": 124.778,
+      "frame_file": "interval_03_sample_1.jpg",
+      "caption": "A cartoon of a stage with people on it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 77.97,
+        "contrast": 30.02,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 3,
+      "interval_start": 106.667,
+      "interval_end": 161.0,
+      "timestamp_seconds": 142.889,
+      "frame_file": "interval_03_sample_2.jpg",
+      "caption": "A cartoon of a man flying through the air.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 192.25,
+        "contrast": 23.34,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 4,
+      "interval_start": 161.0,
+      "interval_end": 164.125,
+      "timestamp_seconds": 162.562,
+      "frame_file": "interval_04_sample_1.jpg",
+      "caption": "A black square with no lights in it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 5,
+      "interval_start": 164.125,
+      "interval_end": 179.125,
+      "timestamp_seconds": 169.125,
+      "frame_file": "interval_05_sample_1.jpg",
+      "caption": "A purple and green screen with the words \"Shading and Lighting\" on it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 127.57,
+        "contrast": 29.89,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 5,
+      "interval_start": 164.125,
+      "interval_end": 179.125,
+      "timestamp_seconds": 174.125,
+      "frame_file": "interval_05_sample_2.jpg",
+      "caption": "A graphic of a room with green and purple walls.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 131.44,
+        "contrast": 35.46,
+        "width": 640,
+        "height": 268
+      }
+    },
+    {
+      "interval": 6,
+      "interval_start": 179.125,
+      "interval_end": 184.67,
+      "timestamp_seconds": 181.897,
+      "frame_file": "interval_06_sample_1.jpg",
+      "caption": "A black square with no lights in it.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "evidence_quality": {
+        "brightness": 0.0,
+        "contrast": 0.0,
+        "width": 640,
+        "height": 268
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are visual evidence, not automatic editing decisions.",
+  "successful_captions": 10
+}

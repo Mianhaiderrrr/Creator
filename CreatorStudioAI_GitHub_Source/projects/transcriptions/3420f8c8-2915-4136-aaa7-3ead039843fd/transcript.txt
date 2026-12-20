@@ -1,0 +1,9 @@
+# Transcript of the original video
+# 10 words, video length 184.7s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[4.30-30.00] w0-w7: I'm~ going~ to show~ you how~ this~ works.~
+(pause 107.0s)
+[136.96-138.36] w8-w8: Oh~
+(pause 36.2s)
+[174.60-176.00] w9-w9: Help!~

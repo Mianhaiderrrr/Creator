@@ -1,0 +1,56 @@
+{
+ "summary": {
+  "original_seconds": 18.39,
+  "edited_seconds": 17.13,
+  "removed_seconds": 1.26,
+  "removed_by_reason": {
+   "pause": 1.28
+  },
+  "pieces_kept": 4,
+  "fps": 30,
+  "audio_levels": {
+   "floor_db": -18.9,
+   "speech_db": -10.3,
+   "threshold_db": -12.9
+  },
+  "mistake_cuts": []
+ },
+ "keep_frames": [
+  [
+   0,
+   23
+  ],
+  [
+   40,
+   371
+  ],
+  [
+   382,
+   490
+  ],
+  [
+   500,
+   552
+  ]
+ ],
+ "removed": [
+  [
+   0.77,
+   1.34,
+   "pause",
+   ""
+  ],
+  [
+   12.360000000000001,
+   12.74,
+   "pause",
+   ""
+  ],
+  [
+   16.33,
+   16.66,
+   "pause",
+   ""
+  ]
+ ]
+}

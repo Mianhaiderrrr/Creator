@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "original_seconds": 95.67,
+  "edited_seconds": 94.37,
+  "removed_seconds": 1.3,
+  "removed_by_reason": {
+   "pause": 1.32
+  },
+  "pieces_kept": 6,
+  "fps": 30,
+  "audio_levels": {
+   "floor_db": -36.5,
+   "speech_db": -11.1,
+   "threshold_db": -29.4
+  },
+  "mistake_cuts": []
+ },
+ "keep_frames": [
+  [
+   0,
+   18
+  ],
+  [
+   26,
+   518
+  ],
+  [
+   525,
+   874
+  ],
+  [
+   886,
+   1062
+  ],
+  [
+   1068,
+   2288
+  ],
+  [
+   2294,
+   2870
+  ]
+ ],
+ "removed": [
+  [
+   0.6,
+   0.87,
+   "pause",
+   ""
+  ],
+  [
+   17.25,
+   17.5,
+   "pause",
+   "human_reviewed_transcript_overlap"
+  ],
+  [
+   29.15,
+   29.55,
+   "pause",
+   "human_reviewed_transcript_overlap"
+  ],
+  [
+   35.4,
+   35.6,
+   "pause",
+   "human_reviewed_transcript_overlap"
+  ],
+  [
+   76.27,
+   76.47,
+   "pause",
+   "human_reviewed_transcript_overlap"
+  ]
+ ]
+}

@@ -1,0 +1,10 @@
+﻿{
+  "test": "cut_accuracy_baseline_3",
+  "reviewed_candidates": [
+    {"start": 29.15, "end": 29.55, "result": "genuine_pause"},
+    {"start": 35.40, "end": 35.60, "result": "genuine_pause"},
+    {"start": 76.27, "end": 76.47, "result": "genuine_pause"}
+  ],
+  "review_method": "human_audio_review",
+  "status": "confirmed"
+}

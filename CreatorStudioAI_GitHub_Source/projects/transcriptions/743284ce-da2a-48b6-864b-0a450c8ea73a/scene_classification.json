@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "source": "visual_analysis.json",
+  "classification_method": "caption_keyword_heuristic",
+  "frame_count": 6,
+  "classified_frames": 5,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "before",
+      "timestamp_seconds": 3.292,
+      "caption": "A black and white image of the logo for Blender.",
+      "primary_category": "editing_software",
+      "scene_tags": [
+        "editing_software"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "editing_software",
+          "matched_terms": [
+            "blender"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 4.792,
+      "caption": "A landscape with trees and clouds in the sky.",
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "none",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 47.208,
+      "caption": "A girl is walking through a forest with a large animal.",
+      "primary_category": "physical_action",
+      "scene_tags": [
+        "physical_action"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "physical_action",
+          "matched_terms": [
+            "walking"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 48.208,
+      "caption": "A person standing on a fallen tree in a forest.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "person"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 55.75,
+      "caption": "A painting of a forest with people walking in the forest.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene",
+        "physical_action"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "people"
+          ]
+        },
+        {
+          "category": "physical_action",
+          "matched_terms": [
+            "walking"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 56.75,
+      "caption": "A cartoon character standing in a forest with trees.",
+      "primary_category": "animation",
+      "scene_tags": [
+        "animation"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "animation",
+          "matched_terms": [
+            "cartoon"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    }
+  ],
+  "note": "Heuristic labels based only on machine-generated captions. They are unverified suggestions, not automatic editing decisions."
+}

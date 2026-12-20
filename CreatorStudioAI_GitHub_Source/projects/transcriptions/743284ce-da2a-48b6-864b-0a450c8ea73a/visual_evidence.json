@@ -1,0 +1,608 @@
+{
+    "status": "frame_extraction_completed",
+    "visual_verification_performed": false,
+    "suggestion_count": 22,
+    "processed_count": 20,
+    "suggestions": [
+        {
+            "id": 0,
+            "from_s": 0.0,
+            "to_s": 0.61,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 0.0,
+                        "file": "visual_evidence/edit_000_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 0.305,
+                        "file": "visual_evidence/edit_000_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 1.11,
+                        "file": "visual_evidence/edit_000_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 1,
+            "from_s": 2.3,
+            "to_s": 7.84,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 1.8,
+                        "file": "visual_evidence/edit_001_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 5.07,
+                        "file": "visual_evidence/edit_001_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 8.34,
+                        "file": "visual_evidence/edit_001_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 2,
+            "from_s": 8.85,
+            "to_s": 9.23,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 8.35,
+                        "file": "visual_evidence/edit_002_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 9.04,
+                        "file": "visual_evidence/edit_002_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 9.73,
+                        "file": "visual_evidence/edit_002_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 3,
+            "from_s": 129.61,
+            "to_s": 131.07999999999998,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 129.11,
+                        "file": "visual_evidence/edit_003_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 130.345,
+                        "file": "visual_evidence/edit_003_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 131.58,
+                        "file": "visual_evidence/edit_003_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 4,
+            "from_s": 131.56,
+            "to_s": 132.45,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 131.06,
+                        "file": "visual_evidence/edit_004_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 132.005,
+                        "file": "visual_evidence/edit_004_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 132.95,
+                        "file": "visual_evidence/edit_004_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 5,
+            "from_s": 133.03,
+            "to_s": 134.44,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 132.53,
+                        "file": "visual_evidence/edit_005_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 133.735,
+                        "file": "visual_evidence/edit_005_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 134.94,
+                        "file": "visual_evidence/edit_005_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 6,
+            "from_s": 135.09,
+            "to_s": 135.85999999999999,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 134.59,
+                        "file": "visual_evidence/edit_006_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 135.475,
+                        "file": "visual_evidence/edit_006_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 136.36,
+                        "file": "visual_evidence/edit_006_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 7,
+            "from_s": 136.53,
+            "to_s": 141.6,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 136.03,
+                        "file": "visual_evidence/edit_007_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 139.065,
+                        "file": "visual_evidence/edit_007_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 142.1,
+                        "file": "visual_evidence/edit_007_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 8,
+            "from_s": 142.13,
+            "to_s": 146.53,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 141.63,
+                        "file": "visual_evidence/edit_008_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 144.33,
+                        "file": "visual_evidence/edit_008_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 147.03,
+                        "file": "visual_evidence/edit_008_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 9,
+            "from_s": 148.37,
+            "to_s": 148.78,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 147.87,
+                        "file": "visual_evidence/edit_009_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 148.575,
+                        "file": "visual_evidence/edit_009_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 149.28,
+                        "file": "visual_evidence/edit_009_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 10,
+            "from_s": 153.02,
+            "to_s": 153.32999999999998,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 152.52,
+                        "file": "visual_evidence/edit_010_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 153.175,
+                        "file": "visual_evidence/edit_010_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 153.83,
+                        "file": "visual_evidence/edit_010_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 11,
+            "from_s": 224.15,
+            "to_s": 224.96,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 223.65,
+                        "file": "visual_evidence/edit_011_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 224.555,
+                        "file": "visual_evidence/edit_011_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 225.46,
+                        "file": "visual_evidence/edit_011_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 12,
+            "from_s": 225.67000000000002,
+            "to_s": 226.04,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 225.17,
+                        "file": "visual_evidence/edit_012_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 225.855,
+                        "file": "visual_evidence/edit_012_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 226.54,
+                        "file": "visual_evidence/edit_012_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 13,
+            "from_s": 248.05,
+            "to_s": 249.67,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 247.55,
+                        "file": "visual_evidence/edit_013_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 248.86,
+                        "file": "visual_evidence/edit_013_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 250.17,
+                        "file": "visual_evidence/edit_013_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 14,
+            "from_s": 250.25,
+            "to_s": 252.72,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 249.75,
+                        "file": "visual_evidence/edit_014_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 251.485,
+                        "file": "visual_evidence/edit_014_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 253.22,
+                        "file": "visual_evidence/edit_014_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 15,
+            "from_s": 254.63,
+            "to_s": 255.42,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 254.13,
+                        "file": "visual_evidence/edit_015_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 255.025,
+                        "file": "visual_evidence/edit_015_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 255.92,
+                        "file": "visual_evidence/edit_015_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 16,
+            "from_s": 256.32,
+            "to_s": 257.39000000000004,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 255.82,
+                        "file": "visual_evidence/edit_016_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 256.855,
+                        "file": "visual_evidence/edit_016_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 257.89,
+                        "file": "visual_evidence/edit_016_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 17,
+            "from_s": 260.75,
+            "to_s": 261.3,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 260.25,
+                        "file": "visual_evidence/edit_017_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 261.025,
+                        "file": "visual_evidence/edit_017_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 261.8,
+                        "file": "visual_evidence/edit_017_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 18,
+            "from_s": 268.66999999999996,
+            "to_s": 270.20000000000005,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 268.17,
+                        "file": "visual_evidence/edit_018_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 269.435,
+                        "file": "visual_evidence/edit_018_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 270.7,
+                        "file": "visual_evidence/edit_018_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 19,
+            "from_s": 470.06,
+            "to_s": 470.43,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 469.56,
+                        "file": "visual_evidence/edit_019_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 470.245,
+                        "file": "visual_evidence/edit_019_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 470.93,
+                        "file": "visual_evidence/edit_019_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 20,
+            "from_s": 528.23,
+            "to_s": 528.5400000000001,
+            "frame_evidence": {
+                "status": "not_attempted_limit",
+                "frames": [],
+                "note": "The per-plan extraction limit was reached."
+            }
+        },
+        {
+            "id": 21,
+            "from_s": 620.0,
+            "to_s": 629.88771,
+            "frame_evidence": {
+                "status": "not_attempted_limit",
+                "frames": [],
+                "note": "The per-plan extraction limit was reached."
+            }
+        }
+    ]
+}

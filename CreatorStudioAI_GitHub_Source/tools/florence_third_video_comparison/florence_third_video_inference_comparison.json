@@ -1,0 +1,662 @@
+[
+  {
+    "image": "neutral_frame_01_2s.jpg",
+    "candidate": "frame_01_2s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a poster.",
+    "seconds": 4.488,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_02_6.4s.jpg",
+    "candidate": "frame_02_6.4s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat is holding a cell phone.",
+    "seconds": 4.148,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_03_10.7s.jpg",
+    "candidate": "frame_03_10.7s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head with the words Marketing on it.",
+    "seconds": 5.578,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_04_15.1s.jpg",
+    "candidate": "frame_04_15.1s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head with a phone screen in the background.",
+    "seconds": 5.104,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_05_19.5s.jpg",
+    "candidate": "frame_05_19.5s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a poster that says to make decisions.",
+    "seconds": 4.462,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_06_23.8s.jpg",
+    "candidate": "frame_06_23.8s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat is holding a video game.",
+    "seconds": 3.822,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_07_28.2s.jpg",
+    "candidate": "frame_07_28.2s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a poster that says you still need it.",
+    "seconds": 5.197,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_08_32.6s.jpg",
+    "candidate": "frame_08_32.6s",
+    "method": "neutral",
+    "caption": "A man with a beard and mustache sitting on a chair.",
+    "seconds": 6.055,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_09_36.9s.jpg",
+    "candidate": "frame_09_36.9s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head with a caption that says exceptional product.",
+    "seconds": 6.879,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_10_41.3s.jpg",
+    "candidate": "frame_10_41.3s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head with a caption that says \"If you have\".",
+    "seconds": 8.548,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_11_45.7s.jpg",
+    "candidate": "frame_11_45.7s",
+    "method": "neutral",
+    "caption": "A man with a beard and mustache sitting on a couch.",
+    "seconds": 7.536,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_12_50s.jpg",
+    "candidate": "frame_12_50s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a poster.",
+    "seconds": 8.121,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_13_54.4s.jpg",
+    "candidate": "frame_13_54.4s",
+    "method": "neutral",
+    "caption": "A man with a beard and mustache sitting on a chair.",
+    "seconds": 7.959,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_14_58.8s.jpg",
+    "candidate": "frame_14_58.8s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head.",
+    "seconds": 8.089,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_15_63.1s.jpg",
+    "candidate": "frame_15_63.1s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a poster.",
+    "seconds": 8.59,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_16_67.5s.jpg",
+    "candidate": "frame_16_67.5s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on a selfie.",
+    "seconds": 8.578,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_17_71.9s.jpg",
+    "candidate": "frame_17_71.9s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat with the words \"the wheel\" on it.",
+    "seconds": 6.496,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_18_76.2s.jpg",
+    "candidate": "frame_18_76.2s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat with the words \"to work\" written on it.",
+    "seconds": 9.151,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_19_80.6s.jpg",
+    "candidate": "frame_19_80.6s",
+    "method": "neutral",
+    "caption": "A man with a beard and a mustache sitting on a chair with the words basic level written on it.",
+    "seconds": 7.998,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_20_85s.jpg",
+    "candidate": "frame_20_85s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head with the words \"everything that is\" written on it.",
+    "seconds": 9.35,
+    "tokens": 24,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_21_89.3s.jpg",
+    "candidate": "frame_21_89.3s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat on his head and the words \"and then we have\" written on the front of his jacket.",
+    "seconds": 8.046,
+    "tokens": 29,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "neutral_frame_22_93.7s.jpg",
+    "candidate": "frame_22_93.7s",
+    "method": "neutral",
+    "caption": "A man with a beard and a hat that says \"is to support\"",
+    "seconds": 5.788,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_01_2s.jpg",
+    "candidate": "frame_01_2s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head is holding a phone.",
+    "seconds": 5.808,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_02_6.4s.jpg",
+    "candidate": "frame_02_6.4s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head is holding a cell phone.",
+    "seconds": 6.137,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_03_10.7s.jpg",
+    "candidate": "frame_03_10.7s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head and the words Marketing on the screen.",
+    "seconds": 6.942,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_04_15.1s.jpg",
+    "candidate": "frame_04_15.1s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a phone screen.",
+    "seconds": 5.781,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_05_19.5s.jpg",
+    "candidate": "frame_05_19.5s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a screen that says to make decisions.",
+    "seconds": 5.749,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_06_23.8s.jpg",
+    "candidate": "frame_06_23.8s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a screen that says \"finance driven\".",
+    "seconds": 5.598,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_07_28.2s.jpg",
+    "candidate": "frame_07_28.2s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a poster that says \"you still need it\".",
+    "seconds": 5.575,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_08_32.6s.jpg",
+    "candidate": "frame_08_32.6s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head.",
+    "seconds": 5.105,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_09_36.9s.jpg",
+    "candidate": "frame_09_36.9s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a poster.",
+    "seconds": 5.132,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_10_41.3s.jpg",
+    "candidate": "frame_10_41.3s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head with a caption that says \"If you have\".",
+    "seconds": 5.705,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_11_45.7s.jpg",
+    "candidate": "frame_11_45.7s",
+    "method": "preserved",
+    "caption": "A man with a beard and mustache sitting on a chair with a caption that says \"Ofen Bridge\".",
+    "seconds": 5.692,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_12_50s.jpg",
+    "candidate": "frame_12_50s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head sits on a couch.",
+    "seconds": 5.481,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_13_54.4s.jpg",
+    "candidate": "frame_13_54.4s",
+    "method": "preserved",
+    "caption": "A man with a beard and mustache sitting on a chair with the words \"out of prison\" on it.",
+    "seconds": 5.848,
+    "tokens": 23,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_14_58.8s.jpg",
+    "candidate": "frame_14_58.8s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a screen.",
+    "seconds": 5.514,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_15_63.1s.jpg",
+    "candidate": "frame_15_63.1s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a screen.",
+    "seconds": 5.504,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_16_67.5s.jpg",
+    "candidate": "frame_16_67.5s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on a computer screen.",
+    "seconds": 5.642,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_17_71.9s.jpg",
+    "candidate": "frame_17_71.9s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head with the words \"the wheel\" written on it.",
+    "seconds": 7.036,
+    "tokens": 23,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_18_76.2s.jpg",
+    "candidate": "frame_18_76.2s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat on his head.",
+    "seconds": 5.844,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_19_80.6s.jpg",
+    "candidate": "frame_19_80.6s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat that says basic level.",
+    "seconds": 5.468,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_20_85s.jpg",
+    "candidate": "frame_20_85s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat that says everything that is.",
+    "seconds": 5.311,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_21_89.3s.jpg",
+    "candidate": "frame_21_89.3s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat that says \"and then we have\".",
+    "seconds": 5.585,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "preserved_frame_22_93.7s.jpg",
+    "candidate": "frame_22_93.7s",
+    "method": "preserved",
+    "caption": "A man with a beard and a hat that says \"is to support\"",
+    "seconds": 5.347,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_01_2s.jpg",
+    "candidate": "frame_01_2s",
+    "method": "stretched",
+    "caption": "A man with a beard and mustache sitting on a couch.",
+    "seconds": 5.415,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_02_6.4s.jpg",
+    "candidate": "frame_02_6.4s",
+    "method": "stretched",
+    "caption": "A man with a beard is holding a phone.",
+    "seconds": 4.995,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_03_10.7s.jpg",
+    "candidate": "frame_03_10.7s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with the words Marketing on it.",
+    "seconds": 5.524,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_04_15.1s.jpg",
+    "candidate": "frame_04_15.1s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with a caption that says don't need.",
+    "seconds": 5.653,
+    "tokens": 21,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_05_19.5s.jpg",
+    "candidate": "frame_05_19.5s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with a caption that says \"to make decisions.\"",
+    "seconds": 5.681,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_06_23.8s.jpg",
+    "candidate": "frame_06_23.8s",
+    "method": "stretched",
+    "caption": "A man holding a video game screen with the words finance driven on it.",
+    "seconds": 5.282,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_07_28.2s.jpg",
+    "candidate": "frame_07_28.2s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on a website.",
+    "seconds": 5.408,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_08_32.6s.jpg",
+    "candidate": "frame_08_32.6s",
+    "method": "stretched",
+    "caption": "A man with a beard and mustache sitting on a chair.",
+    "seconds": 5.053,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_09_36.9s.jpg",
+    "candidate": "frame_09_36.9s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with the words exceptional product written on it.",
+    "seconds": 5.666,
+    "tokens": 21,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_10_41.3s.jpg",
+    "candidate": "frame_10_41.3s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on with a caption that says \"if you have\".",
+    "seconds": 6.362,
+    "tokens": 20,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_11_45.7s.jpg",
+    "candidate": "frame_11_45.7s",
+    "method": "stretched",
+    "caption": "A man sitting on a couch with the caption \"OFTEN BRIDGE\"",
+    "seconds": 5.569,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_12_50s.jpg",
+    "candidate": "frame_12_50s",
+    "method": "stretched",
+    "caption": "A man sitting on a chair with a beard and mustache.",
+    "seconds": 5.811,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_13_54.4s.jpg",
+    "candidate": "frame_13_54.4s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on a screen that says out of prison.",
+    "seconds": 7.516,
+    "tokens": 18,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_14_58.8s.jpg",
+    "candidate": "frame_14_58.8s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with a caption that says \"like it's almost\".",
+    "seconds": 8.656,
+    "tokens": 23,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_15_63.1s.jpg",
+    "candidate": "frame_15_63.1s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on a magazine.",
+    "seconds": 7.472,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_16_67.5s.jpg",
+    "candidate": "frame_16_67.5s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on a computer screen.",
+    "seconds": 6.009,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_17_71.9s.jpg",
+    "candidate": "frame_17_71.9s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with the words \"the wheel\" on it.",
+    "seconds": 6.698,
+    "tokens": 22,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_18_76.2s.jpg",
+    "candidate": "frame_18_76.2s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on his head with the words \"to work\" written on it.",
+    "seconds": 7.717,
+    "tokens": 23,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_19_80.6s.jpg",
+    "candidate": "frame_19_80.6s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat with words that say basic level.",
+    "seconds": 7.718,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_20_85s.jpg",
+    "candidate": "frame_20_85s",
+    "method": "stretched",
+    "caption": "A man with a beard and a quote on it.",
+    "seconds": 5.323,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_21_89.3s.jpg",
+    "candidate": "frame_21_89.3s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat on sitting in a chair.",
+    "seconds": 5.807,
+    "tokens": 15,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "stretched_frame_22_93.7s.jpg",
+    "candidate": "frame_22_93.7s",
+    "method": "stretched",
+    "caption": "A man with a beard and a hat that says \"is to support\" on it.",
+    "seconds": 5.774,
+    "tokens": 19,
+    "eos_reached": true,
+    "status": "success"
+  }
+]

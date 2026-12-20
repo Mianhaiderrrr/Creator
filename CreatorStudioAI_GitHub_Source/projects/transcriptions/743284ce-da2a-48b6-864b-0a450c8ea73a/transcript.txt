@@ -1,0 +1,273 @@
+# Transcript of the original video
+# 787 words, video length 629.9s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[17.28-17.92] w0-w0: Hello,~
+[18.24-18.30] w1-w1: Mr.
+[18.68-18.88] w2-w2: Snail!
+(pause 0.6s)
+[19.50-21.88] w3-w10: Oh, you cute little corn,~ you were~ sparesome.
+(pause 0.7s)
+[22.60-23.30] w11-w12: That name,
+[23.74-24.50] w13-w14: bonus points!
+(pause 3.7s)
+[28.24-30.60] w15-w23: Can't believe we got stuck with the tree hugger.
+[30.78-34.58] w24-w41: If I have to hear the Latin name for one more animal I~ swear I'm gonna kill~ her.~
+[34.98-35.86] w42-w44: Relax sugar~ buns.
+[36.30-39.04] w45-w55: While she does all the work we'll have all the fun.
+[39.34-41.70] w56-w63: Yeah and~ get wasted out of our minds.
+(pause 0.9s)
+[42.64-43.66] w64-w67: Where have~ you man?
+[44.14-47.90] w68-w81: Come on team we~ mustn't dilly -dally when there's so much nature to see.
+(pause 0.6s)
+[48.54-52.50] w82-w96: I was thinking we should We~ call our class project Fun~ Guys in a Forest!
+(pause 1.0s)
+[53.54-54.08] w97-w98: Get it?
+[54.32-57.32] w99-w109: Because we're a group of fun guys and also fun guys.
+[57.76-57.98] w110-w110: Shush!
+(pause 0.8s)
+[58.80-61.20] w111-w118: Bethy's~ a work~ team and she's in distress.
+(pause 1.6s)
+[62.84-64.92] w119-w125: There then,~ little monsters~ in a flower.
+(pause 1.7s)
+[66.64-67.20] w126-w126: Oh,
+[67.60-68.64] w127-w130: look at her go.
+(pause 1.6s)
+[70.26-70.82] w131-w131: Wow.
+(pause 0.7s)
+[71.48-72.64] w132-w136: Out of the way, Dorkwad.
+[72.92-73.88] w137-w139: We're camping here.
+(pause 0.7s)
+[74.58-74.90] w140-w140: Finally.
+(pause 0.7s)
+[75.60-77.10] w141-w146: Time to get that barbecue burning.
+[77.10-79.04] w147-w149: Oh,~ oh~ dear!
+(pause 11.7s)
+[90.72-94.92] w150-w160: Easy~ guys, we're supposed to be studying nature, not wrecking it!
+(pause 0.7s)
+[95.58-96.06] w161-w162: Piss break!
+(pause 4.7s)
+[100.77-101.12] w163-w163: Oi!
+[101.50-102.04] w164-w165: Fungus freak!
+[102.40-104.20] w166-w172: Make yourself useful and fix the tent!
+[104.20-104.66] w173-w173: Ooh,~
+(pause 0.7s)
+[105.34-107.40] w174-w179: a bit of friendly campsite ribbing.
+[107.96-108.42] w180-w180: Fun.
+(pause 0.6s)
+[109.04-109.26] w181-w181: Ah.~
+(pause 0.7s)
+[109.96-112.42] w182-w190: She wouldn't survive five minutes alone in these woods.
+[112.92-116.00] w191-w199: Yeah, she's a real weenie, that one, isn't it?
+(pause 0.8s)
+[116.80-117.32] w200-w201: Oi, Phil,
+[117.70-118.64] w202-w205: ah,~ no sausages coming.
+[119.02-119.62] w206-w207: Almost ready.
+(pause 1.1s)
+[120.70-122.24] w208-w213: We~ need a bit more salt.
+(pause 2.6s)
+[124.80-125.12] w214-w214: Oh.~
+(pause 2.7s)
+[127.80-128.36] w215-w215: Huh?~
+(pause 27.7s)
+[156.04-157.08] w216-w217: It's incredible.
+[157.68-158.34] w218-w221: It's a new species.
+(pause 0.9s)
+[159.22-161.18] w222-w228: What the bloody hell are those things?
+[161.18-164.12] w229-w235: It's like a no -shag -to~ -mushroom!
+[164.14-164.98] w236-w239: I'm~ at~ the sun,~
+[165.42-165.84] w240-w241: we're~ crazy,
+[166.22-172.66] w242-w259: crazy~ young We won't stop till~ the day is fun Crazy,~ ay -ay -ay -yum -yum We can~
+[172.66-177.12] w260-w268: watch wherever we run Crazy,~ crazy, crazy go~ Yay!
+[177.50-179.02] w269-w271: They're absolutely adorable!
+(pause 0.6s)
+[179.64-181.62] w272-w275: Yeah, absolutely bloody adorable!
+[182.06-185.42] w276-w289: And I bet we'll make a fortune if we catch one of those things.
+[185.70-186.66] w290-w292: We'd be famous!
+[186.96-187.76] w293-w295: Get on MTV!
+[188.28-189.50] w296-w301: I wonder what they taste like?
+[189.50-191.80] w302-w308: Oh,~ we really shouldn't disrupt their habitat.
+(pause 0.7s)
+[192.52-193.04] w309-w309: Right.
+[193.46-193.96] w310-w310: Sure.
+(pause 1.0s)
+[194.94-195.18] w311-w311: Sure.
+(pause 0.8s)
+[196.02-196.44] w312-w312: Greetings.
+(pause 1.3s)
+[197.78-197.80] w313-w313: Welcome,
+[198.26-198.44] w314-w314: friends.
+(pause 0.8s)
+[199.24-200.36] w315-w318: I'll be right down.
+(pause 4.9s)
+[205.30-208.42] w319-w326: Could I interest you in some peppermint tea?
+[208.90-210.22] w327-w330: What are you guys?
+[210.68-211.40] w331-w333: We are sprites.
+[211.84-213.82] w334-w339: We sprite balanced to the forest.
+[214.40-215.66] w340-w345: We take care of the animals.
+[216.22-216.28] w346-w346: Plants.~
+(pause 0.8s)
+[217.12-217.14] w347-w347: Birds.
+[217.12-217.60] w348-w348: Huh?~
+(pause 2.4s)
+[219.98-220.62] w349-w349: Well,~
+(pause 0.7s)
+[221.28-221.44] w350-w350: guys,
+(pause 1.1s)
+[222.52-223.12] w351-w352: guys, I...
+[223.70-223.92] w353-w353: Huh?
+(pause 2.7s)
+[226.62-227.26] w354-w355: Hey, uh,~
+[227.68-228.96] w356-w358: little mushroom geezer.
+[229.28-230.66] w359-w367: You call with us camping here for the night?
+(pause 0.7s)
+[231.38-231.92] w368-w368: Absolutely.
+(pause 0.9s)
+[232.78-235.68] w369-w379: A friend of the forest is a friend of the sprites.~
+(pause 1.6s)
+[237.30-242.46] w380-w390: Maybe, maybe it was just ketchup or something like red paint?
+[242.46-248.00] w391-w401: Yeah, maybe they were just painting their little hats or something.
+(pause 4.8s)
+[252.82-253.82] w402-w402: Guys?~
+(pause 5.5s)
+[259.28-260.28] w403-w403: Guys?
+(pause 1.0s)
+[261.28-263.48] w404-w407: Guys, this isn't funny.
+(pause 1.7s)
+[265.20-265.56] w408-w408: Guys?
+(pause 6.9s)
+[272.46-274.20] w409-w412: Ready,~ set,~ ready,~ freeze,~
+[274.62-275.40] w413-w414: ready,~ go!
+(pause 11.9s)
+[287.26-289.60] w415-w423: We're~ just going~ to catch one with their psycho.
+[290.18-291.26] w424-w432: They've got to get me out of these hurries.
+[291.64-292.24] w433-w437: They've got to get us.
+[292.58-292.80] w438-w438: Ready,
+[293.26-293.94] w439-w441: set,~ ready, go!
+(pause 1.4s)
+[295.36-295.76] w442-w442: Hurry!
+[295.76-297.38] w443-w445: Fight~ for death,~
+[297.70-298.08] w446-w447: for~ defense,
+[298.58-302.62] w448-w456: for only...~ You picked the wrong camping spot, bitches.
+(pause 1.0s)
+[303.58-304.28] w457-w458: Straight~ up!~
+(pause 13.2s)
+[317.52-320.18] w459-w463: Take~ that,~ you little freaks!
+(pause 1.2s)
+[321.42-322.36] w464-w465: Destroy~ this!
+(pause 3.4s)
+[325.76-326.78] w466-w467: Oh,~ god.~
+(pause 1.3s)
+[328.10-328.34] w468-w468: Oh.~
+(pause 2.2s)
+[330.58-331.46] w469-w470: Oh!~ Oh!~
+(pause 3.0s)
+[334.46-335.02] w471-w471: Oh,~
+[335.52-336.02] w472-w472: no.~
+(pause 2.6s)
+[338.58-338.66] w473-w473: Oh.~
+[338.98-339.36] w474-w475: Oh, Cori!
+(pause 1.6s)
+[340.96-341.24] w476-w476: Oh!
+[341.80-342.52] w477-w477: Haru!~
+(pause 1.0s)
+[343.54-345.54] w478-w479: Oh,~ oh!~
+(pause 0.7s)
+[346.24-346.42] w480-w480: Oh!~
+(pause 3.8s)
+[350.20-351.20] w481-w481: Ahh!~
+[351.78-351.98] w482-w482: Ah!~
+[352.48-352.88] w483-w483: Ah!~
+(pause 0.8s)
+[353.66-353.84] w484-w484: Oh!~
+[354.34-354.56] w485-w485: Oh!~
+[355.14-355.26] w486-w486: Oh!
+[355.74-357.52] w487-w489: Check~ it~ out!
+[357.86-358.54] w490-w492: Check it out!
+[358.94-358.96] w493-w495: Check~ it out!
+[358.94-359.14] w496-w497: Help~ me!
+(pause 0.8s)
+[359.96-360.42] w498-w499: Help~ me!
+(pause 1.1s)
+[361.52-361.54] w500-w500: Oh,~
+[362.10-362.12] w501-w501: no!
+(pause 1.9s)
+[364.04-365.10] w502-w503: Oh,~ no!
+(pause 1.6s)
+[366.68-367.80] w504-w505: Sweet~ cake!~
+(pause 1.9s)
+[369.70-370.02] w506-w506: No!~
+(pause 0.8s)
+[370.86-371.96] w507-w508: No, puppy!~
+(pause 2.4s)
+[374.40-374.66] w509-w509: No!
+(pause 0.6s)
+[375.30-375.52] w510-w510: Oh!~
+(pause 0.8s)
+[376.30-376.50] w511-w511: Oh!~
+(pause 0.7s)
+[377.20-377.36] w512-w512: Oh!~
+(pause 21.9s)
+[399.30-401.32] w513-w515: I~ can't swim!
+[401.72-402.50] w516-w518: I can't swim!
+(pause 29.8s)
+[432.32-434.12] w519-w524: I~ don't want to hurt you!
+[434.30-435.56] w525-w528: Just keep your distance!
+(pause 1.1s)
+[436.70-440.20] w529-w536: All~ right then, eat salty little green bastards!
+(pause 25.4s)
+[465.56-467.38] w537-w541: Ha,~ ha, ha, ha, ha!
+[467.38-467.52] w542-w542: Whoa!
+(pause 2.2s)
+[469.68-469.82] w543-w543: Ah!~
+(pause 0.8s)
+[470.66-470.82] w544-w544: Ah!~
+(pause 2.4s)
+[473.26-473.52] w545-w545: Ah!~
+(pause 1.7s)
+[475.20-475.32] w546-w546: Ah!~
+(pause 1.3s)
+[476.66-477.04] w547-w548: Ah!~ Now,~
+[477.36-477.38] w549-w549: ah,~
+[477.90-477.92] w550-w550: ah!
+[478.00-478.30] w551-w551: Ah!
+[478.48-482.94] w552-w562: Those~ punks treated the world as their own personal rubbish bin,
+[483.28-485.20] w563-w567: and you set them free.
+[485.64-487.30] w568-w571: Now you'll join them.
+[487.76-488.16] w572-w572: Ah!
+[488.48-488.80] w573-w573: Ah!
+(pause 1.0s)
+[489.78-490.36] w574-w574: Ah!
+[490.64-490.72] w575-w575: Ah!
+(pause 0.9s)
+[491.60-492.06] w576-w576: Huh?~
+(pause 1.6s)
+[493.62-493.96] w577-w577: Huh?
+[493.96-496.44] w578-w578: Oh~
+(pause 28.5s)
+[524.94-527.96] w579-w586: Oh!~ I'll give you that one, brother bird.
+(pause 1.9s)
+[529.82-531.00] w587-w588: Alright,~ sprites,
+[531.48-534.78] w589-w597: let's burn the bodies and have some peppermint tea.
+[534.78-538.00] w598-w605: And~ keep~ in touch, where~ are~ we wrong?~
+[538.48-539.08] w606-w607: Die -dee,
+[539.42-545.84] w608-w625: die -dilly, before it steals~ our happy home Ho,~ ho, ha, ha, we all together now Straightly,~ straight,
+[545.96-547.14] w626-w630: straight, is~ it the sun?
+[547.68-549.58] w631-w637: Straightly, straight, straight, is~ it the sun?
+[549.68-554.48] w638-w652: We~ will stop till~ the day is done~ Straightly, aye, aye, aye, yum, yum Danger,
+[554.80-560.90] w653-w670: danger, I'm a forest ranger About~ and clear the way I'm about to blast this~ dick like plastic
+[560.90-562.56] w671-w674: Whatcha mama gonna say?
+(pause 0.7s)
+[563.26-568.70] w675-w692: I'm~ about~ to drop it, stanky, drop it, I'ma just catch ya~ in steam~ Now pillage and loot~
+[568.70-572.32] w693-w705: it, I'ma pollute it, lake to the river to the stream called~ Spa~
+(pause 8.4s)
+[580.76-583.46] w706-w713: I'm~ a~ little deary and~ call me cavalry,~
+[583.84-587.06] w714-w725: try to cut me down to size One~ of these, my announcer,
+[587.50-587.68] w726-w726: driver,
+[588.02-593.20] w727-w744: bouncer, baking~ me cakes and pies Yeah,~ this camp is a call~ out, here come the fallout Me
+[593.20-597.84] w745-w762: and my crew don't play My boots~ on the log, on the leaf, on the frog cut Words~
+[597.84-603.14] w763-w778: in~ the tree to~ say, hey, hey, hey City~ kid, city kid rock City kid rock
+(pause 1.1s)
+[604.22-605.86] w779-w783: City kid, city kid rock
+(pause 0.7s)
+[606.54-607.68] w784-w786: City kid rock

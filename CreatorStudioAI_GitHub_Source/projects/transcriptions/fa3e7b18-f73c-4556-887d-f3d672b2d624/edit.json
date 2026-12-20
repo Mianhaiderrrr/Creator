@@ -1,0 +1,15 @@
+{
+ "source": "C:\\CreatorStudioAI\\media\\e554da36-7873-47e7-ad94-14f692fd1010.mp4",
+ "language": "en",
+ "whisper_model": "small.en",
+ "source_info": {
+  "width": 480,
+  "height": 848,
+  "fps": 29.915338743894758,
+  "duration": 11.799967,
+  "has_audio": true,
+  "audio_rate": 44100
+ },
+ "fps": 30,
+ "silence_cut": true
+}

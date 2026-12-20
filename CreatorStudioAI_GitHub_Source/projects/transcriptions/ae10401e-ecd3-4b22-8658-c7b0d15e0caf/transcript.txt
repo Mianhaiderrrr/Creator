@@ -1,0 +1,17 @@
+# Transcript of the original video
+# 14 words, video length 184.7s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[4.30-30.00] w0-w7: I'm~ going~ to show~ you how~ this~ works.~
+(pause 90.0s)
+[120.00-120.30] w8-w8: AHH!~
+(pause 9.4s)
+[129.70-130.74] w9-w9: AHH!
+(pause 6.3s)
+[137.04-138.44] w10-w10: AHH!
+(pause 2.7s)
+[141.14-141.56] w11-w11: AHH!
+(pause 3.1s)
+[144.64-145.42] w12-w12: F***!~
+(pause 29.2s)
+[174.60-176.00] w13-w13: Help!~

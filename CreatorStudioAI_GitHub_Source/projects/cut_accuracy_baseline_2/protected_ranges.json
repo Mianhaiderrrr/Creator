@@ -1,0 +1,29 @@
+{
+    "version":  1,
+    "ranges":  [
+                   {
+                       "source":  "human_review",
+                       "end":  7.84,
+                       "reason":  "Opening forest establishing shot and title",
+                       "start":  2.3
+                   },
+                   {
+                       "source":  "human_review",
+                       "end":  146.53,
+                       "reason":  "Continuous character and mushroom animation sequence",
+                       "start":  129.61
+                   },
+                   {
+                       "source":  "human_review",
+                       "end":  257.39,
+                       "reason":  "Sleeping-bag, book and mushroom sequence requiring review",
+                       "start":  248.12
+                   },
+                   {
+                       "source":  "human_review",
+                       "end":  621,
+                       "reason":  "Preserve Blender closing credits and fade",
+                       "start":  618
+                   }
+               ]
+}

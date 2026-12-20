@@ -1,0 +1,244 @@
+{
+  "results": [
+    {
+      "image": "candidate_01_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see a group of people standing on the ground. In the background, we can see a group of trees, a fence and the sky which looks cloudy.",
+      "generated_tokens": 36,
+      "eos_reached": true,
+      "generation_seconds": 2.368
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "A group of people are standing together and posing for a picture.",
+      "generated_tokens": 13,
+      "eos_reached": true,
+      "generation_seconds": 0.751
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A group of people are standing together. The people are wearing sunglasses.",
+      "generated_tokens": 14,
+      "eos_reached": true,
+      "generation_seconds": 0.709
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see an airplane and a car on the ground. In the background, we can see the sky.",
+      "generated_tokens": 25,
+      "eos_reached": true,
+      "generation_seconds": 1.476
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "A plane and a car are on a runway.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.545
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A plane and a car are on the runway.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.545
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see a person wearing blue color dress and I can see the aircraft and the aircraft is in white color. In the background I can see the ground, few trees and the sky.",
+      "generated_tokens": 41,
+      "eos_reached": true,
+      "generation_seconds": 2.665
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "A boy is standing in front of a large machine.",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.636
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A boy is standing in front of a large air balloon. The balloon is red and black. The boy is wearing a blue shirt.",
+      "generated_tokens": 27,
+      "eos_reached": true,
+      "generation_seconds": 1.588
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see a group of people. One person is holding a glass. One person is wearing a cap. In the background, we can see a group of trees and the sky.",
+      "generated_tokens": 40,
+      "eos_reached": true,
+      "generation_seconds": 2.663
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "people sitting on a vehicle and drinking water.",
+      "generated_tokens": 9,
+      "eos_reached": true,
+      "generation_seconds": 0.691
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A scene of a car with people in the back.",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.666
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see number of people are standing. I can also see this image is little bit blurry.",
+      "generated_tokens": 23,
+      "eos_reached": true,
+      "generation_seconds": 1.246
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "people in a stadium",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.26
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A blurry image of a stadium. There are many people in the stadium.",
+      "generated_tokens": 15,
+      "eos_reached": true,
+      "generation_seconds": 1.416
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see a stadium. There are many people. There are many poles. There are many boards with text. There are many objects. In the background of the image there is sky with clouds.",
+      "generated_tokens": 43,
+      "eos_reached": true,
+      "generation_seconds": 2.987
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "A large stadium with many seats and a building that says World Center of RACINO.",
+      "generated_tokens": 18,
+      "eos_reached": true,
+      "generation_seconds": 1.044
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "The image is a sports stadium. There are many people in the image. There are many vehicles in the image. There are many seats in the image. There are many people in the image. There are many seats in the image. There are many seats in the image. There is a building in the image. There is a sky in the image.",
+      "generated_tokens": 71,
+      "eos_reached": true,
+      "generation_seconds": 5.363
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see two persons sitting. The person at right is wearing white color dress and the person at left is wearing blue color dress and I can see the person at left is wearing headphones.",
+      "generated_tokens": 41,
+      "eos_reached": true,
+      "generation_seconds": 3.019
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "A man and a woman are sitting in a vehicle and the man is wearing headphones.",
+      "generated_tokens": 17,
+      "eos_reached": true,
+      "generation_seconds": 1.049
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "The image is a video. The main subjects are driving a bus. The man on the right is wearing a hat. The man on the left is wearing headphones.",
+      "generated_tokens": 33,
+      "eos_reached": true,
+      "generation_seconds": 2.454
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see two persons sitting on the couch. In the background I can see a table and a bottle.",
+      "generated_tokens": 25,
+      "eos_reached": true,
+      "generation_seconds": 1.892
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "2 men sitting on a couch playing a game with a remote control.",
+      "generated_tokens": 14,
+      "eos_reached": true,
+      "generation_seconds": 0.764
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "Two men are sitting on a chair and holding a phone. They are laughing.",
+      "generated_tokens": 16,
+      "eos_reached": true,
+      "generation_seconds": 0.936
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see a person lying on the bed. In the background of the image there are clothes. At the top of the image there is some text.",
+      "generated_tokens": 34,
+      "eos_reached": true,
+      "generation_seconds": 2.333
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "2 men in blue shirts are in a room with white sheets.",
+      "generated_tokens": 13,
+      "eos_reached": true,
+      "generation_seconds": 0.773
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "A man is being lifted by another man. The man is smiling.",
+      "generated_tokens": 14,
+      "eos_reached": true,
+      "generation_seconds": 0.861
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "generated_tokens": 64,
+      "eos_reached": true,
+      "generation_seconds": 4.693
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe the image, including the setting, people, activities and important objects.",
+      "caption": "seabelt's meeting room",
+      "generated_tokens": 6,
+      "eos_reached": true,
+      "generation_seconds": 0.381
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe the main subjects, their actions, and the setting shown in the image.",
+      "caption": "seatbelts in a room with people doing different activities",
+      "generated_tokens": 12,
+      "eos_reached": true,
+      "generation_seconds": 0.715
+    }
+  ]
+}

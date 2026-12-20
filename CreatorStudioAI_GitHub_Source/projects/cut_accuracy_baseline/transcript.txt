@@ -1,0 +1,309 @@
+# Transcript of the original video
+# 1683 words, video length 675.4s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[0.00-3.90] w0-w12: When~ a~ jet flies in~ the~ centre,~ a~ flight flies~ in~ the~ centre.
+[4.40-6.86] w13-w21: And~ in~ this~ sense,~ a~ private jet might~ fly.
+[7.24-11.06] w22-w39: But~ if~ a~ jet flies, a~ first~ -class seat might fly,~ or~ a blimp might fly, or a~
+[11.06-13.92] w40-w56: horse~ might fly from~ the centre.~ That~ means~ you~ get~ all~ the~ luxurious planes on~ the flight.~
+(pause 1.4s)
+[15.30-17.46] w57-w65: Then~ you fall~ on~ the plane of~ the~ plane.
+(pause 0.9s)
+[18.38-19.06] w66-w70: That~ way,~ it's~ super~ easy.~
+[19.48-20.44] w71-w80: If~ there's~ a plane~ that's~ on~ top~ of the~ flight,~
+[20.82-22.98] w81-w88: then~ I'd~ be~ nervous~ if~ I~ stayed~ there,~
+[23.34-26.24] w89-w104: but~ I~ weren't working~ on~ the~ flight first.~ But~ you'll~ be~ right~ back.~ What~ is~ that?~
+(pause 2.3s)
+[28.54-30.06] w105-w107: What~ is that?
+[30.46-31.20] w108-w110: A~ lawnmower engine!
+(pause 1.6s)
+[32.77-33.98] w111-w119: How~ many~ people~ have~ been~ waiting~ for this~ for?~
+(pause 5.0s)
+[38.94-42.02] w120-w123: Oh~ no...~ Oh~ no...~
+[42.52-45.02] w124-w129: Are~ you gonna~ be~ safe, Jimmy?
+[45.42-47.64] w130-w136: You~ can't~ put~ any~ camera~ in~ there!~
+(pause 0.7s)
+[48.36-49.06] w137-w141: Why~ am~ I sitting~ here?~
+[49.46-50.42] w142-w146: Can~ you~ get~ your~ seatbelt?
+[51.00-52.08] w147-w151: I~ can't wear~ this~ one!~
+(pause 1.1s)
+[53.22-53.88] w152-w158: Why~ do~ you want to wear this?
+(pause 2.1s)
+[56.00-56.60] w159-w163: What~ are~ you doing here?~
+(pause 0.7s)
+[57.26-57.76] w164-w167: I'm~ taking~ a~ channel.~
+(pause 0.7s)
+[58.44-61.28] w168-w182: I'm~ putting~ in~ footage of~ you.~ Are~ you going~ to land in~ this~ land?~ Yes.~
+(pause 1.1s)
+[62.38-63.58] w183-w186: No~ way!~ Please,~ please!~
+(pause 0.9s)
+[64.50-65.10] w187-w192: You're~ going~ to get~ a salary?
+(pause 0.6s)
+[65.74-66.72] w193-w196: What~ are~ you doing?
+[66.72-68.88] w197-w209: I'm~ going~ to take~ a crazy look.~ I'm~ going to take~ a video.~
+(pause 0.7s)
+[69.62-71.70] w210-w217: I'm~ going to take~ a plane ticket first.~
+(pause 0.7s)
+[72.44-73.96] w218-w224: I'm~ going to take a train~ first.~
+[74.48-76.76] w225-w233: Oh my god, I'm~ going to take~ a plane.
+[76.74-77.26] w234-w237: I'm going to land.
+(pause 2.7s)
+[79.96-80.50] w238-w241: I'm~ going to land.
+[80.48-83.76] w242-w247: You~ should~ have~ a~ plane ticket,
+[84.16-84.84] w248-w253: I'm~ going~ to take~ a dollar.~
+(pause 60.1s)
+[144.96-146.54] w254-w263: and~ I~ eat~ like~ that,~ I~ can't~ get~ Wi~ -Fi.
+[146.72-146.74] w264-w268: I~ have~ no~ phone~ card,~
+(pause 0.9s)
+[147.62-149.56] w269-w274: but~ my~ seat~ is~ the~ $30.~
+[150.10-151.80] w275-w282: I~ am~ using~ my~ CompuTime~ for~ my~ word.~
+(pause 0.8s)
+[152.62-156.08] w283-w300: I~ am~ a~ pre~ -trained~ guy.~ The~ take~ off was~ very~ easy~ to~ know.~ I~ talked~ to carl~
+[156.08-156.10] w301-w303: in~ the~ car,~
+[156.62-157.28] w304-w309: and~ they~ left~ me a~ TV.~
+(pause 0.8s)
+[158.10-159.70] w310-w318: And~ I~ felt~ like~ I~ was~ on~ the~ flight.
+[160.06-160.76] w319-w323: My~ representative~ now~ says~ that,~
+[161.18-161.36] w324-w334: I~ am~ going~ to be~ taking~ a~ leak~ from~ my~ bathroom.~
+(pause 1.0s)
+[162.34-163.80] w335-w346: I~ am~ running~ out~ of all~ the~ things,~ there~ is the~ toilet,~
+[164.22-165.04] w347-w349: or~ the~ shower.
+(pause 1.1s)
+[166.14-169.90] w350-w367: So,~ what~ did~ he~ said?~ He~ said he~ wants~ to take~ a~ leak~ from my house.~ That's~ not~
+[169.88-170.44] w368-w369: the~ shower.~
+[171.04-172.66] w370-w380: He~ said~ he~ wants~ to take~ the~ leak from my wife.~
+(pause 1.0s)
+[173.70-175.38] w381-w398: So,~ we~ were~ able~ to take~ it~ all.~ and~ he's~ also~ not~ certain~ about~ his~ own~ And~ with~
+[175.36-175.50] w399-w399: that,~
+[176.06-180.92] w400-w410: let's go~ with~ this~ plane This~ is~ private~ lounge~ Hey~ Jimmy
+(pause 1.5s)
+[182.44-187.28] w411-w428: Ohh~ I~ am~ an~ idiot~ if~ you~ want~ a~ plane ticket, you~ go~ to~ the office~ Didn't you~
+[187.26-187.28] w429-w434: think~ that~ was~ a~ good~ thing?~
+(pause 0.7s)
+[188.02-194.18] w435-w452: and~ you~ wouldn't understand~ today's~ plane ticket cause~ we~ are~ in~ steers~ Good~ night~ I~ know~ the~ t~
+[194.16-199.02] w453-w467: -shirt is~ crazy~ I~ don't know~ what~ is~ the~ thing~ oh~ my gosh What's~ it?~
+(pause 0.7s)
+[199.68-201.90] w468-w474: It's~ all~ god's~ room What's~ it~ called?~
+(pause 0.8s)
+[202.74-203.88] w475-w481: I~ don't know My~ name~ is Kamal.
+[204.20-208.72] w482-w499: I'm~ from~ Palahasabhini.~ Right~ where~ to?~ But~ this~ plane is planned~ for the~ best~ of~ people~ in~ the~
+[208.72-209.02] w500-w500: world,
+(pause 0.8s)
+[209.84-212.70] w501-w516: So~ I've~ been~ planning~ all~ these~ languages,~ and~ it~ feels~ like we~ are~ jumping jack~ crazy.~
+[213.18-216.02] w517-w529: Right~ right?~ Put~ this~ plane~ into~ two~ chairs, or~ both,~ say the~ TV.
+[216.22-217.46] w530-w537: If~ you~ want~ to dream~ like~ a~ TV,~
+[217.86-219.40] w538-w545: you'll~ be~ able~ to believe~ in~ the~ corona.~
+[219.86-223.94] w546-w563: And~ the~ personal flight attendant wouldn't be~ able~ to serve~ you~ anyway.~ So~ you~ get~ the~ price~ point
+[223.94-226.60] w564-w572: and~ you~ pick~ your~ favorite~ one.~ Or the~ bathroom.
+[227.12-227.56] w573-w575: Could~ be~ I.~
+[228.00-229.30] w576-w579: The~ bathroom is okay.~
+[229.80-231.46] w580-w583: If~ it's~ heated~ floes,~
+[231.84-236.04] w584-w601: it's~ the~ size~ of it.~ I~ think~ it's~ worth~ it~ to~ have~ $1 flight to~ this~ place~ I~
+[236.04-238.96] w602-w619: think~ flight~ is~ the~ best place~ to go~ I~ think~ it's~ worth it I~ think~ it's worth it
+[238.96-245.20] w620-w637: I~ think~ it's worth it And~ if~ you~ have~ room~ for~ the best part A~ queen size~ bed
+(pause 0.8s)
+[245.96-250.32] w638-w655: Ooh~ I~ think~ it's~ worth it~ to~ have a bed~ I~ think it's worth it I~ think it's
+[250.32-262.50] w656-w673: worth it I~ think it's worth it Good~ morning I~ have~ been~ in~ the~ car~ for 2~ years~
+[262.50-268.20] w674-w691: and~ I~ am~ on~ land~ I~ have~ been in~ the~ car for 2~ years I~ have~ been having~
+[268.20-271.08] w692-w698: a~ commercial flight to~ the~ private flight~
+[271.64-273.96] w699-w705: but~ I~ have~ a~ lot~ of money!~
+(pause 0.6s)
+[274.58-278.22] w706-w719: I~ really~ want~ to play!~ This~ is a~ price~ point for~ a~ private~ plane!
+[278.64-279.10] w720-w721: Drive~ it!
+[279.46-280.02] w722-w723: Drive it!
+[280.30-280.82] w724-w725: Drive it!
+[281.24-282.16] w726-w731: I~ am~ going~ to the~ yacht!~
+(pause 0.8s)
+[282.98-287.18] w732-w749: I~ have~ been~ in~ this~ car~ for 2~ years You~ are~ going~ to the~ car~ for~ 2~ years?
+[287.34-289.92] w750-w761: I~ am~ going to the car~ room~ Is~ this~ a~ lounge area?
+[290.16-290.88] w762-w766: Guys,~ where~ are we~ going?
+(pause 1.8s)
+[292.70-293.10] w767-w770: Where~ are you~ going?
+[293.56-295.36] w771-w777: We~ are literally~ in~ a lounge area.
+[295.58-297.22] w778-w785: We~ have~ our~ drinks,~ snacks and a~ movie.~
+(pause 0.8s)
+[298.04-300.74] w786-w792: We~ are~ going~ to the~ private~ bedroom.
+[301.28-301.68] w793-w793: Dude!~
+(pause 0.7s)
+[302.38-302.68] w794-w794: Wooh!~
+[303.22-303.90] w795-w800: We~ are~ going to the hotel.
+[304.40-306.06] w801-w807: And~ we~ are~ going to the bathroom.
+[306.36-307.38] w808-w813: But~ I~ have~ a~ big~ one.~
+(pause 1.8s)
+[309.20-310.16] w814-w815: Come~ on.
+[310.52-310.98] w816-w821: We~ are going to the bathroom.
+[311.42-311.84] w822-w827: We~ are~ going to the exit.~
+(pause 0.7s)
+[312.54-315.00] w828-w837: So~ you~ are~ going to be~ a~ J~ .J~ .J?~
+(pause 0.7s)
+[315.74-317.96] w838-w847: I~ am~ going to be~ a private J .J .J.
+(pause 23.8s)
+[341.74-350.06] w848-w865: I~ think~ we~ should~ go~ to~ the~ We~ are~ going~ to wait~ and~ see~ how~ comfortable~ we~ are.
+[350.20-351.52] w866-w876: I~ think~ we~ are~ going to be~ able~ to get~ it.~
+(pause 0.6s)
+[352.12-352.36] w877-w877: No.~
+(pause 0.6s)
+[352.98-353.20] w878-w878: No.~
+(pause 1.3s)
+[354.52-355.76] w879-w889: I~ think~ we are~ going to be~ able to get it.
+(pause 1.1s)
+[356.82-360.46] w890-w901: Oh~ wow.~ We~ are~ going to have~ steak,~ mashed potatoes and veggies.
+(pause 0.6s)
+[361.10-362.26] w902-w911: And~ we~ are going to make~ a~ very~ good~ pizza.
+(pause 1.8s)
+[364.02-364.50] w912-w912: Yay!
+(pause 2.3s)
+[366.78-369.96] w913-w930: You~ are~ going to have~ to~ make~ a~ favorite~ play~ on~ Youtube.~ You~ are~ going to have~ to
+[369.94-370.58] w931-w934: make~ a pop~ up.
+[370.88-374.94] w935-w944: You~ are going to have to make a pop~ up.
+[374.94-375.68] w945-w950: You~ said~ you're not up there!
+[376.00-376.78] w951-w954: You're~ not up there!
+(pause 8.2s)
+[384.94-388.46] w955-w960: The~ private~ plane is~ really~ cold.~
+(pause 0.7s)
+[389.12-390.94] w961-w972: There's~ a~ plane~ that's~ been~ on~ the~ plane~ for a~ long time.
+[391.22-393.30] w973-w983: The~ plane has~ been~ on~ the plane for a~ long time.
+[393.58-393.78] w984-w988: But~ it's~ not~ like~ this.~
+(pause 2.3s)
+[396.06-398.26] w989-w996: The~ private plane is~ still~ on~ the plane.
+[398.26-399.10] w997-w1005: It's been~ on~ the plane for a long time.
+[399.08-402.62] w1006-w1017: It's been a~ long time since~ I've~ been~ on~ the private~ jet.~
+[403.14-403.60] w1018-w1019: Hey~ guys!
+[403.60-407.94] w1020-w1037: I~ am~ going~ to land this~ place~ Yes,~ I~ am~ going to land this~ place Let~ me~ see~
+[407.92-408.12] w1038-w1039: the~ car~
+(pause 2.2s)
+[410.28-412.42] w1040-w1046: Oh~ my god You~ are~ so~ cool~
+(pause 0.8s)
+[413.18-413.86] w1047-w1049: What~ is~ that?~
+[414.18-414.54] w1050-w1053: Is~ it~ a~ bathroom?~
+(pause 1.9s)
+[416.42-417.42] w1054-w1056: What~ is that?
+[417.50-417.70] w1057-w1060: It~ is a bathroom
+(pause 0.9s)
+[418.56-420.22] w1061-w1067: You~ are~ going~ to fly~ a~ flight?
+[420.64-421.56] w1068-w1074: You~ are~ going~ to fly a flight?
+(pause 1.2s)
+[422.72-426.60] w1075-w1092: And~ you~ are~ going~ to have~ a~ lot~ of extra~ money~ I~ am~ going to buy~ you~ some~
+[426.58-431.90] w1093-w1110: more~ You~ are going to have~ a lot~ of money You~ are going to have~ a lot~ of
+[431.90-432.04] w1111-w1115: money What's~ your phone number?
+[432.34-433.46] w1116-w1120: It's~ not~ a~ phone number.
+(pause 0.9s)
+[434.38-434.96] w1121-w1124: It's an~ ugly bar.
+[435.20-436.86] w1125-w1137: I'll~ show~ you up~ in~ the~ air~ and~ then~ you'll~ be~ in~ it.~
+(pause 1.3s)
+[438.18-438.62] w1138-w1138: Hahaha.~
+[439.04-440.46] w1139-w1144: Oh~ my God.~ My~ heart~ falls.~
+(pause 0.7s)
+[441.18-441.88] w1145-w1147: Oh my God.
+[442.14-443.22] w1148-w1152: You~ were~ such~ a fool.~
+[443.80-445.10] w1153-w1157: No,~ it~ wasn't a~ joke.~
+[445.50-446.72] w1158-w1171: You~ are~ the~ only~ one who~ told~ me~ that.~ Yes,~ I~ am~ a~ fool.
+(pause 1.1s)
+[447.78-448.86] w1172-w1176: Is~ this~ a~ hell~ round?~
+(pause 1.6s)
+[450.50-451.72] w1177-w1182: Ooooh.~ That~ was~ a~ hell round.
+[451.92-453.94] w1183-w1192: It's~ a~ aircraft~ that~ makes~ everything~ look~ like~ the~ best.~
+(pause 0.8s)
+[454.78-456.36] w1193-w1203: They're~ always~ wearing~ it~ and~ they're~ not~ even~ looking~ at it.~
+(pause 1.1s)
+[457.46-458.54] w1204-w1209: The~ man~ is~ a~ mean~ guy.~
+(pause 0.6s)
+[459.16-459.80] w1210-w1212: You're~ a~ woman.~
+(pause 30.0s)
+[489.80-490.14] w1213-w1216: What~ are~ you doing?~
+(pause 0.6s)
+[490.74-491.62] w1217-w1219: You~ are~ perfect.
+[492.18-492.60] w1220-w1222: You~ are cool.~
+(pause 1.0s)
+[493.62-494.20] w1223-w1228: Do~ you know~ who~ I~ am?
+(pause 0.8s)
+[495.04-495.90] w1229-w1233: I~ am from~ the~ crowd.~
+(pause 0.8s)
+[496.72-499.42] w1234-w1247: Karl,~ I~ am~ from~ the~ crowd.~ I~ am~ from~ the~ city~ of Mary~ Moms.
+(pause 0.6s)
+[500.04-502.72] w1248-w1259: I love Karl's mom!~ You~ are~ from~ the city of Mary Moms.
+(pause 2.9s)
+[505.58-508.16] w1260-w1268: Karl, I~ am from the city of Mary Moms.
+[508.36-508.60] w1269-w1275: I~ am~ from~ the city of Cheerleader.~
+(pause 1.8s)
+[510.42-513.66] w1276-w1282: I~ am~ from the~ city of Cheerleader.
+[513.64-514.08] w1283-w1284: Mary~ Moms?
+(pause 1.7s)
+[515.76-519.06] w1285-w1293: You~ are~ not~ a~ man~ with~ private~ plane tickets.~
+(pause 3.0s)
+[522.06-523.36] w1294-w1297: Hi,~ I~ am Swagat.
+[523.58-528.32] w1298-w1315: I~ request you to come~ to~ our~ store~ and~ get~ a~ $10~ request.~ This~ is a~ request from~
+[528.32-529.92] w1316-w1322: us.~ I~ am~ not~ a~ square~ fit.~
+[530.48-531.54] w1323-w1328: I~ am~ not~ a~ square fit.
+[532.00-532.70] w1329-w1334: I~ am~ not~ a~ square fit.
+[532.68-533.24] w1335-w1340: I am~ not~ a~ square fit.
+[533.68-534.48] w1341-w1344: I am~ a~ bedroom.~
+(pause 3.2s)
+[537.66-538.88] w1345-w1347: A~ car~ bedroom.
+[539.36-540.08] w1348-w1350: A car bedroom.
+(pause 1.2s)
+[541.32-542.70] w1351-w1354: I~ am a crew.~
+[543.30-544.22] w1355-w1357: A car bedroom.
+[544.58-545.64] w1358-w1363: A~ bed.~ What~ are~ you doing?
+[545.90-546.46] w1364-w1367: I~ am~ a~ bed.
+[546.96-548.58] w1368-w1374: I~ have~ been~ playing~ bedrooms~ for months.~
+(pause 1.0s)
+[549.60-550.66] w1375-w1377: Gold plated sinks,
+[551.14-551.90] w1378-w1379: multiple showers.
+[552.26-552.58] w1380-w1383: Where~ are~ you going?~
+[553.00-555.56] w1384-w1394: Toilet or~ whatever.~ I have been playing in~ a theatre~ room.
+[555.98-556.44] w1395-w1400: I~ have~ been to~ the~ lounge,
+[556.90-557.98] w1401-w1409: and~ I~ am~ going~ to bed~ for~ a~ while.~
+[558.40-561.32] w1410-w1427: And~ I am~ going to live~ in~ this~ room.~ And~ I~ am~ going to walk~ to~ the~ sofa~
+[561.32-562.10] w1428-w1430: for~ a while.
+[562.50-564.66] w1431-w1440: And I am~ going to spend~ time~ in~ this~ room.~
+(pause 1.0s)
+[565.64-566.68] w1441-w1444: Are~ you ready?~ Yes.~
+(pause 0.6s)
+[567.32-568.44] w1445-w1454: Oh,~ you~ are going~ to have~ to play the~ game.~
+[568.96-570.62] w1455-w1465: I~ am~ going~ to fly~ to~ the bedroom for~ a while.
+[571.12-573.22] w1466-w1476: I~ am~ going to stay~ on~ the~ sofa~ for a while.
+(pause 30.0s)
+[603.22-605.40] w1477-w1490: I'm~ going~ to have~ to get~ a~ plane for~ the~ rest~ of the day.~
+[605.82-606.50] w1491-w1494: Come~ on, let's go.
+[606.76-607.36] w1495-w1498: Excuse me, ma 'am.
+[607.54-608.10] w1499-w1501: Yes,~ I'm~ here.~
+[608.60-609.66] w1502-w1506: You're~ a gas station chocolate.
+[609.82-610.08] w1507-w1508: Yes,~ please.~
+(pause 1.6s)
+[611.66-612.38] w1509-w1514: You're~ not~ going~ to be~ here.~
+(pause 0.6s)
+[613.02-614.56] w1515-w1521: You're~ going~ to be~ a~ chocolate surf.~
+[615.08-616.56] w1522-w1533: Yes, I'm going~ to be here.~ You're~ going to be a~ festival.~
+[616.92-618.50] w1534-w1541: You're~ going to be the~ highest rated chocolates.
+[618.76-621.06] w1542-w1545: What's~ your~ secret room?
+[621.40-621.70] w1546-w1552: I'm~ going~ to be~ a~ secret~ room.
+[621.68-622.34] w1553-w1558: You're~ going to be a~ crook.
+[622.84-623.48] w1559-w1564: I'm~ going to be~ a~ crook.
+(pause 1.6s)
+[625.06-625.86] w1565-w1566: Attention~ boys.
+[626.20-627.84] w1567-w1574: I'm~ going to take off my~ seat~ belt.~
+(pause 0.6s)
+[628.46-629.10] w1575-w1582: I'm~ going to take off my seat belt.
+[629.26-629.70] w1583-w1584: Thank you.
+[629.70-630.40] w1585-w1585: Aaaah!~
+(pause 1.6s)
+[631.96-632.42] w1586-w1586: Basically,
+[632.90-634.04] w1587-w1594: it's~ not~ like~ a~ plane that~ can't suffer.
+[634.56-635.30] w1595-w1596: Business people?
+[635.48-636.76] w1597-w1603: I~ don't know what~ the~ problem is.
+[637.04-638.28] w1604-w1612: Oh,~ I've~ never~ seen~ a~ plane like~ this before.
+(pause 0.8s)
+[639.10-641.88] w1613-w1621: This price point is~ the~ highest quality food served.~
+[642.44-646.88] w1622-w1634: When~ a~ plane comes~ in,~ it's~ going~ to be a~ private master~ suite.
+[647.44-648.42] w1635-w1640: Do~ you want to join~ us?~
+(pause 1.9s)
+[650.30-651.40] w1641-w1646: Do~ you want~ to join~ us?
+(pause 0.6s)
+[652.04-652.22] w1647-w1647: No.~
+[652.60-653.84] w1648-w1654: You~ can~ join~ us on~ Disney World.
+[654.40-656.06] w1655-w1662: And~ you~ can join~ us on Disney~ World.
+[656.04-657.20] w1663-w1669: You~ can join us on Disney World.
+(pause 0.8s)
+[657.98-658.64] w1670-w1672: Oh~ my God!
+[658.64-662.74] w1673-w1682: If~ you enjoyed~ this video, please like,~ comment and subscribe!

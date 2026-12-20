@@ -1,0 +1,5 @@
+# Transcript of the original video
+# 5 words, video length 18.4s. Times are seconds. wN = word index (use these in edits.json).
+# Words marked ~ were heard with low confidence.
+
+[16.96-18.38] w0-w4: The~ forecast is~ cloudy tonight.

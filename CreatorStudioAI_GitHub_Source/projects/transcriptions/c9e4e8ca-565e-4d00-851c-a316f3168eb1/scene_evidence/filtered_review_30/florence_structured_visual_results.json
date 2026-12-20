@@ -1,0 +1,364 @@
+{
+  "status": "completed",
+  "prompt": "Describe the image using these labels: Subject: main visible person or object. Action: what is visibly happening. Environment: surroundings and setting. Objects: important visible objects. Uncertainty: details that are unclear. Mention only details supported by the image.",
+  "decoding": "greedy",
+  "max_new_tokens": 120,
+  "image_count": 20,
+  "results": [
+    {
+      "filename": "candidate_01_after.jpg",
+      "caption": "environment environment. Objects.Unertainty",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        4,
+        42640,
+        4,
+        9685,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.563
+    },
+    {
+      "filename": "candidate_01_before.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.205
+    },
+    {
+      "filename": "candidate_02_after.jpg",
+      "caption": "environment. Objects.Unertainty",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        4,
+        42640,
+        4,
+        9685,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.391
+    },
+    {
+      "filename": "candidate_02_before.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.22
+    },
+    {
+      "filename": "candidate_03_after.jpg",
+      "caption": "person in blue shirt standing in front of airplane.",
+      "token_ids": [
+        2,
+        0,
+        5970,
+        11,
+        2440,
+        6399,
+        2934,
+        11,
+        760,
+        9,
+        16847,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.564
+    },
+    {
+      "filename": "candidate_03_before.jpg",
+      "caption": "Person in black shirt sitting on couch. Other objects are visible. Unertainty details are unclear. Mention only details supported by the couch.",
+      "token_ids": [
+        2,
+        0,
+        41761,
+        11,
+        909,
+        6399,
+        2828,
+        15,
+        16433,
+        4,
+        1944,
+        8720,
+        32,
+        7097,
+        4,
+        1890,
+        23801,
+        2553,
+        1254,
+        32,
+        4381,
+        4,
+        256,
+        19774,
+        129,
+        1254,
+        2800,
+        30,
+        5,
+        16433,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 1.474
+    },
+    {
+      "filename": "candidate_04_after.jpg",
+      "caption": "environment environment objects objects unclear. Mention only details",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        8720,
+        8720,
+        4381,
+        4,
+        256,
+        19774,
+        129,
+        1254
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.547
+    },
+    {
+      "filename": "candidate_04_before.jpg",
+      "caption": "person in car",
+      "token_ids": [
+        2,
+        0,
+        5970,
+        11,
+        512
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.197
+    },
+    {
+      "filename": "candidate_05_after.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.234
+    },
+    {
+      "filename": "candidate_05_before.jpg",
+      "caption": "blimp",
+      "token_ids": [
+        2,
+        0,
+        3662,
+        11850
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.172
+    },
+    {
+      "filename": "candidate_06_after.jpg",
+      "caption": "environment environment objects objects objects unclear. Mention only details supported by the building.",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        8720,
+        8720,
+        8720,
+        4381,
+        4,
+        256,
+        19774,
+        129,
+        1254,
+        2800,
+        30,
+        5,
+        745,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.926
+    },
+    {
+      "filename": "candidate_06_before.jpg",
+      "caption": "environment environment. Objects.Unertainty",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        4,
+        42640,
+        4,
+        9685,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.432
+    },
+    {
+      "filename": "candidate_07_after.jpg",
+      "caption": "environment environment. Objects.Unertainty",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        4,
+        42640,
+        4,
+        9685,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.456
+    },
+    {
+      "filename": "candidate_07_before.jpg",
+      "caption": "blimp",
+      "token_ids": [
+        2,
+        0,
+        3662,
+        11850
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.25
+    },
+    {
+      "filename": "candidate_08_after.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.319
+    },
+    {
+      "filename": "candidate_08_before.jpg",
+      "caption": "Person bending over a shelf. Other objects are visible.",
+      "token_ids": [
+        2,
+        0,
+        41761,
+        33842,
+        81,
+        10,
+        15263,
+        4,
+        1944,
+        8720,
+        32,
+        7097,
+        4
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.96
+    },
+    {
+      "filename": "candidate_09_after.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.275
+    },
+    {
+      "filename": "candidate_09_before.jpg",
+      "caption": "Person holding a plastic bag. Other objects are visible. Unertainty",
+      "token_ids": [
+        2,
+        0,
+        41761,
+        1826,
+        10,
+        4136,
+        3298,
+        4,
+        1944,
+        8720,
+        32,
+        7097,
+        4,
+        1890,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.984
+    },
+    {
+      "filename": "candidate_10_after.jpg",
+      "caption": "unanswerable",
+      "token_ids": [
+        2,
+        0,
+        879,
+        27740,
+        868
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.266
+    },
+    {
+      "filename": "candidate_10_before.jpg",
+      "caption": "environment environment objects objects visible.Unertainty",
+      "token_ids": [
+        2,
+        0,
+        1737,
+        1737,
+        8720,
+        8720,
+        7097,
+        4,
+        9685,
+        23801,
+        2553
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.77
+    }
+  ]
+}

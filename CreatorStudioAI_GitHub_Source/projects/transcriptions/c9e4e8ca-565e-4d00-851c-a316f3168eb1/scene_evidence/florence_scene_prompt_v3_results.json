@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image we can see a stadium. There are many people. There are many poles. There are many boards with text. There are many objects. In the background of the image there is sky with clouds.",
+      "generated_tokens": 43,
+      "eos_reached": true,
+      "generation_seconds": 2.692
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe the main scene and the objects visible in it.",
+      "caption": "A stadium with many seats.",
+      "generated_tokens": 6,
+      "eos_reached": true,
+      "generation_seconds": 0.337
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe in detail what is shown in the image.",
+      "caption": "In this image I can see the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "generated_tokens": 64,
+      "eos_reached": true,
+      "generation_seconds": 4.691
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe the main scene and the objects visible in it.",
+      "caption": "people in a room with a table in the middle",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.515
+    }
+  ]
+}

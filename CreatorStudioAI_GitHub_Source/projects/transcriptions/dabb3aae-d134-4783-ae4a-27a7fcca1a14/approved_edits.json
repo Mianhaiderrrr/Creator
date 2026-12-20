@@ -1,0 +1,14 @@
+{
+  "job_id": "dabb3aae-d134-4783-ae4a-27a7fcca1a14",
+  "approved_count": 1,
+  "approved_edits": [
+    {
+      "id": 1,
+      "from_s": 12.360000000000001,
+      "to_s": 12.74,
+      "reason": "pause",
+      "text": ""
+    }
+  ],
+  "rendered": false
+}

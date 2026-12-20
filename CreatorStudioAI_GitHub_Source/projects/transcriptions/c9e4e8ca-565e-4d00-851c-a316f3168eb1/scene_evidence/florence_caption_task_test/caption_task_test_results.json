@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "prompt": "<CAPTION>",
+  "frame_count": 4,
+  "successful_captions": 4,
+  "results": [
+    {
+      "interval": "candidate_01_before",
+      "timestamp_seconds": null,
+      "frame_file": "candidate_01_before.jpg",
+      "prompt": "<CAPTION>",
+      "caption": "CAPTION",
+      "status": "generated"
+    },
+    {
+      "interval": "candidate_01_after",
+      "timestamp_seconds": null,
+      "frame_file": "candidate_01_after.jpg",
+      "prompt": "<CAPTION>",
+      "caption": "CAPTION",
+      "status": "generated"
+    },
+    {
+      "interval": "candidate_09_before",
+      "timestamp_seconds": null,
+      "frame_file": "candidate_09_before.jpg",
+      "prompt": "<CAPTION>",
+      "caption": "CAPTION",
+      "status": "generated"
+    },
+    {
+      "interval": "candidate_09_after",
+      "timestamp_seconds": null,
+      "frame_file": "candidate_09_after.jpg",
+      "prompt": "<CAPTION>",
+      "caption": "CAPTION",
+      "status": "generated"
+    }
+  ],
+  "note": "Machine-generated captions; not visually verified."
+}

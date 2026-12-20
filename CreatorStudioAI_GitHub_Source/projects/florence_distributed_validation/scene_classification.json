@@ -1,0 +1,155 @@
+{
+  "status": "completed",
+  "source": "visual_analysis.json",
+  "classification_method": "caption_keyword_heuristic",
+  "frame_count": 6,
+  "classified_frames": 5,
+  "results": [
+    {
+      "candidate_id": 3,
+      "frame_label": "after",
+      "timestamp_seconds": 9.142,
+      "caption": "A picture of a flight with a $10,000 sign.",
+      "primary_category": "object_scene",
+      "scene_tags": [
+        "object_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "object_scene",
+          "matched_terms": [
+            "sign"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 72,
+      "frame_label": "after",
+      "timestamp_seconds": 138.771,
+      "caption": "A man sitting on a seat in an airplane.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene",
+        "vehicle"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "man"
+          ]
+        },
+        {
+          "category": "vehicle",
+          "matched_terms": [
+            "airplane"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 142,
+      "frame_label": "after",
+      "timestamp_seconds": 272.472,
+      "caption": "A car and a plane are in the water.",
+      "primary_category": "vehicle",
+      "scene_tags": [
+        "vehicle"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "vehicle",
+          "matched_terms": [
+            "plane",
+            "car"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 216,
+      "frame_label": "after",
+      "timestamp_seconds": 395.561,
+      "caption": "A man is sitting on an airplane and he is smiling.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene",
+        "vehicle"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "man"
+          ]
+        },
+        {
+          "category": "vehicle",
+          "matched_terms": [
+            "airplane"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 304,
+      "frame_label": "after",
+      "timestamp_seconds": 539.438,
+      "caption": "A bathroom with a blue and white wall.",
+      "primary_category": "unknown",
+      "scene_tags": [],
+      "classification_confidence": "none",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 363,
+      "frame_label": "after",
+      "timestamp_seconds": 660.76,
+      "caption": "A group of people sitting around a table eating food.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene",
+        "furniture"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "people"
+          ]
+        },
+        {
+          "category": "furniture",
+          "matched_terms": [
+            "table"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    }
+  ],
+  "note": "Heuristic labels based only on machine-generated captions. They are unverified suggestions, not automatic editing decisions."
+}

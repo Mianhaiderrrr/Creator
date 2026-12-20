@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "frame_count": 6,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "before",
+      "timestamp_seconds": 3.292,
+      "frame_file": "scene_evidence/scene_000_before.jpg",
+      "caption": "A black and white image of the logo for Blender.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 1.26,
+        "contrast": 8.04,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted_retry"
+      }
+    },
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 4.792,
+      "frame_file": "scene_evidence/scene_000_after.jpg",
+      "caption": "A landscape with trees and clouds in the sky.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 110.92,
+        "contrast": 50.06,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 47.208,
+      "frame_file": "scene_evidence/scene_001_before.jpg",
+      "caption": "A girl is walking through a forest with a large animal.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 52.62,
+        "contrast": 22.77,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 48.208,
+      "frame_file": "scene_evidence/scene_001_after.jpg",
+      "caption": "A person standing on a fallen tree in a forest.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 71.91,
+        "contrast": 45.57,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 55.75,
+      "frame_file": "scene_evidence/scene_002_before.jpg",
+      "caption": "A painting of a forest with people walking in the forest.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 71.17,
+        "contrast": 42.79,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 56.75,
+      "frame_file": "scene_evidence/scene_002_after.jpg",
+      "caption": "A cartoon character standing in a forest with trees.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 39.42,
+        "contrast": 22.35,
+        "width": 480,
+        "height": 202,
+        "extraction_status": "extracted"
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are not automatic editing decisions.",
+  "successful_captions": 6
+}

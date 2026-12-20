@@ -1,0 +1,260 @@
+{
+    "status": "completed",
+    "threshold": 10.0,
+    "candidate_count": 6,
+    "candidates": [
+        {
+            "id": 0,
+            "frame": 8,
+            "timestamp_seconds": 0.333,
+            "score": 65.112,
+            "classification": "unclassified",
+            "change_strength": "high",
+            "boundary_position": "opening",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "partial",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 0.0,
+                        "requested_timestamp_seconds": 0.0,
+                        "status": "unusable_black",
+                        "reason": "Original and nearby frames were effectively black",
+                        "file": "scene_evidence/scene_000_before.jpg",
+                        "brightness": 0.0,
+                        "contrast": 0.0
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 0.833,
+                        "requested_timestamp_seconds": 0.833,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_000_after.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 194.33,
+                        "contrast": 10.37
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1,
+            "frame": 1355,
+            "timestamp_seconds": 56.458,
+            "score": 17.201,
+            "classification": "unclassified",
+            "change_strength": "moderate",
+            "boundary_position": "middle",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 55.958,
+                        "requested_timestamp_seconds": 55.958,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_001_before.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 122.93,
+                        "contrast": 58.98
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 56.958,
+                        "requested_timestamp_seconds": 56.958,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_001_after.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 197.8,
+                        "contrast": 13.45
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "frame": 2560,
+            "timestamp_seconds": 106.667,
+            "score": 17.12,
+            "classification": "unclassified",
+            "change_strength": "moderate",
+            "boundary_position": "middle",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 106.167,
+                        "requested_timestamp_seconds": 106.167,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_002_before.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 122.19,
+                        "contrast": 58.79
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 107.167,
+                        "requested_timestamp_seconds": 107.167,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_002_after.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 197.82,
+                        "contrast": 12.93
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "frame": 3864,
+            "timestamp_seconds": 161.0,
+            "score": 11.594,
+            "classification": "unclassified",
+            "change_strength": "low",
+            "boundary_position": "middle",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "partial",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 160.5,
+                        "requested_timestamp_seconds": 160.5,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_003_before.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 34.81,
+                        "contrast": 20.23
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 161.5,
+                        "requested_timestamp_seconds": 161.5,
+                        "status": "unusable_black",
+                        "reason": "Original and nearby frames were effectively black",
+                        "file": "scene_evidence/scene_003_after.jpg",
+                        "brightness": 0.0,
+                        "contrast": 0.0
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "frame": 3939,
+            "timestamp_seconds": 164.125,
+            "score": 16.309,
+            "classification": "unclassified",
+            "change_strength": "moderate",
+            "boundary_position": "middle",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "partial",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 163.625,
+                        "requested_timestamp_seconds": 163.625,
+                        "status": "unusable_black",
+                        "reason": "Original and nearby frames were effectively black",
+                        "file": "scene_evidence/scene_004_before.jpg",
+                        "brightness": 0.0,
+                        "contrast": 0.0
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 164.625,
+                        "requested_timestamp_seconds": 164.625,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_004_after.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 61.75,
+                        "contrast": 31.53
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "frame": 4299,
+            "timestamp_seconds": 179.125,
+            "score": 28.922,
+            "classification": "unclassified",
+            "change_strength": "moderate",
+            "boundary_position": "ending",
+            "classification_basis": "FFmpeg scene-change score and timestamp",
+            "classification_confidence": "technical_only",
+            "semantic_review_status": "pending",
+            "review_status": "pending",
+            "visually_verified": false,
+            "frame_evidence": {
+                "status": "partial",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 178.625,
+                        "requested_timestamp_seconds": 178.625,
+                        "retry_offset_seconds": 0.0,
+                        "file": "scene_evidence/scene_005_before.jpg",
+                        "status": "extracted",
+                        "image_width": 480,
+                        "image_height": 202,
+                        "brightness": 86.06,
+                        "contrast": 39.22
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 179.625,
+                        "requested_timestamp_seconds": 179.625,
+                        "status": "unusable_black",
+                        "reason": "Original and nearby frames were effectively black",
+                        "file": "scene_evidence/scene_005_after.jpg",
+                        "brightness": 0.0,
+                        "contrast": 0.0
+                    }
+                ]
+            }
+        }
+    ],
+    "visual_verification_performed": false,
+    "total_frames_analyzed": 4430,
+    "note": "Scene changes are candidates only. They are not automatically editing cuts."
+}

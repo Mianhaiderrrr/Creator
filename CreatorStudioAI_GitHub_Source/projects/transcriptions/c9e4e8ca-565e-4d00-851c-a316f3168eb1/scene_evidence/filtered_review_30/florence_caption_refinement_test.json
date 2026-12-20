@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "filename": "candidate_06_after.jpg",
+      "original_caption": "In this image we can see a stadium. There are many people. There are many poles. There are many boards with text. There are many objects. In the background of the image there is sky with clouds.",
+      "refined_caption": "a stadium. Several people. Several poles. Several boards with text. Several objects. In the background of the image there is sky with clouds.",
+      "original_preserved": true,
+      "method": "conservative_rule_based_cleanup",
+      "visual_accuracy_verified": false
+    },
+    {
+      "filename": "candidate_10_after.jpg",
+      "original_caption": "In this image I can see the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "refined_caption": "the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "original_preserved": true,
+      "method": "conservative_rule_based_cleanup",
+      "visual_accuracy_verified": false
+    }
+  ]
+}

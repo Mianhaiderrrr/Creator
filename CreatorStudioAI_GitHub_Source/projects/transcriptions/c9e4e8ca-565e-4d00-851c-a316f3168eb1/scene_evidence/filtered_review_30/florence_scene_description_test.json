@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "prompt": "Describe the scene, including its setting, people, visible actions, important objects and background. Identify the environment when recognizable. Avoid vague descriptions and mention only details supported by the image.",
+  "decoding": "greedy",
+  "max_new_tokens": 80,
+  "image_count": 2,
+  "results": [
+    {
+      "filename": "candidate_06_after.jpg",
+      "caption": "world center of racino",
+      "token_ids": [
+        2,
+        0,
+        8331,
+        1312,
+        9,
+        13816,
+        1696
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.377
+    },
+    {
+      "filename": "candidate_10_after.jpg",
+      "caption": "seatbelts",
+      "token_ids": [
+        2,
+        0,
+        1090,
+        415,
+        8494,
+        1872
+      ],
+      "ended_with_eos": true,
+      "generation_seconds": 0.372
+    }
+  ]
+}

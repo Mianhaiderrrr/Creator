@@ -1,0 +1,173 @@
+{
+  "source_file": "C:\\CreatorStudioAI\\projects\\transcriptions\\c9e4e8ca-565e-4d00-851c-a316f3168eb1\\scene_evidence\\filtered_review_30\\florence_detailed_80_results.json",
+  "image_count": 20,
+  "flagged_for_review": 2,
+  "no_heuristic_warning": 18,
+  "note": "Heuristic warnings do not establish visual inaccuracy.",
+  "results": [
+    {
+      "filename": "candidate_01_after.jpg",
+      "caption": "In this image we can see a group of people standing on the ground. In the background, we can see a group of trees, a fence and the sky which looks cloudy.",
+      "word_count": 32,
+      "generation_seconds": 1.958,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_01_before.jpg",
+      "caption": "In this image we can see an aircraft flying in the sky.",
+      "word_count": 12,
+      "generation_seconds": 0.64,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_02_after.jpg",
+      "caption": "In this image we can see an airplane and a car on the ground. In the background, we can see the sky.",
+      "word_count": 22,
+      "generation_seconds": 1.5,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_02_before.jpg",
+      "caption": "In this image we can see an animated picture of an aeroplane.",
+      "word_count": 12,
+      "generation_seconds": 0.812,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_03_after.jpg",
+      "caption": "In this image I can see a person wearing blue color dress and I can see the aircraft and the aircraft is in white color. In the background I can see the ground, few trees and the sky.",
+      "word_count": 38,
+      "generation_seconds": 2.203,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_03_before.jpg",
+      "caption": "In this image I can see a person wearing black color dress and I can see the person is smiling. In the background I can see the couch and the blue color background.",
+      "word_count": 33,
+      "generation_seconds": 1.765,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_04_after.jpg",
+      "caption": "In this image we can see a group of people. One person is holding a glass. One person is wearing a cap. In the background, we can see a group of trees and the sky.",
+      "word_count": 35,
+      "generation_seconds": 2.156,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_04_before.jpg",
+      "caption": "In this image I can see a person wearing white colored dress and a cap. In the background I can see the ceiling of the vehicle.",
+      "word_count": 26,
+      "generation_seconds": 1.406,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_05_after.jpg",
+      "caption": "In this image I can see number of people are standing. I can also see this image is little bit blurry.",
+      "word_count": 21,
+      "generation_seconds": 1.156,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_05_before.jpg",
+      "caption": "In this image we can see an air balloon in the sky.",
+      "word_count": 12,
+      "generation_seconds": 0.662,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_06_after.jpg",
+      "caption": "In this image we can see a stadium. There are many people. There are many poles. There are many boards with text. There are many objects. In the background of the image there is sky with clouds.",
+      "word_count": 37,
+      "generation_seconds": 2.328,
+      "flags": [
+        "vague_description"
+      ],
+      "review_status": "REVIEW"
+    },
+    {
+      "filename": "candidate_06_before.jpg",
+      "caption": "In this image I can see two persons sitting. They are wearing headphones. I can see the glass windows. Through the glass windows I can see the trees.",
+      "word_count": 28,
+      "generation_seconds": 1.593,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_07_after.jpg",
+      "caption": "In this image I can see two persons sitting. The person at right is wearing white color dress and the person at left is wearing blue color dress and I can see the person at left is wearing headphones.",
+      "word_count": 39,
+      "generation_seconds": 2.187,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_07_before.jpg",
+      "caption": "In this image we can see an air balloon in the air.",
+      "word_count": 12,
+      "generation_seconds": 0.578,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_08_after.jpg",
+      "caption": "In this image I can see two persons sitting on the couch. In the background I can see a table and a bottle.",
+      "word_count": 23,
+      "generation_seconds": 1.218,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_08_before.jpg",
+      "caption": "In this image we can see a person standing on the floor. We can also see a chair, a cupboard, a window and a wall.",
+      "word_count": 25,
+      "generation_seconds": 1.5,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_09_after.jpg",
+      "caption": "In this image we can see a person lying on the bed. In the background of the image there are clothes. At the top of the image there is some text.",
+      "word_count": 31,
+      "generation_seconds": 1.859,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_09_before.jpg",
+      "caption": "In this image we can see a person's hand.",
+      "word_count": 9,
+      "generation_seconds": 0.578,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    },
+    {
+      "filename": "candidate_10_after.jpg",
+      "caption": "In this image I can see the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "word_count": 58,
+      "generation_seconds": 4.015,
+      "flags": [
+        "high_word_repetition"
+      ],
+      "review_status": "REVIEW"
+    },
+    {
+      "filename": "candidate_10_before.jpg",
+      "caption": "In this image we can see two persons sitting in the aircraft. In the background, we can see the sky and the clouds.",
+      "word_count": 23,
+      "generation_seconds": 1.375,
+      "flags": [],
+      "review_status": "NO_HEURISTIC_WARNING"
+    }
+  ]
+}

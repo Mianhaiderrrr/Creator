@@ -1,0 +1,179 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "prompt": "What does the image describe?",
+  "max_new_tokens": 40,
+  "num_beams": 3,
+  "results": [
+    {
+      "filename": "candidate_01_before.jpg",
+      "greedy": {
+        "caption": "A reflection of a plane in the sky.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          12456,
+          9,
+          10,
+          3286,
+          11,
+          5,
+          6360,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 0.488
+      },
+      "beam3": {
+        "caption": "A reflection of a plane in the sky.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          12456,
+          9,
+          10,
+          3286,
+          11,
+          5,
+          6360,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 1.218
+      }
+    },
+    {
+      "filename": "candidate_01_after.jpg",
+      "greedy": {
+        "caption": "A group of people standing in a field with one man pointing at the camera.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          333,
+          9,
+          82,
+          2934,
+          11,
+          10,
+          882,
+          19,
+          65,
+          313,
+          7547,
+          23,
+          5,
+          2280,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 0.734
+      },
+      "beam3": {
+        "caption": "A group of four people standing next to each other.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          333,
+          9,
+          237,
+          82,
+          2934,
+          220,
+          7,
+          349,
+          97,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 1.734
+      }
+    },
+    {
+      "filename": "candidate_09_before.jpg",
+      "greedy": {
+        "caption": "A person's hands are reaching out to grab something.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          621,
+          18,
+          1420,
+          32,
+          3970,
+          66,
+          7,
+          6895,
+          402,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 0.656
+      },
+      "beam3": {
+        "caption": "A person's hands reaching out to grab something.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          621,
+          18,
+          1420,
+          3970,
+          66,
+          7,
+          6895,
+          402,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 1.547
+      }
+    },
+    {
+      "filename": "candidate_09_after.jpg",
+      "greedy": {
+        "caption": "A man is being lifted by another man.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          313,
+          16,
+          145,
+          4639,
+          30,
+          277,
+          313,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 0.422
+      },
+      "beam3": {
+        "caption": "A man laying on his back in a room.",
+        "token_ids": [
+          2,
+          0,
+          250,
+          313,
+          11963,
+          15,
+          39,
+          124,
+          11,
+          10,
+          929,
+          4
+        ],
+        "ended_with_eos": true,
+        "generation_seconds": 1.422
+      }
+    }
+  ],
+  "note": "Experimental comparison. Beam search is an approximation and has not been validated against the official implementation."
+}

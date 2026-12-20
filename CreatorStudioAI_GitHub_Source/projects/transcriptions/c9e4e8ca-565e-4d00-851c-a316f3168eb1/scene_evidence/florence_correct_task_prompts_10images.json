@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "image": "candidate_01_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A group of people standing in a field with one man pointing at the camera.",
+      "generated_tokens": 16,
+      "eos_reached": true,
+      "generation_seconds": 0.705
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "Four people are standing together. The sky is partly cloudy. The sun is shining brightly. The clouds are white. The sun is shining brightly. The trees are green. There is a wooden fence behind the people. The people are standing in a field of green grass. The man in the middle is wearing a black jacket. The man on the left is wearing sunglasses.",
+      "generated_tokens": 74,
+      "eos_reached": true,
+      "generation_seconds": 4.733
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A car is parked next to a large airplane.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.403
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A large white airplane is on the ground. There is a black car in front of the airplane. There are orange cones on the ground in front of the airplane. ",
+      "generated_tokens": 34,
+      "eos_reached": true,
+      "generation_seconds": 1.853
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A boy standing in front of a large machine.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.508
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A boy is standing in front of a large airplane. The boy is wearing a blue jacket and white shirt. The airplane has a large wheel on it. There is a red ball in the air. ",
+      "generated_tokens": 41,
+      "eos_reached": true,
+      "generation_seconds": 2.301
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A group of people are sitting on a vehicle.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.499
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A man in a white shirt and black pants is sitting on a truck. There is a woman in a black shirt standing next to the man in a black shirt. There is trees and water behind the people. ",
+      "generated_tokens": 43,
+      "eos_reached": true,
+      "generation_seconds": 3.327
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A blurry photo of a crowd of people in a stadium.",
+      "generated_tokens": 12,
+      "eos_reached": true,
+      "generation_seconds": 0.591
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A bunch of people are in a stadium. They are all wearing shorts and shirts. There are a lot of clouds in the sky.",
+      "generated_tokens": 27,
+      "eos_reached": true,
+      "generation_seconds": 1.395
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A large stadium with lots of seats and a lot of people.",
+      "generated_tokens": 13,
+      "eos_reached": true,
+      "generation_seconds": 0.803
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "The sky is partly cloudy. The clouds are white. The sun is shining brightly. The sun is reflecting on the buildings. The buildings are covered with white and black seats. There are many people in the stands. There are many vehicles in the stands. The ground is paved. There are many signs on the ground. The signs are bright red and black.",
+      "generated_tokens": 72,
+      "eos_reached": true,
+      "generation_seconds": 5.241
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "Two men sitting in a bus with headphones on.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.504
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "Two men are sitting in a bus. The man on the right is wearing a baseball cap. The man on the left is wearing a pair of headphones. The headphones are green. The man on the left is wearing a blue jacket. The man on the right is wearing a white shirt. The windows of the bus are open. There is a sign above the windows. There is a price on the top of the window.",
+      "generated_tokens": 85,
+      "eos_reached": true,
+      "generation_seconds": 6.753
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "Two men sitting on a bed in a room.",
+      "generated_tokens": 10,
+      "eos_reached": true,
+      "generation_seconds": 0.573
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "Two men are sitting on a blue seat. They are wearing black suits. One of the men is wearing a gray jacket. There is a white table in front of them. ",
+      "generated_tokens": 36,
+      "eos_reached": true,
+      "generation_seconds": 1.995
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A man is being lifted by another man.",
+      "generated_tokens": 9,
+      "eos_reached": true,
+      "generation_seconds": 0.611
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A man is laying on a bed. The man is wearing a blue shirt and black pants. There are white towels on the bed. ",
+      "generated_tokens": 28,
+      "eos_reached": true,
+      "generation_seconds": 1.682
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "What does the image describe?",
+      "caption": "A group of people in a room with the caption \"Seatbelts\"",
+      "generated_tokens": 16,
+      "eos_reached": true,
+      "generation_seconds": 0.756
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "prompt": "Describe with a paragraph what is shown in the image.",
+      "caption": "A group of people are in a room. They are all raising their hands up. There is a large white table in front of them. There are white chairs around the table. ",
+      "generated_tokens": 37,
+      "eos_reached": true,
+      "generation_seconds": 2.091
+    }
+  ]
+}

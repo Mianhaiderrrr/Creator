@@ -1,0 +1,211 @@
+{
+    "status": "frame_extraction_completed",
+    "visual_verification_performed": false,
+    "suggestion_count": 7,
+    "processed_count": 7,
+    "suggestions": [
+        {
+            "id": 0,
+            "from_s": 245.22,
+            "to_s": 245.72,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 244.72,
+                        "file": "visual_evidence/edit_000_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 245.47,
+                        "file": "visual_evidence/edit_000_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 246.22,
+                        "file": "visual_evidence/edit_000_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 1,
+            "from_s": 308.15999999999997,
+            "to_s": 308.63,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 307.66,
+                        "file": "visual_evidence/edit_001_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 308.395,
+                        "file": "visual_evidence/edit_001_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 309.13,
+                        "file": "visual_evidence/edit_001_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 2,
+            "from_s": 363.01,
+            "to_s": 363.66,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 362.51,
+                        "file": "visual_evidence/edit_002_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 363.335,
+                        "file": "visual_evidence/edit_002_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 364.16,
+                        "file": "visual_evidence/edit_002_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 3,
+            "from_s": 415.34999999999997,
+            "to_s": 415.85,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 414.85,
+                        "file": "visual_evidence/edit_003_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 415.6,
+                        "file": "visual_evidence/edit_003_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 416.35,
+                        "file": "visual_evidence/edit_003_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 4,
+            "from_s": 457.01,
+            "to_s": 457.36,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 456.51,
+                        "file": "visual_evidence/edit_004_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 457.185,
+                        "file": "visual_evidence/edit_004_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 457.86,
+                        "file": "visual_evidence/edit_004_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 5,
+            "from_s": 514.48,
+            "to_s": 515.07,
+            "frame_evidence": {
+                "status": "extracted",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 513.98,
+                        "file": "visual_evidence/edit_005_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 514.775,
+                        "file": "visual_evidence/edit_005_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 515.57,
+                        "file": "visual_evidence/edit_005_after.jpg",
+                        "status": "extracted"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        },
+        {
+            "id": 6,
+            "from_s": 674.27,
+            "to_s": 675.3291666666667,
+            "frame_evidence": {
+                "status": "partial",
+                "frames": [
+                    {
+                        "label": "before",
+                        "timestamp_seconds": 673.77,
+                        "file": "visual_evidence/edit_006_before.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "during",
+                        "timestamp_seconds": 674.8,
+                        "file": "visual_evidence/edit_006_during.jpg",
+                        "status": "extracted"
+                    },
+                    {
+                        "label": "after",
+                        "timestamp_seconds": 675.829,
+                        "status": "failed",
+                        "reason": "gument\n[vost#0:0/mjpeg @ 0000023ab2e6e140] [enc:mjpeg @ 0000023ab2e6e480] Could not open encoder before EOF\n[vost#0:0/mjpeg @ 0000023ab2e6e140] Task finished with error: Invalid argument\n[vost#0:0/mjpeg @ 0000023ab2e6e140] Terminating thread with error: Invalid argument\n[out#0/image2 @ 0000023ab2e095c0] Nothing was written into output file, because at least one of its streams received no packets.\n"
+                    }
+                ],
+                "note": "Frames were extracted for review. Their visual meaning has not been interpreted."
+            }
+        }
+    ]
+}

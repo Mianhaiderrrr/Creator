@@ -1,0 +1,664 @@
+{
+  "results": [
+    {
+      "image": "candidate_01_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image we can see a group of people standing on the ground. In the background, we can see a group of trees, a fence and the sky which looks cloudy.",
+      "generated_tokens": 36,
+      "eos_reached": true,
+      "generation_seconds": 1.603
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "unanswerable",
+      "generated_tokens": 3,
+      "eos_reached": true,
+      "generation_seconds": 0.201
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "unanswerable",
+      "generated_tokens": 3,
+      "eos_reached": true,
+      "generation_seconds": 0.167
+    },
+    {
+      "image": "candidate_01_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "unanswerable",
+      "generated_tokens": 3,
+      "eos_reached": true,
+      "generation_seconds": 0.182
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image we can see an airplane and a car on the ground. In the background, we can see the sky.",
+      "generated_tokens": 25,
+      "eos_reached": true,
+      "generation_seconds": 1.225
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.488
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.469
+    },
+    {
+      "image": "candidate_02_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.576
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image I can see a person wearing blue color dress and I can see the aircraft and the aircraft is in white color. In the background I can see the ground, few trees and the sky.",
+      "generated_tokens": 41,
+      "eos_reached": true,
+      "generation_seconds": 2.731
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.202
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.203
+    },
+    {
+      "image": "candidate_03_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.237
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image we can see a group of people. One person is holding a glass. One person is wearing a cap. In the background, we can see a group of trees and the sky.",
+      "generated_tokens": 40,
+      "eos_reached": true,
+      "generation_seconds": 2.317
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.202
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.217
+    },
+    {
+      "image": "candidate_04_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.234
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image I can see number of people are standing. I can also see this image is little bit blurry.",
+      "generated_tokens": 23,
+      "eos_reached": true,
+      "generation_seconds": 1.144
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.556
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.571
+    },
+    {
+      "image": "candidate_05_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.605
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image we can see a stadium. There are many people. There are many poles. There are many boards with text. There are many objects. In the background of the image there is sky with clouds.",
+      "generated_tokens": 43,
+      "eos_reached": true,
+      "generation_seconds": 2.474
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.52
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.504
+    },
+    {
+      "image": "candidate_06_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "answering does not require reading text in the image",
+      "generated_tokens": 11,
+      "eos_reached": true,
+      "generation_seconds": 0.539
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image I can see two persons sitting. The person at right is wearing white color dress and the person at left is wearing blue color dress and I can see the person at left is wearing headphones.",
+      "generated_tokens": 41,
+      "eos_reached": true,
+      "generation_seconds": 2.499
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.233
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.202
+    },
+    {
+      "image": "candidate_07_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "$300,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.221
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image I can see two persons sitting on the couch. In the background I can see a table and a bottle.",
+      "generated_tokens": 25,
+      "eos_reached": true,
+      "generation_seconds": 1.449
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.236
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.217
+    },
+    {
+      "image": "candidate_08_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.233
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image we can see a person lying on the bed. In the background of the image there are clothes. At the top of the image there is some text.",
+      "generated_tokens": 34,
+      "eos_reached": true,
+      "generation_seconds": 1.914
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.221
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.268
+    },
+    {
+      "image": "candidate_09_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "$500,000",
+      "generated_tokens": 4,
+      "eos_reached": true,
+      "generation_seconds": 0.233
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "task": "baseline",
+      "prompt": "Describe in detail what is shown in the image.",
+      "input_token_ids": [
+        0,
+        47066,
+        21700,
+        11,
+        4617,
+        99,
+        16,
+        2343,
+        11,
+        5,
+        2274,
+        4,
+        2
+      ],
+      "caption": "In this image I can see the group of people with different color dresses. I can see few people with different color dresses. I can see the white color table. To the right I can see the chairs. In the background I can see the wall and the ceiling. I can also see the lights to the ceiling.",
+      "generated_tokens": 64,
+      "eos_reached": true,
+      "generation_seconds": 4.57
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "task": "native_cap",
+      "prompt": "<cap>",
+      "input_token_ids": [
+        0,
+        51269,
+        2
+      ],
+      "caption": "yes",
+      "generated_tokens": 1,
+      "eos_reached": true,
+      "generation_seconds": 0.085
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "task": "native_dcap",
+      "prompt": "<dcap>",
+      "input_token_ids": [
+        0,
+        51273,
+        2
+      ],
+      "caption": "yes",
+      "generated_tokens": 1,
+      "eos_reached": true,
+      "generation_seconds": 0.116
+    },
+    {
+      "image": "candidate_10_after.jpg",
+      "task": "native_ncap",
+      "prompt": "<ncap>",
+      "input_token_ids": [
+        0,
+        51271,
+        2
+      ],
+      "caption": "yes",
+      "generated_tokens": 1,
+      "eos_reached": true,
+      "generation_seconds": 0.117
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "job_id": "ae10401e-ecd3-4b22-8658-c7b0d15e0caf",
+  "approved_count": 10,
+  "approved_edits": [
+    {
+      "id": 0,
+      "from_s": 1.23,
+      "to_s": 1.6,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 1,
+      "from_s": 2.4,
+      "to_s": 3.3200000000000003,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 2,
+      "from_s": 146.16,
+      "to_s": 147.98,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 3,
+      "from_s": 148.41,
+      "to_s": 152.04,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 4,
+      "from_s": 152.47,
+      "to_s": 153.2,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 5,
+      "from_s": 154.62,
+      "to_s": 155.32999999999998,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 6,
+      "from_s": 157.34,
+      "to_s": 158.28,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 7,
+      "from_s": 158.9,
+      "to_s": 160.89,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 8,
+      "from_s": 161.42000000000002,
+      "to_s": 163.87,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    },
+    {
+      "id": 9,
+      "from_s": 177.87,
+      "to_s": 184.6683125,
+      "reason": "pause",
+      "text": "",
+      "decision_status": "approved"
+    }
+  ],
+  "decisions": [
+    {
+      "id": 0,
+      "status": "approved",
+      "from_s": 1.23,
+      "to_s": 1.6,
+      "original_from_s": 1.23,
+      "original_to_s": 1.6
+    },
+    {
+      "id": 1,
+      "status": "approved",
+      "from_s": 2.4,
+      "to_s": 3.3200000000000003,
+      "original_from_s": 2.4,
+      "original_to_s": 3.3200000000000003
+    },
+    {
+      "id": 2,
+      "status": "approved",
+      "from_s": 146.16,
+      "to_s": 147.98,
+      "original_from_s": 146.16,
+      "original_to_s": 147.98
+    },
+    {
+      "id": 3,
+      "status": "approved",
+      "from_s": 148.41,
+      "to_s": 152.04,
+      "original_from_s": 148.41,
+      "original_to_s": 152.04
+    },
+    {
+      "id": 4,
+      "status": "approved",
+      "from_s": 152.47,
+      "to_s": 153.2,
+      "original_from_s": 152.47,
+      "original_to_s": 153.2
+    },
+    {
+      "id": 5,
+      "status": "approved",
+      "from_s": 154.62,
+      "to_s": 155.32999999999998,
+      "original_from_s": 154.62,
+      "original_to_s": 155.32999999999998
+    },
+    {
+      "id": 6,
+      "status": "approved",
+      "from_s": 157.34,
+      "to_s": 158.28,
+      "original_from_s": 157.34,
+      "original_to_s": 158.28
+    },
+    {
+      "id": 7,
+      "status": "approved",
+      "from_s": 158.9,
+      "to_s": 160.89,
+      "original_from_s": 158.9,
+      "original_to_s": 160.89
+    },
+    {
+      "id": 8,
+      "status": "approved",
+      "from_s": 161.42000000000002,
+      "to_s": 163.87,
+      "original_from_s": 161.42000000000002,
+      "original_to_s": 163.87
+    },
+    {
+      "id": 9,
+      "status": "approved",
+      "from_s": 177.87,
+      "to_s": 184.6683125,
+      "original_from_s": 177.87,
+      "original_to_s": 184.6683125
+    }
+  ],
+  "rendered": false
+}

@@ -1,0 +1,199 @@
+{
+  "status": "completed",
+  "source": "visual_analysis.json",
+  "classification_method": "caption_keyword_heuristic",
+  "frame_count": 6,
+  "classified_frames": 6,
+  "results": [
+    {
+      "candidate_id": 0,
+      "frame_label": "after",
+      "timestamp_seconds": 0.833,
+      "caption": "A screen shot of a blender animation studio.",
+      "primary_category": "editing_software",
+      "scene_tags": [
+        "editing_software",
+        "animation"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "editing_software",
+          "matched_terms": [
+            "blender",
+            "animation studio"
+          ]
+        },
+        {
+          "category": "animation",
+          "matched_terms": [
+            "animation"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "before",
+      "timestamp_seconds": 55.958,
+      "caption": "A cartoon of a group of people in a room.",
+      "primary_category": "animation",
+      "scene_tags": [
+        "animation",
+        "indoor",
+        "person_scene"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "animation",
+          "matched_terms": [
+            "cartoon"
+          ]
+        },
+        {
+          "category": "indoor",
+          "matched_terms": [
+            "in a room"
+          ]
+        },
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "people"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 1,
+      "frame_label": "after",
+      "timestamp_seconds": 56.958,
+      "caption": "A man flying through the air in front of a bunch of tall buildings.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene",
+        "physical_action"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "man"
+          ]
+        },
+        {
+          "category": "physical_action",
+          "matched_terms": [
+            "flying through the air"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "before",
+      "timestamp_seconds": 106.167,
+      "caption": "A cartoon of a family in a room.",
+      "primary_category": "animation",
+      "scene_tags": [
+        "animation",
+        "indoor",
+        "person_scene"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "animation",
+          "matched_terms": [
+            "cartoon"
+          ]
+        },
+        {
+          "category": "indoor",
+          "matched_terms": [
+            "in a room"
+          ]
+        },
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "family"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 2,
+      "frame_label": "after",
+      "timestamp_seconds": 107.167,
+      "caption": "A person jumping in the air in a video game.",
+      "primary_category": "gaming",
+      "scene_tags": [
+        "gaming",
+        "person_scene",
+        "physical_action"
+      ],
+      "classification_confidence": "medium",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "gaming",
+          "matched_terms": [
+            "video game"
+          ]
+        },
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "person"
+          ]
+        },
+        {
+          "category": "physical_action",
+          "matched_terms": [
+            "jumping"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    },
+    {
+      "candidate_id": 3,
+      "frame_label": "before",
+      "timestamp_seconds": 160.5,
+      "caption": "A woman sitting on a chair in a dark room.",
+      "primary_category": "person_scene",
+      "scene_tags": [
+        "person_scene"
+      ],
+      "classification_confidence": "low",
+      "classification_method": "caption_keyword_heuristic",
+      "classification_basis": [
+        {
+          "category": "person_scene",
+          "matched_terms": [
+            "woman"
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "visually_verified": false
+    }
+  ],
+  "note": "Heuristic labels based only on machine-generated captions. They are unverified suggestions, not automatic editing decisions."
+}

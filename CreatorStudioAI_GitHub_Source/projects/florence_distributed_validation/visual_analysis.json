@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "model": "Florence-2 quantized ONNX",
+  "source": "local_onnx",
+  "frame_count": 6,
+  "results": [
+    {
+      "candidate_id": 3,
+      "frame_label": "after",
+      "timestamp_seconds": 9.142,
+      "frame_file": "scene_evidence/scene_003_after.jpg",
+      "caption": "A picture of a flight with a $10,000 sign.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 127.9,
+        "contrast": 63.29,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 72,
+      "frame_label": "after",
+      "timestamp_seconds": 138.771,
+      "frame_file": "scene_evidence/scene_072_after.jpg",
+      "caption": "A man sitting on a seat in an airplane.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 97.62,
+        "contrast": 50.51,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 142,
+      "frame_label": "after",
+      "timestamp_seconds": 272.472,
+      "frame_file": "scene_evidence/scene_142_after.jpg",
+      "caption": "A car and a plane are in the water.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 186.28,
+        "contrast": 68.44,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 216,
+      "frame_label": "after",
+      "timestamp_seconds": 395.561,
+      "frame_file": "scene_evidence/scene_216_after.jpg",
+      "caption": "A man is sitting on an airplane and he is smiling.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 107.56,
+        "contrast": 67.62,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 304,
+      "frame_label": "after",
+      "timestamp_seconds": 539.438,
+      "frame_file": "scene_evidence/scene_304_after.jpg",
+      "caption": "A bathroom with a blue and white wall.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 168.24,
+        "contrast": 51.21,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    },
+    {
+      "candidate_id": 363,
+      "frame_label": "after",
+      "timestamp_seconds": 660.76,
+      "frame_file": "scene_evidence/scene_363_after.jpg",
+      "caption": "A group of people sitting around a table eating food.",
+      "caption_status": "generated",
+      "review_status": "pending",
+      "visually_verified": false,
+      "classification": "unclassified",
+      "importance_score": null,
+      "evidence_quality": {
+        "brightness": 156.73,
+        "contrast": 57.47,
+        "width": 480,
+        "height": 270,
+        "extraction_status": "extracted"
+      }
+    }
+  ],
+  "note": "Captions are machine-generated and unverified. They are not automatic editing decisions.",
+  "successful_captions": 6
+}
