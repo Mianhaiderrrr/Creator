@@ -19,7 +19,7 @@ import time
 import wave
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import SKILL_DIR, build_page, die, load_state, need, out_height, pick_fps, probe, run, save_state, serve  # noqa: E402
+from common import SKILL_DIR, build_page, die, load_state, need, output_dimensions, pick_fps, probe, run, save_state, serve  # noqa: E402
 
 
 def frame_ranges(spans, fps, total_frames, chunk=240):
@@ -192,8 +192,7 @@ async def main():
         die("story.js not found. Write the graphics story first (see SKILL.md, step 5).")
     info = probe(cut)
     fps = st.get("fps") or pick_fps(info["fps"])
-    H = out_height(info["height"], a.height or st.get("height"))
-    W = int(round(H * 16 / 9 / 2) * 2)
+    W, H = output_dimensions(info["width"], info["height"], a.height or st.get("height"))
     scale = H / 720
     build_page(work, st["style"])
     srv, base = serve(work)
