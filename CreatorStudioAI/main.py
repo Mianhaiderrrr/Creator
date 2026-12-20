@@ -3487,14 +3487,14 @@ def get_premiere_timeline_manifest(job_id: str):
 
     ranges = []
     for index, (start_frame, end_frame) in enumerate(kept_frame_ranges, start=1):
-        start_ticks = round(
-            start_frame * PREMIERE_TICKS_PER_SECOND
-            * frame_rate.denominator / frame_rate.numerator
-        )
-        end_ticks = round(
-            end_frame * PREMIERE_TICKS_PER_SECOND
-            * frame_rate.denominator / frame_rate.numerator
-        )
+        start_ticks = round(Fraction(
+            start_frame * PREMIERE_TICKS_PER_SECOND * frame_rate.denominator,
+            frame_rate.numerator,
+        ))
+        end_ticks = round(Fraction(
+            end_frame * PREMIERE_TICKS_PER_SECOND * frame_rate.denominator,
+            frame_rate.numerator,
+        ))
         ranges.append({
             "index": index,
             "start_frame": start_frame,
