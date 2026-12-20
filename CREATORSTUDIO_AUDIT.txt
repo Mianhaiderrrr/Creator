@@ -1,0 +1,877 @@
+CREATORSTUDIO AI - PROJECT AUDIT
+Generated: 12/20/2026 14:07:01
+Root: C:\CreatorStudioAI
+
+========== GIT STATUS ==========
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+
+========== TOP LEVEL STRUCTURE ==========
+
+Mode   Name                                                        Length
+----   ----                                                        ------
+d----- .claude                                                           
+d----- .venv                                                             
+d----- 01_RAW_DATA                                                       
+d----- 02_PROJECTS                                                       
+d----- 02_REFERENCE_LIBRARY                                              
+d----- 02_REFERENCE_LIBRARY_BACKUP_20261203_121143                       
+d----- 03_EDITED_VIDEOS                                                  
+d----- 04_SHORTS                                                         
+d----- 05_ASSETS                                                         
+d----- 06_SUBTITLES                                                      
+d----- 07_THUMBNAILS                                                     
+d----- 08_ARCHIVE                                                        
+d----- Adobe Premiere Pro Auto-Save                                      
+d----- backups                                                           
+d----- frontend                                                          
+d----- frontend_review                                                   
+d----- logs                                                              
+d----- media                                                             
+d----- models                                                            
+d----- projects                                                          
+d----- project_transfer                                                  
+d----- project_transfer_complete                                         
+d----- scene_validation                                                  
+d----- tools                                                             
+d----- video_env                                                         
+d----- vision_env                                                        
+d----- __pycache__                                                       
+-a---- .gitignore                                                  51    
+-a---- apply_scene_sampling_patch.py                               5167  
+-a---- backend_error.log                                           202   
+-a---- backend_output.log                                          108   
+-a---- CLAUDE.md                                                   1985  
+-a---- CREATORSTUDIO_AUDIT.txt                                     383   
+-a---- CreatorStudio_Test.prproj                                   13434 
+-a---- frontend_review.zip                                         108725
+-a---- install.ps1                                                 444   
+-a---- LICENSE                                                     698   
+-a---- main.py                                                     125219
+-a---- main.py.backup_after_render_tests_20261214                  125219
+-a---- main.py.backup_before_approval_hardening_20261214           124779
+-a---- main.py.backup_before_classifier_reliability_20261214       124365
+-a---- main.py.backup_before_fast_scene_extraction_20261213_222854 123442
+-a---- main.py.backup_before_florence_reliability_20261214         123442
+-a---- main.py.backup_scene_sampling_20261213_151437               120392
+-a---- main.py.backup_visual_context_20261213                      117543
+-a---- main_backup.py                                              3507  
+-a---- main_before_advanced_premiere.py                            27999 
+-a---- main_before_advanced_transition_classification.py           67840 
+-a---- main_before_aspect_ratio.py                                 29782 
+-a---- main_before_auto_scaling.py                                 29053 
+-a---- main_before_brightness_fade_detection.py                    58555 
+-a---- main_before_caption_classification.py                       48267 
+-a---- main_before_caption_intelligence.py                         46331 
+-a---- main_before_caption_style.py                                47102 
+-a---- main_before_directional_retry_20261205_235523.py            111607
+-a---- main_before_director.py                                     0     
+-a---- main_before_duplicate_protection.py                         41576 
+-a---- main_before_duplicate_render_cleanup.py                     95315 
+-a---- main_before_editing_plan.py                                 9416  
+-a---- main_before_fade_detection.py                               56804 
+-a---- main_before_fade_detection_upgrade.py                       61521 
+-a---- main_before_fade_event_grouping.py                          62534 
+-a---- main_before_finite_timestamp_validation_20261205_220306.py  90800 
+-a---- main_before_fit_fill.py                                     29782 
+-a---- main_before_frame_quality_fix_20261205_234311.py            107343
+-a---- main_before_global_re_import_20261205_224706.py             106043
+-a---- main_before_header_grouping.py                              49873 
+-a---- main_before_individual_edit_decisions_20261205_215002.py    88488 
+-a---- main_before_motion_graphics.py                              49921 
+-a---- main_before_ocr.py                                          44381 
+-a---- main_before_overlay_classification.py                       49409 
+-a---- main_before_phase11_filter_adjustment.py                    68311 
+-a---- main_before_phase12_transition_intelligence.py              68256 
+-a---- main_before_phase13_transition_confidence.py                68724 
+-a---- main_before_phase14_transition_summary.py                   70299 
+-a---- main_before_phase15_transition_validation.py                71047 
+-a---- main_before_phase16_validation_summary.py                   71978 
+-a---- main_before_phase17_quality_metrics.py                      72651 
+-a---- main_before_phase18_reliability.py                          73201 
+-a---- main_before_phase19.py                                      91751 
+-a---- main_before_phase19_brightness_optimization.py              73380 
+-a---- main_before_phase20_caption_reliability.py                  73363 
+-a---- main_before_phase21_editing_integration.py                  73341 
+-a---- main_before_phase21_reference_validation.py                 73376 
+-a---- main_before_phase22_reference_guidance.py                   74944 
+-a---- main_before_phase23_rendering.py                            77211 
+-a---- main_before_pillow_import_fix_20261205_234856.py            111573
+-a---- main_before_reference_analyzer.py                           35364 
+-a---- main_before_reference_import.py                             30892 
+-a---- main_before_reference_library.py                            30892 
+-a---- main_before_render_restore_fix_20261205.py                  88480 
+-a---- main_before_retry_counter_fix_20261205_234349.py            111490
+-a---- main_before_review_system.py                                9416  
+-a---- main_before_scene_analysis_integration_20261205_224432.py   94807 
+-a---- main_before_scene_classification_20261205_231725.py         106450
+-a---- main_before_scene_fix_20261205_225732.py                    106054
+-a---- main_before_shutil_import_20261205_222254.py                94793 
+-a---- main_before_smart_folders.py                                30042 
+-a---- main_before_text_position_tracking.py                       53689 
+-a---- main_before_timeline_upgrade.py                             27999 
+-a---- main_before_transition_analysis.py                          55186 
+-a---- main_before_transition_classification.py                    55186 
+-a---- main_before_transition_intelligence.py                      66146 
+-a---- main_before_transition_type_analysis.py                     66964 
+-a---- main_before_transition_verification.py                      64193 
+-a---- main_before_unique_render_output_20261205_214119.py         88465 
+-a---- main_before_visual_frame_extraction_20261205_221738.py      91946 
+-a---- main_before_visual_intelligence.py                          42674 
+-a---- main_before_visual_status_20261205_221426.py                91493 
+-a---- main_before_watermark_detection.py                          48968 
+-a---- patch_classifier.py                                         978   
+-a---- patch_decision_controls.py                                  9698  
+-a---- patch_timestamp_validation.py                               3721  
+-a---- README.md                                                   1400  
+-a---- run.ps1                                                     1391  
+-a---- run_scene_sampling_validation.py                            1504  
+-a---- scene_metadata.txt                                          372661
+-a---- skills-manifest.json                                        8725  
+-a---- START_HERE.txt                                              232   
+-a---- test_decision_endpoint.py                                   3851  
+-a---- test_render_endpoint.py                                     6857  
+-a---- test_scene_sampling.py                                      2046  
+-a---- THIRD_PARTY_AUDIT.md                                        458   
+-a---- validate_scene_sampling.py                                  2469  
+-a---- verify.ps1                                                  535   
+
+
+
+
+========== SOURCE FILE INVENTORY ==========
+
+Path                                                                                                                                      Length
+----                                                                                                                                      ------
+.claude\skills\ai-video-editor\ai-video-editor\assets\fonts\fonts.css                                                                    4849676
+.claude\skills\ai-video-editor\ai-video-editor\engine\hidpi.js                                                                              5847
+.claude\skills\ai-video-editor\ai-video-editor\engine\page.html                                                                             2663
+.claude\skills\ai-video-editor\ai-video-editor\engine\player.js                                                                             8921
+.claude\skills\ai-video-editor\ai-video-editor\README.md                                                                                    1569
+.claude\skills\ai-video-editor\ai-video-editor\references\example-story-warm-canvas.js                                                      5941
+.claude\skills\ai-video-editor\ai-video-editor\references\story-guide.md                                                                    6658
+.claude\skills\ai-video-editor\ai-video-editor\requirements.txt                                                                               50
+.claude\skills\ai-video-editor\ai-video-editor\scripts\captions.py                                                                          5027
+.claude\skills\ai-video-editor\ai-video-editor\scripts\common.py                                                                            7370
+.claude\skills\ai-video-editor\ai-video-editor\scripts\cut.py                                                                              17480
+.claude\skills\ai-video-editor\ai-video-editor\scripts\preview.py                                                                           1281
+.claude\skills\ai-video-editor\ai-video-editor\scripts\render.py                                                                           12982
+.claude\skills\ai-video-editor\ai-video-editor\scripts\setup.py                                                                             3384
+.claude\skills\ai-video-editor\ai-video-editor\scripts\transcribe.py                                                                        6709
+.claude\skills\ai-video-editor\ai-video-editor\SKILL.md                                                                                     8775
+.claude\skills\ai-video-editor\ai-video-editor\styles\chalk-talk\base.js                                                                   41757
+.claude\skills\ai-video-editor\ai-video-editor\styles\chalk-talk\style.json                                                                  256
+.claude\skills\ai-video-editor\ai-video-editor\styles\chalk-talk\style.md                                                                   4770
+.claude\skills\ai-video-editor\ai-video-editor\styles\clean-tech\base.js                                                                   40671
+.claude\skills\ai-video-editor\ai-video-editor\styles\clean-tech\style.json                                                                  307
+.claude\skills\ai-video-editor\ai-video-editor\styles\clean-tech\style.md                                                                   4571
+.claude\skills\ai-video-editor\ai-video-editor\styles\creator-motion-graphics\base.js                                                      58610
+.claude\skills\ai-video-editor\ai-video-editor\styles\creator-motion-graphics\style.json                                                     335
+.claude\skills\ai-video-editor\ai-video-editor\styles\creator-motion-graphics\style.md                                                      5068
+.claude\skills\ai-video-editor\ai-video-editor\styles\data-story\base.js                                                                   41472
+.claude\skills\ai-video-editor\ai-video-editor\styles\data-story\style.json                                                                  262
+.claude\skills\ai-video-editor\ai-video-editor\styles\data-story\style.md                                                                   4825
+.claude\skills\ai-video-editor\ai-video-editor\styles\index.json                                                                            2068
+.claude\skills\ai-video-editor\ai-video-editor\styles\pop-info\base.js                                                                     42360
+.claude\skills\ai-video-editor\ai-video-editor\styles\pop-info\style.json                                                                    227
+.claude\skills\ai-video-editor\ai-video-editor\styles\pop-info\style.md                                                                     5076
+.claude\skills\ai-video-editor\ai-video-editor\styles\software-walkthrough\base.js                                                         51300
+.claude\skills\ai-video-editor\ai-video-editor\styles\software-walkthrough\style.json                                                        306
+.claude\skills\ai-video-editor\ai-video-editor\styles\software-walkthrough\style.md                                                         5186
+.claude\skills\ai-video-editor\ai-video-editor\styles\warm-canvas\base.js                                                                  56641
+.claude\skills\ai-video-editor\ai-video-editor\styles\warm-canvas\style.json                                                                 258
+.claude\skills\ai-video-editor\ai-video-editor\styles\warm-canvas\style.md                                                                  5137
+.claude\skills\ai-video-editor\SKILL.md                                                                                                        0
+.claude\skills\animated-captions\SKILL.md                                                                                                    890
+.claude\skills\audio-cleanup\SKILL.md                                                                                                        892
+.claude\skills\audio-loudness-qc\SKILL.md                                                                                                    878
+.claude\skills\audio-mixing\SKILL.md                                                                                                         842
+.claude\skills\beat-sync-editor\SKILL.md                                                                                                     850
+.claude\skills\b-roll-director\SKILL.md                                                                                                      868
+.claude\skills\callout-designer\SKILL.md                                                                                                     870
+.claude\skills\capcut-handoff\SKILL.md                                                                                                       972
+.claude\skills\charts-and-infographics\SKILL.md                                                                                              904
+.claude\skills\cinematic-finishing\SKILL.md                                                                                                  842
+.claude\skills\colour-correction\SKILL.md                                                                                                    868
+.claude\skills\colour-grading\SKILL.md                                                                                                       824
+.claude\skills\editing-director\SKILL.md                                                                                                    1050
+.claude\skills\editing-quality-control\SKILL.md                                                                                              902
+.claude\skills\face-and-object-tracking\SKILL.md                                                                                             876
+.claude\skills\fine-cut-editor\SKILL.md                                                                                                      884
+.claude\skills\footage-quality-analysis\SKILL.md                                                                                             938
+.claude\skills\gaming-highlight-editor\SKILL.md                                                                                              912
+.claude\skills\highlight-detection\SKILL.md                                                                                                  948
+.claude\skills\kinetic-typography\SKILL.md                                                                                                   844
+.claude\skills\logo-animation\SKILL.md                                                                                                       856
+.claude\skills\lower-thirds-designer\SKILL.md                                                                                                898
+.claude\skills\motion-graphics-director\SKILL.md                                                                                             884
+.claude\skills\multicam-editor\SKILL.md                                                                                                      900
+.claude\skills\music-director\SKILL.md                                                                                                       844
+.claude\skills\obs-integration\SKILL.md                                                                                                      954
+.claude\skills\platform-export-manager\SKILL.md                                                                                              916
+.claude\skills\podcast-editor\SKILL.md                                                                                                       870
+.claude\skills\premiere-integration\SKILL.md                                                                                                 906
+.claude\skills\render-manager\SKILL.md                                                                                                       886
+.claude\skills\rough-cut-editor\SKILL.md                                                                                                     896
+.claude\skills\scene-detection\SKILL.md                                                                                                      864
+.claude\skills\shorts-editor\SKILL.md                                                                                                        870
+.claude\skills\shot-matching\SKILL.md                                                                                                        856
+.claude\skills\silence-and-retake-removal\SKILL.md                                                                                           908
+.claude\skills\sound-effects-designer\SKILL.md                                                                                               888
+.claude\skills\speaker-detection\SKILL.md                                                                                                    926
+.claude\skills\stream-clips\SKILL.md                                                                                                           0
+.claude\skills\stream-clips\stream-clips\AGENTS.md                                                                                           415
+.claude\skills\stream-clips\stream-clips\GEMINI.md                                                                                           392
+.claude\skills\stream-clips\stream-clips\README.md                                                                                          2721
+.claude\skills\stream-clips\stream-clips\scripts\sc\__init__.py                                                                               97
+.claude\skills\stream-clips\stream-clips\scripts\sc\brains.py                                                                               5035
+.claude\skills\stream-clips\stream-clips\scripts\sc\cli.py                                                                                  8361
+.claude\skills\stream-clips\stream-clips\scripts\sc\common.py                                                                               6346
+.claude\skills\stream-clips\stream-clips\scripts\sc\discover.py                                                                             5007
+.claude\skills\stream-clips\stream-clips\scripts\sc\frame.py                                                                               11444
+.claude\skills\stream-clips\stream-clips\scripts\sc\highlights.py                                                                          11974
+.claude\skills\stream-clips\stream-clips\scripts\sc\listen.py                                                                               6215
+.claude\skills\stream-clips\stream-clips\scripts\sc\media.py                                                                                4728
+.claude\skills\stream-clips\stream-clips\scripts\sc\pipeline.py                                                                             4708
+.claude\skills\stream-clips\stream-clips\scripts\sc\produce.py                                                                              6854
+.claude\skills\stream-clips\stream-clips\scripts\sc\settings.py                                                                             3104
+.claude\skills\stream-clips\stream-clips\scripts\sc\subs.py                                                                                 3309
+.claude\skills\stream-clips\stream-clips\scripts\sc\titlecard.py                                                                            5563
+.claude\skills\stream-clips\stream-clips\scripts\setup_env.py                                                                               5777
+.claude\skills\stream-clips\stream-clips\scripts\streamclips.py                                                                             1894
+.claude\skills\stream-clips\stream-clips\SKILL.md                                                                                          10063
+.claude\skills\stream-clips\stream-clips\watchlist.txt                                                                                       396
+.claude\skills\stream-overlay-designer\SKILL.md                                                                                              878
+.claude\skills\stream-production-director\SKILL.md                                                                                           906
+.claude\skills\subtitle-quality-control\SKILL.md                                                                                             856
+.claude\skills\thumbnail-designer\SKILL.md                                                                                                   884
+.claude\skills\transition-designer\SKILL.md                                                                                                  852
+.claude\skills\version-and-project-manager\SKILL.md                                                                                          894
+.claude\skills\video-ingestion\SKILL.md                                                                                                      920
+.claude\skills\video-reframing\SKILL.md                                                                                                      858
+.claude\skills\video-storytelling\SKILL.md                                                                                                   894
+.claude\skills\video-transcription\SKILL.md                                                                                                  948
+.claude\skills\visual-effects-director\SKILL.md                                                                                              904
+.claude\skills\vlog-editor\SKILL.md                                                                                                          890
+.claude\skills\voice-enhancement\SKILL.md                                                                                                    854
+.claude\skills\youtube-editor\SKILL.md                                                                                                       888
+apply_scene_sampling_patch.py                                                                                                               5167
+backups\frontend\App_before_fit_fill.tsx                                                                                                   49844
+backups\frontend\App_before_phase22_reference_guidance.tsx                                                                                 56353
+backups\frontend\App_before_questionnaire.tsx                                                                                              27410
+backups\frontend\App_before_reference_library.tsx                                                                                          51538
+backups\frontend\App_before_render_button.tsx                                                                                              59057
+backups\main_before_florence_integration_20261206_022436.py                                                                               112913
+backups\main_before_scene_classifier_20261206_114548.py                                                                                   114731
+CLAUDE.md                                                                                                                                   1985
+CREATORSTUDIO_AUDIT.txt                                                                                                                     9963
+frontend\eslint.config.js                                                                                                                    591
+frontend\index.html                                                                                                                          360
+frontend\package.json                                                                                                                        709
+frontend\package-lock.json                                                                                                                 98179
+frontend\README.md                                                                                                                          2345
+frontend\src\api.ts                                                                                                                         8387
+frontend\src\api_before_decision_controls_20261205_215802.ts                                                                                8042
+frontend\src\api_before_decision_controls_20261205_220126.ts                                                                                8042
+frontend\src\api_before_fit_fill.ts                                                                                                         4522
+frontend\src\api_before_phase19.ts                                                                                                          7676
+frontend\src\api_before_phase22_reference_guidance.ts                                                                                       6788
+frontend\src\api_before_render_button.ts                                                                                                    6968
+frontend\src\api_before_visual_status_20261205_221426.ts                                                                                    8251
+frontend\src\App.css                                                                                                                       11049
+frontend\src\App.tsx                                                                                                                       71873
+frontend\src\App_before_allow_zero_cut_render.tsx                                                                                          64225
+frontend\src\App_before_decision_controls_20261205_215802.tsx                                                                              65983
+frontend\src\App_before_decision_controls_20261205_220126.tsx                                                                              65983
+frontend\src\App_before_visual_status_20261205_221426.tsx                                                                                  71060
+frontend\src\Director.tsx                                                                                                                  10425
+frontend\src\index.css                                                                                                                      2169
+frontend\src\main.tsx                                                                                                                        230
+frontend\tsconfig.app.json                                                                                                                   655
+frontend\tsconfig.json                                                                                                                       119
+frontend\tsconfig.node.json                                                                                                                  558
+frontend\vite.config.ts                                                                                                                      161
+frontend_review\frontend\index.html                                                                                                          360
+frontend_review\frontend\package.json                                                                                                        709
+frontend_review\frontend\src\api.ts                                                                                                         8387
+frontend_review\frontend\src\api_before_decision_controls_20261205_215802.ts                                                                8042
+frontend_review\frontend\src\api_before_decision_controls_20261205_220126.ts                                                                8042
+frontend_review\frontend\src\api_before_fit_fill.ts                                                                                         4522
+frontend_review\frontend\src\api_before_phase19.ts                                                                                          7676
+frontend_review\frontend\src\api_before_phase22_reference_guidance.ts                                                                       6788
+frontend_review\frontend\src\api_before_render_button.ts                                                                                    6968
+frontend_review\frontend\src\api_before_visual_status_20261205_221426.ts                                                                    8251
+frontend_review\frontend\src\App.css                                                                                                       11049
+frontend_review\frontend\src\App.tsx                                                                                                       71873
+frontend_review\frontend\src\App_before_allow_zero_cut_render.tsx                                                                          64225
+frontend_review\frontend\src\App_before_decision_controls_20261205_215802.tsx                                                              65983
+frontend_review\frontend\src\App_before_decision_controls_20261205_220126.tsx                                                              65983
+frontend_review\frontend\src\App_before_visual_status_20261205_221426.tsx                                                                  71060
+frontend_review\frontend\src\Director.tsx                                                                                                  10425
+frontend_review\frontend\src\index.css                                                                                                      2169
+frontend_review\frontend\src\main.tsx                                                                                                        230
+frontend_review\frontend\tsconfig.json                                                                                                       119
+frontend_review\frontend\vite.config.ts                                                                                                      161
+install.ps1                                                                                                                                  444
+main.py                                                                                                                                   125219
+main_backup.py                                                                                                                              3507
+main_before_advanced_premiere.py                                                                                                           27999
+main_before_advanced_transition_classification.py                                                                                          67840
+main_before_aspect_ratio.py                                                                                                                29782
+main_before_auto_scaling.py                                                                                                                29053
+main_before_brightness_fade_detection.py                                                                                                   58555
+main_before_caption_classification.py                                                                                                      48267
+main_before_caption_intelligence.py                                                                                                        46331
+main_before_caption_style.py                                                                                                               47102
+main_before_directional_retry_20261205_235523.py                                                                                          111607
+main_before_director.py                                                                                                                        0
+main_before_duplicate_protection.py                                                                                                        41576
+main_before_duplicate_render_cleanup.py                                                                                                    95315
+main_before_editing_plan.py                                                                                                                 9416
+main_before_fade_detection.py                                                                                                              56804
+main_before_fade_detection_upgrade.py                                                                                                      61521
+main_before_fade_event_grouping.py                                                                                                         62534
+main_before_finite_timestamp_validation_20261205_220306.py                                                                                 90800
+main_before_fit_fill.py                                                                                                                    29782
+main_before_frame_quality_fix_20261205_234311.py                                                                                          107343
+main_before_global_re_import_20261205_224706.py                                                                                           106043
+main_before_header_grouping.py                                                                                                             49873
+main_before_individual_edit_decisions_20261205_215002.py                                                                                   88488
+main_before_motion_graphics.py                                                                                                             49921
+main_before_ocr.py                                                                                                                         44381
+main_before_overlay_classification.py                                                                                                      49409
+main_before_phase11_filter_adjustment.py                                                                                                   68311
+main_before_phase12_transition_intelligence.py                                                                                             68256
+main_before_phase13_transition_confidence.py                                                                                               68724
+main_before_phase14_transition_summary.py                                                                                                  70299
+main_before_phase15_transition_validation.py                                                                                               71047
+main_before_phase16_validation_summary.py                                                                                                  71978
+main_before_phase17_quality_metrics.py                                                                                                     72651
+main_before_phase18_reliability.py                                                                                                         73201
+main_before_phase19.py                                                                                                                     91751
+main_before_phase19_brightness_optimization.py                                                                                             73380
+main_before_phase20_caption_reliability.py                                                                                                 73363
+main_before_phase21_editing_integration.py                                                                                                 73341
+main_before_phase21_reference_validation.py                                                                                                73376
+main_before_phase22_reference_guidance.py                                                                                                  74944
+main_before_phase23_rendering.py                                                                                                           77211
+main_before_pillow_import_fix_20261205_234856.py                                                                                          111573
+main_before_reference_analyzer.py                                                                                                          35364
+main_before_reference_import.py                                                                                                            30892
+main_before_reference_library.py                                                                                                           30892
+main_before_render_restore_fix_20261205.py                                                                                                 88480
+main_before_retry_counter_fix_20261205_234349.py                                                                                          111490
+main_before_review_system.py                                                                                                                9416
+main_before_scene_analysis_integration_20261205_224432.py                                                                                  94807
+main_before_scene_classification_20261205_231725.py                                                                                       106450
+main_before_scene_fix_20261205_225732.py                                                                                                  106054
+main_before_shutil_import_20261205_222254.py                                                                                               94793
+main_before_smart_folders.py                                                                                                               30042
+main_before_text_position_tracking.py                                                                                                      53689
+main_before_timeline_upgrade.py                                                                                                            27999
+main_before_transition_analysis.py                                                                                                         55186
+main_before_transition_classification.py                                                                                                   55186
+main_before_transition_intelligence.py                                                                                                     66146
+main_before_transition_type_analysis.py                                                                                                    66964
+main_before_transition_verification.py                                                                                                     64193
+main_before_unique_render_output_20261205_214119.py                                                                                        88465
+main_before_visual_frame_extraction_20261205_221738.py                                                                                     91946
+main_before_visual_intelligence.py                                                                                                         42674
+main_before_visual_status_20261205_221426.py                                                                                               91493
+main_before_watermark_detection.py                                                                                                         48968
+models\florence2\compare_prompts.py                                                                                                          673
+models\florence2\config.json                                                                                                                5447
+models\florence2\generation_config.json                                                                                                      297
+models\florence2\inspect_generated_tokens.py                                                                                                1161
+models\florence2\inspect_generation_config.py                                                                                               1217
+models\florence2\inspect_model.py                                                                                                           1149
+models\florence2\inspect_raw_config.py                                                                                                      1092
+models\florence2\inspect_tokens.py                                                                                                          1073
+models\florence2\merges.txt                                                                                                               456318
+models\florence2\preprocessor_config.json                                                                                                   2673
+models\florence2\special_tokens_map.json                                                                                                  146627
+models\florence2\test_florence.py                                                                                                           4178
+models\florence2\test_florence_batch.py                                                                                                     3740
+models\florence2\test_florence_before_prompt_fix.py                                                                                         4156
+models\florence2\tokenizer.json                                                                                                          2297961
+models\florence2\tokenizer_config.json                                                                                                    197658
+models\florence2\verify_onnx.py                                                                                                             1257
+models\florence2\vocab.json                                                                                                               798293
+patch_classifier.py                                                                                                                          978
+patch_decision_controls.py                                                                                                                  9698
+patch_timestamp_validation.py                                                                                                               3721
+projects\cut_accuracy_baseline\cut_plan.json                                                                                                 995
+projects\cut_accuracy_baseline\edit.json                                                                                                     334
+projects\cut_accuracy_baseline\transcript.json                                                                                            146220
+projects\cut_accuracy_baseline\transcript.txt                                                                                              16616
+projects\cut_accuracy_baseline_2\.cut_filter.txt                                                                                             319
+projects\cut_accuracy_baseline_2\cut_plan.json                                                                                              1234
+projects\cut_accuracy_baseline_2\cut_plan_after_audio_exception.json                                                                        1968
+projects\cut_accuracy_baseline_2\edit.json                                                                                                   384
+projects\cut_accuracy_baseline_2\protected_ranges.json                                                                                      1104
+projects\cut_accuracy_baseline_2\transcript.json                                                                                           70588
+projects\cut_accuracy_baseline_2\transcript.txt                                                                                            10689
+projects\cut_accuracy_baseline_2\transcript_edited.json                                                                                    67787
+projects\cut_accuracy_baseline_2\transcript_edited.txt                                                                                     10718
+projects\cut_accuracy_baseline_3\cut_plan.json                                                                                               917
+projects\cut_accuracy_baseline_3\cut_plan_before_sweep.json                                                                                  461
+projects\cut_accuracy_baseline_3\cut_plan_test_A.json                                                                                        539
+projects\cut_accuracy_baseline_3\cut_plan_test_B.json                                                                                        544
+projects\cut_accuracy_baseline_3\cut_plan_test_C.json                                                                                        541
+projects\cut_accuracy_baseline_3\edit.json                                                                                                   325
+projects\cut_accuracy_baseline_3\guard_review\audio_guard_validation.json                                                                   1876
+projects\cut_accuracy_baseline_3\guard_review\review_results.json                                                                            512
+projects\cut_accuracy_baseline_3\transcript.json                                                                                           32953
+projects\cut_accuracy_baseline_3\transcript.txt                                                                                             3457
+projects\florence_distributed_validation\scene_analysis.json                                                                              333217
+projects\florence_distributed_validation\scene_classification.json                                                                          4291
+projects\florence_distributed_validation\visual_analysis.json                                                                               3880
+projects\reference_profiles\references.json                                                                                               354268
+projects\reference_profiles\references_before_reset_20261203_121143.json                                                                   39112
+projects\render_e2e_test\run_real_render_test.py                                                                                            2198
+projects\scene_sampling_validation\scene_detection_metadata.txt                                                                          1753827
+projects\scene_sampling_validation_fast\console_output.txt                                                                                   764
+projects\scene_sampling_validation_fast\scene_analysis.json                                                                               333217
+projects\scene_sampling_validation_fast\scene_detection_metadata.txt                                                                     1753827
+projects\scene_sampling_validation_fast\validation_log.txt                                                                                   381
+projects\transcriptions\297c4220-340d-4597-b41f-0fec324187cc\cut_plan.json                                                                   361
+projects\transcriptions\297c4220-340d-4597-b41f-0fec324187cc\edit.json                                                                       322
+projects\transcriptions\297c4220-340d-4597-b41f-0fec324187cc\reference_guidance.json                                                          26
+projects\transcriptions\297c4220-340d-4597-b41f-0fec324187cc\transcript.json                                                               32950
+projects\transcriptions\297c4220-340d-4597-b41f-0fec324187cc\transcript.txt                                                                 3457
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\cut_plan.json                                                                  1232
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\edit.json                                                                       318
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\reference_guidance.json                                                          26
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\transcript.json                                                                 952
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\transcript.txt                                                                  367
+projects\transcriptions\2b3ba54b-0716-4416-b206-7c5844ba097d\visual_evidence.json                                                          11960
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\cut_plan.json                                                                  1232
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\edit.json                                                                       318
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\reference_guidance.json                                                          26
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\transcript.json                                                                1081
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\transcript.txt                                                                  339
+projects\transcriptions\3420f8c8-2915-4136-aaa7-3ead039843fd\visual_evidence.json                                                          11960
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\approved_edits.json                                                             250
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\approved_edits_phase21_backup.json                                              250
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\cut_plan.json                                                                   433
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\cut_plan_phase21_backup.json                                                    433
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\edit.json                                                                       314
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\reference_guidance.json                                                          26
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\transcript.json                                                                 663
+projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\transcript.txt                                                                  306
+projects\transcriptions\56f55f4d-80ca-4fc9-b1d9-353b1de76e30\cut_plan.json                                                                   490
+projects\transcriptions\56f55f4d-80ca-4fc9-b1d9-353b1de76e30\edit.json                                                                       334
+projects\transcriptions\56f55f4d-80ca-4fc9-b1d9-353b1de76e30\reference_guidance.json                                                          26
+projects\transcriptions\56f55f4d-80ca-4fc9-b1d9-353b1de76e30\transcript.json                                                                 751
+projects\transcriptions\56f55f4d-80ca-4fc9-b1d9-353b1de76e30\transcript.txt                                                                  247
+projects\transcriptions\57d7bd3b-e8ed-4c2b-ba8c-5f9919ed2f64\cut_plan.json                                                                   433
+projects\transcriptions\57d7bd3b-e8ed-4c2b-ba8c-5f9919ed2f64\edit.json                                                                       314
+projects\transcriptions\57d7bd3b-e8ed-4c2b-ba8c-5f9919ed2f64\transcript.json                                                                 663
+projects\transcriptions\57d7bd3b-e8ed-4c2b-ba8c-5f9919ed2f64\transcript.txt                                                                  306
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\approved_edits.json                                                             127
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\cut_plan.json                                                                   490
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\edit.json                                                                       335
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\reference_guidance.json                                                          26
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\transcript.json                                                                2144
+projects\transcriptions\62da619f-d14d-4a0d-a4f7-2483bfc4fc8e\transcript.txt                                                                  468
+projects\transcriptions\6961e7a5-6b3a-4a5e-9336-736aac4820a4\cut_plan.json                                                                   433
+projects\transcriptions\6961e7a5-6b3a-4a5e-9336-736aac4820a4\edit.json                                                                       314
+projects\transcriptions\6961e7a5-6b3a-4a5e-9336-736aac4820a4\transcript.json                                                                 663
+projects\transcriptions\6961e7a5-6b3a-4a5e-9336-736aac4820a4\transcript.txt                                                                  306
+projects\transcriptions\6ad52a28-9064-4da8-a824-895c79fa3cc4\approved_edits.json                                                             504
+projects\transcriptions\6ad52a28-9064-4da8-a824-895c79fa3cc4\cut_plan.json                                                                   636
+projects\transcriptions\6ad52a28-9064-4da8-a824-895c79fa3cc4\edit.json                                                                       316
+projects\transcriptions\6ad52a28-9064-4da8-a824-895c79fa3cc4\transcript.json                                                                 622
+projects\transcriptions\6ad52a28-9064-4da8-a824-895c79fa3cc4\transcript.txt                                                                  238
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\cut_plan.json                                                                  2280
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\edit.json                                                                       321
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\reference_guidance.json                                                          26
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\scene_analysis.json                                                           68852
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\scene_classification.json                                                      4076
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\scene_detection_metadata.txt                                                1284155
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\transcript.json                                                               70588
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\transcript.txt                                                                10689
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\visual_analysis.json                                                           3918
+projects\transcriptions\743284ce-da2a-48b6-864b-0a450c8ea73a\visual_evidence.json                                                          23653
+projects\transcriptions\80f39fc8-bff0-48b4-8059-0d513a5dd538\cut_plan.json                                                                   361
+projects\transcriptions\80f39fc8-bff0-48b4-8059-0d513a5dd538\edit.json                                                                       322
+projects\transcriptions\80f39fc8-bff0-48b4-8059-0d513a5dd538\reference_guidance.json                                                      331993
+projects\transcriptions\80f39fc8-bff0-48b4-8059-0d513a5dd538\transcript.json                                                               32950
+projects\transcriptions\80f39fc8-bff0-48b4-8059-0d513a5dd538\transcript.txt                                                                 3457
+projects\transcriptions\893577b9-e1df-43ee-9692-41ecdadeceea\cut_plan.json                                                                   433
+projects\transcriptions\893577b9-e1df-43ee-9692-41ecdadeceea\edit.json                                                                       314
+projects\transcriptions\893577b9-e1df-43ee-9692-41ecdadeceea\transcript.json                                                                 663
+projects\transcriptions\893577b9-e1df-43ee-9692-41ecdadeceea\transcript.txt                                                                  306
+projects\transcriptions\a85cb9e9-a044-409f-8cca-9d7d8ff38347\cut_plan.json                                                                   361
+projects\transcriptions\a85cb9e9-a044-409f-8cca-9d7d8ff38347\edit.json                                                                       322
+projects\transcriptions\a85cb9e9-a044-409f-8cca-9d7d8ff38347\reference_guidance.json                                                      331993
+projects\transcriptions\a85cb9e9-a044-409f-8cca-9d7d8ff38347\transcript.json                                                               32950
+projects\transcriptions\a85cb9e9-a044-409f-8cca-9d7d8ff38347\transcript.txt                                                                 3457
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\approved_edits.json                                                            3587
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\cut_plan.json                                                                  1232
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\edit.json                                                                       318
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\reference_guidance.json                                                          26
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\transcript.json                                                                1656
+projects\transcriptions\ae10401e-ecd3-4b22-8658-c7b0d15e0caf\transcript.txt                                                                  522
+projects\transcriptions\bd7924dc-a972-430c-8d40-8b86505f4f0d\edit.json                                                                       280
+projects\transcriptions\bd7924dc-a972-430c-8d40-8b86505f4f0d\transcript.json                                                                 622
+projects\transcriptions\bd7924dc-a972-430c-8d40-8b86505f4f0d\transcript.txt                                                                  238
+projects\transcriptions\c0eb7da2-9f52-41d1-ae8f-a196858d605b\approved_edits.json                                                             130
+projects\transcriptions\c0eb7da2-9f52-41d1-ae8f-a196858d605b\transcript.json                                                                 141
+projects\transcriptions\c0eb7da2-9f52-41d1-ae8f-a196858d605b\transcript.txt                                                                   37
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\cut_plan.json                                                                  1232
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\edit.json                                                                       318
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\interior_samples.json                                                           807
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\interior_samples_v2.json                                                       2935
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\interior_visual_analysis.json                                                  5387
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\reference_guidance.json                                                          26
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_analysis.json                                                           10910
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_classification.json                                                      5284
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_continuity.json                                                         12742
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_detection_metadata.txt                                                 372661
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_evidence\inspect_frames.py                                                894
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\transcript.json                                                                 952
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\transcript.txt                                                                  367
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\visual_analysis.json                                                           3887
+projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\visual_evidence.json                                                          11960
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\cut_plan.json                                                                   995
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\edit.json                                                                       334
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\reference_guidance.json                                                          26
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_analysis.json                                                          284387
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_classification.json                                                      4279
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_detection_metadata.txt                                                1753827
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_caption_quality_report.json         7167
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_caption_refinement_test.json        1409
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_caption_refinement_test_v2.json     1425
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_detailed_20_results.json           14190
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_detailed_80_results.json           14777
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_scene_context_results.json          5936
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_scene_description_test.json          926
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_structured_visual_results.json      7513
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\reviewed_boundaries.json                     7152
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_caption_task_test\caption_task_test_results.json       1095
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_caption_task_test\interior_samples_v2.json              753
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_correct_task_prompts_10images.json                     7279
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_native_tasks_10images_results.json                    16270
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot\interior_samples_v2.json                          753
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot\interior_visual_analysis.json                     599
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot_retry\decode_comparison_results.json              313
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot_retry\decode_comparison_results_v2.json          3727
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot_retry\florence_prompt_comparison_results.json    8496
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot_retry\interior_samples_v2.json                    753
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_pilot_retry\interior_visual_analysis.json              2412
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_prompt_token_trace.txt                                 8458
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v3_results.json                           1550
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v3_results_3prompts.json                  2207
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v4_10images_results.json                  7340
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v5_10images_results.json                 10994
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v6_10images_results.json                 11025
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_scene_prompt_v7_10images_results.json                 10727
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\transcript.json                                                              146220
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\transcript.txt                                                                16616
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\visual_analysis.json                                                           3868
+projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\visual_evidence.json                                                           8556
+projects\transcriptions\d7c4f7a1-f8f7-4ec6-b4d1-a1278a4c95b9\cut_plan.json                                                                   361
+projects\transcriptions\d7c4f7a1-f8f7-4ec6-b4d1-a1278a4c95b9\edit.json                                                                       322
+projects\transcriptions\d7c4f7a1-f8f7-4ec6-b4d1-a1278a4c95b9\reference_guidance.json                                                      331993
+projects\transcriptions\d7c4f7a1-f8f7-4ec6-b4d1-a1278a4c95b9\transcript.json                                                               32950
+projects\transcriptions\d7c4f7a1-f8f7-4ec6-b4d1-a1278a4c95b9\transcript.txt                                                                 3457
+projects\transcriptions\d81d743e-195c-4f11-81cb-add9436125e7\edit.json                                                                       278
+projects\transcriptions\d81d743e-195c-4f11-81cb-add9436125e7\transcript.json                                                                 663
+projects\transcriptions\d81d743e-195c-4f11-81cb-add9436125e7\transcript.txt                                                                  306
+projects\transcriptions\dabb3aae-d134-4783-ae4a-27a7fcca1a14\approved_edits.json                                                             264
+projects\transcriptions\dabb3aae-d134-4783-ae4a-27a7fcca1a14\cut_plan.json                                                                   636
+projects\transcriptions\dabb3aae-d134-4783-ae4a-27a7fcca1a14\edit.json                                                                       316
+projects\transcriptions\dabb3aae-d134-4783-ae4a-27a7fcca1a14\transcript.json                                                                 622
+projects\transcriptions\dabb3aae-d134-4783-ae4a-27a7fcca1a14\transcript.txt                                                                  238
+projects\transcriptions\e941d0a7-72a4-4031-aead-ce304222b512\cut_plan.json                                                                   361
+projects\transcriptions\e941d0a7-72a4-4031-aead-ce304222b512\edit.json                                                                       322
+projects\transcriptions\e941d0a7-72a4-4031-aead-ce304222b512\reference_guidance.json                                                      331993
+projects\transcriptions\e941d0a7-72a4-4031-aead-ce304222b512\transcript.json                                                               32950
+projects\transcriptions\e941d0a7-72a4-4031-aead-ce304222b512\transcript.txt                                                                 3457
+projects\transcriptions\fa3e7b18-f73c-4556-887d-f3d672b2d624\cut_plan.json                                                                   360
+projects\transcriptions\fa3e7b18-f73c-4556-887d-f3d672b2d624\edit.json                                                                       334
+projects\transcriptions\fa3e7b18-f73c-4556-887d-f3d672b2d624\reference_guidance.json                                                          26
+projects\transcriptions\fa3e7b18-f73c-4556-887d-f3d672b2d624\transcript.json                                                                 653
+projects\transcriptions\fa3e7b18-f73c-4556-887d-f3d672b2d624\transcript.txt                                                                  227
+README.md                                                                                                                                   1400
+run.ps1                                                                                                                                     1391
+run_scene_sampling_validation.py                                                                                                            1504
+scene_metadata.txt                                                                                                                        372661
+skills-manifest.json                                                                                                                        8725
+START_HERE.txt                                                                                                                               232
+test_decision_endpoint.py                                                                                                                   3851
+test_render_endpoint.py                                                                                                                     6857
+test_scene_sampling.py                                                                                                                      2046
+THIRD_PARTY_AUDIT.md                                                                                                                         458
+tools\create_florence_review_dataset.py                                                                                                     1961
+tools\florence_caption_diagnostic.py                                                                                                        2870
+tools\florence_caption_diagnostic_step2.py                                                                                                   223
+tools\florence_caption_quality_checker.py                                                                                                   2835
+tools\florence_caption_refinement_test.py                                                                                                   2377
+tools\florence_caption_task_test.py                                                                                                         6136
+tools\florence_caption_token_trace.py                                                                                                       1153
+tools\florence_correct_task_prompts_10images.py                                                                                             4142
+tools\florence_detailed_80_test.py                                                                                                          5510
+tools\florence_detailed_sample_test.py                                                                                                      5508
+tools\florence_native_tasks_10images.py                                                                                                     5047
+tools\florence_preprocessing_comparison\before_preprocessing_metadata.json                                                                  2803
+tools\florence_preprocessing_comparison\florence_inference_comparison.json                                                                  8092
+tools\florence_preprocessing_comparison\florence_inference_comparison_60.json                                                              18349
+tools\florence_preprocessing_comparison\neutral_padding_metadata.json                                                                       2853
+tools\florence_preprocessing_comparison\preprocessing_comparison.json                                                                       5873
+tools\florence_preprocessing_comparison\second_video_metadata.json                                                                          4537
+tools\florence_prompt_token_trace.py                                                                                                        4191
+tools\florence_results_evaluator.ps1                                                                                                        2937
+tools\florence_scene_context_test.py                                                                                                        5604
+tools\florence_scene_description_test.py                                                                                                    5709
+tools\florence_scene_prompt_v3.py                                                                                                           4673
+tools\florence_scene_prompt_v4_10images.py                                                                                                  4848
+tools\florence_scene_prompt_v5_10images.py                                                                                                  5013
+tools\florence_scene_prompt_v6_10images.py                                                                                                  4939
+tools\florence_scene_prompt_v7_10images.py                                                                                                  4992
+tools\florence_second_video_comparison\comparison_manifest.json                                                                            10739
+tools\florence_second_video_comparison\florence_second_video_inference_comparison.json                                                     18107
+tools\florence_structured_visual_test.py                                                                                                    5745
+tools\florence_third_video_comparison\comparison_manifest.json                                                                             19205
+tools\florence_third_video_comparison\florence_third_video_inference_comparison.json                                                       19442
+tools\florence2_decode_comparison.py                                                                                                        9220
+tools\florence2_prompt_comparison.py                                                                                                        7372
+tools\florence2_sample_worker.py                                                                                                            9949
+tools\florence2_worker.py                                                                                                                  11596
+tools\scene_classifier.py                                                                                                                   5459
+tools\scene_continuity.py                                                                                                                   8193
+tools\scene_sampler.py                                                                                                                      3678
+tools\scene_sampler_v2.py                                                                                                                   4261
+tools\test_florence_before_preprocessing.py                                                                                                 2390
+tools\test_florence_neutral_padding.py                                                                                                      1835
+tools\test_florence_preprocessing.py                                                                                                        2388
+tools\test_florence_preprocessing_60.py                                                                                                     6050
+tools\test_florence_preprocessing_inference.py                                                                                              5989
+tools\test_florence_second_video_inference.py                                                                                               6091
+tools\test_florence_third_video_inference.py                                                                                                6091
+validate_scene_sampling.py                                                                                                                  2469
+verify.ps1                                                                                                                                   535
+
+
+
+
+========== BACKEND ROUTES ==========
+@app.get("/")
+@app.post("/import-video")
+@app.post("/references/import")
+@app.get("/references")
+@app.post("/references/{reference_id}/analyze")
+@app.post("/transcribe")
+@app.get("/jobs/{job_id}")
+@app.get("/jobs/{job_id}/transcript")
+@app.get("/health")
+@app.get("/media/{filename}")
+@app.post("/jobs/{job_id}/editing-plan")
+@app.post("/jobs/{job_id}/editing-plan/approve")
+@app.post("/jobs/{job_id}/premiere-export")
+@app.post("/jobs/{job_id}/restore")
+@app.post("/jobs/{job_id}/render")
+@app.get("/edited-videos/{filename}")
+
+========== FRONTEND API FUNCTIONS ==========
+export async function importVideo(file: File) {
+const response = await fetch(`${API_URL}/import-video`, {
+export async function startTranscription(
+const response = await fetch(`${API_URL}/transcribe`, {
+export async function getTranscriptionJob(
+const response = await fetch(`${API_URL}/jobs/${jobId}`);
+export async function getTranscript(
+const response = await fetch(`${API_URL}/jobs/${jobId}/transcript`);
+export async function createEditingPlan(
+const response = await fetch(
+export async function saveApprovedEdits(
+const response = await fetch(
+export async function exportPremiereXML(
+const response = await fetch(
+export async function uploadReference(
+const response = await fetch(
+export async function getReferences(): Promise<{
+const response = await fetch(`${API_URL}/references`);
+export async function analyzeReference(
+const response = await fetch(
+export async function renderApprovedVideo(
+const response = await fetch(
+
+========== FRONTEND COMPONENTS ==========
+
+FullName                                                                         Length
+--------                                                                         ------
+C:\CreatorStudioAI\frontend\src\api.ts                                             8387
+C:\CreatorStudioAI\frontend\src\api_before_decision_controls_20261205_215802.ts    8042
+C:\CreatorStudioAI\frontend\src\api_before_decision_controls_20261205_220126.ts    8042
+C:\CreatorStudioAI\frontend\src\api_before_fit_fill.ts                             4522
+C:\CreatorStudioAI\frontend\src\api_before_phase19.ts                              7676
+C:\CreatorStudioAI\frontend\src\api_before_phase22_reference_guidance.ts           6788
+C:\CreatorStudioAI\frontend\src\api_before_render_button.ts                        6968
+C:\CreatorStudioAI\frontend\src\api_before_visual_status_20261205_221426.ts        8251
+C:\CreatorStudioAI\frontend\src\App.css                                           11049
+C:\CreatorStudioAI\frontend\src\App.tsx                                           71873
+C:\CreatorStudioAI\frontend\src\App_before_allow_zero_cut_render.tsx              64225
+C:\CreatorStudioAI\frontend\src\App_before_decision_controls_20261205_215802.tsx  65983
+C:\CreatorStudioAI\frontend\src\App_before_decision_controls_20261205_220126.tsx  65983
+C:\CreatorStudioAI\frontend\src\App_before_visual_status_20261205_221426.tsx      71060
+C:\CreatorStudioAI\frontend\src\Director.tsx                                      10425
+C:\CreatorStudioAI\frontend\src\index.css                                          2169
+C:\CreatorStudioAI\frontend\src\main.tsx                                            230
+C:\CreatorStudioAI\frontend\src\assets\hero.png                                   13057
+C:\CreatorStudioAI\frontend\src\assets\react.svg                                   4126
+C:\CreatorStudioAI\frontend\src\assets\vite.svg                                    8709
+
+
+
+
+========== PACKAGE CONFIGURATION ==========
+
+--- .\frontend\package.json ---
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.4.0"
+  }
+}
+
+--- .\frontend\tsconfig.json ---
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
+
+========== TEST FILES ==========
+C:\CreatorStudioAI\CreatorStudio_Test.prproj
+C:\CreatorStudioAI\main.py.backup_after_render_tests_20261214
+C:\CreatorStudioAI\main_before_aspect_ratio.py
+C:\CreatorStudioAI\test_decision_endpoint.py
+C:\CreatorStudioAI\test_render_endpoint.py
+C:\CreatorStudioAI\test_scene_sampling.py
+C:\CreatorStudioAI\Adobe Premiere Pro Auto-Save\CreatorStudio_Test-2026-12-02_22-34-25.prproj
+C:\CreatorStudioAI\Adobe Premiere Pro Auto-Save\CreatorStudio_Test-2026-12-02_22-54-04.prproj
+C:\CreatorStudioAI\Adobe Premiere Pro Auto-Save\CreatorStudio_Test-2026-12-02_23-15-39.prproj
+C:\CreatorStudioAI\Adobe Premiere Pro Auto-Save\CreatorStudio_Test-2026-12-03_00-01-12.prproj
+C:\CreatorStudioAI\Adobe Premiere Pro Auto-Save\CreatorStudio_Test.prproj
+C:\CreatorStudioAI\models\florence2\inspect_generated_tokens.py
+C:\CreatorStudioAI\models\florence2\inspect_generation_config.py
+C:\CreatorStudioAI\models\florence2\inspect_model.py
+C:\CreatorStudioAI\models\florence2\inspect_raw_config.py
+C:\CreatorStudioAI\models\florence2\inspect_tokens.py
+C:\CreatorStudioAI\models\florence2\special_tokens_map.json
+C:\CreatorStudioAI\models\florence2\test_florence.py
+C:\CreatorStudioAI\models\florence2\test_florence_batch.py
+C:\CreatorStudioAI\models\florence2\test_florence_before_prompt_fix.py
+C:\CreatorStudioAI\models\florence2\.cache\huggingface\download\special_tokens_map.json.metadata
+C:\CreatorStudioAI\projects\cut_accuracy_baseline_2\source_test.mp4
+C:\CreatorStudioAI\projects\cut_accuracy_baseline_3\cut_plan_test_A.json
+C:\CreatorStudioAI\projects\cut_accuracy_baseline_3\cut_plan_test_B.json
+C:\CreatorStudioAI\projects\cut_accuracy_baseline_3\cut_plan_test_C.json
+C:\CreatorStudioAI\projects\cut_accuracy_baseline_3\source_test.mp4
+C:\CreatorStudioAI\projects\render_e2e_test\run_real_render_test.py
+C:\CreatorStudioAI\projects\render_e2e_test\source_test.mp4
+C:\CreatorStudioAI\projects\render_e2e_test\media\source_test.mp4
+C:\CreatorStudioAI\projects\scene_sampling_validation\fast_seek_test.jpg
+C:\CreatorStudioAI\projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\approved_edits.json.phase19_test_backup
+C:\CreatorStudioAI\projects\transcriptions\43f1f0b3-46cc-475f-a334-8eea92acb92f\cut_plan.json.phase19_test_backup
+C:\CreatorStudioAI\projects\transcriptions\c6955aba-1096-44e7-906d-51636e081b62\scene_evidence\inspect_frames.py
+C:\CreatorStudioAI\projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_caption_refinement_test.json
+C:\CreatorStudioAI\projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_caption_refinement_test_v2.json
+C:\CreatorStudioAI\projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\filtered_review_30\florence_scene_description_test.json
+C:\CreatorStudioAI\projects\transcriptions\c9e4e8ca-565e-4d00-851c-a316f3168eb1\scene_evidence\florence_caption_task_test\caption_task_test_results.json
+C:\CreatorStudioAI\tools\florence_caption_refinement_test.py
+C:\CreatorStudioAI\tools\florence_caption_task_test.py
+C:\CreatorStudioAI\tools\florence_detailed_80_test.py
+C:\CreatorStudioAI\tools\florence_detailed_sample_test.py
+C:\CreatorStudioAI\tools\florence_scene_context_test.py
+C:\CreatorStudioAI\tools\florence_scene_description_test.py
+C:\CreatorStudioAI\tools\florence_structured_visual_test.py
+C:\CreatorStudioAI\tools\test_florence_before_preprocessing.py
+C:\CreatorStudioAI\tools\test_florence_neutral_padding.py
+C:\CreatorStudioAI\tools\test_florence_preprocessing.py
+C:\CreatorStudioAI\tools\test_florence_preprocessing_60.py
+C:\CreatorStudioAI\tools\test_florence_preprocessing_inference.py
+C:\CreatorStudioAI\tools\test_florence_preprocessing_inference.py.backup_60image_expansion
+C:\CreatorStudioAI\tools\test_florence_preprocessing_inference.py.backup_config_fix
+C:\CreatorStudioAI\tools\test_florence_preprocessing_inference.py.backup_config_fix_v2
+C:\CreatorStudioAI\tools\test_florence_preprocessing_inference.py.backup_three_methods
+C:\CreatorStudioAI\tools\test_florence_second_video_inference.py
+C:\CreatorStudioAI\tools\test_florence_third_video_inference.py
+
+========== PYTHON ENVIRONMENTS ==========
+
+--- .\.venv\Scripts\python.exe ---
+Python 3.15.2
+
+--- .\video_env\Scripts\python.exe ---
+Python 3.12.10
+
+--- .\vision_env\Scripts\python.exe ---
+Python 3.12.10
+
+========== FRONTEND TOOL VERSIONS ==========
+v26.14.0
+11.21.3
+
+========== IMPORTANT DIRECTORIES ==========
+media : 32 files
+projects : 905 files
+models : 35 files
+tools : 339 files
+01_RAW_DATA : 17 files
+02_PROJECTS : 0 files
+02_REFERENCE_LIBRARY : 2 files
+03_EDITED_VIDEOS : 2 files
+04_SHORTS : 0 files
+05_ASSETS : 0 files
+06_SUBTITLES : 0 files
+
+========== BACKEND HEALTH ==========
+{
+    "status":  "healthy"
+}
+
+========== FRONTEND BUILD STATUS ==========
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+G£ô 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB Göé gzip:  0.29 kB
+dist/assets/index-CNxRW4c6.css   10.62 kB Göé gzip:  3.26 kB
+dist/assets/index-yg8Vy3qb.js   258.17 kB Göé gzip: 78.51 kB
+
+[32mG£ô built in 125ms[39m
