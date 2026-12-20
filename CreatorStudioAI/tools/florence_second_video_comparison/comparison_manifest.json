@@ -1,0 +1,596 @@
+[
+  {
+    "source": "frame_013.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_013.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_013.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_013.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_013.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_013.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_017.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_017.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_017.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_017.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_017.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_017.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_073.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_073.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_073.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_073.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_073.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_073.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_077.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_077.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_077.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_077.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_077.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_077.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_133.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_133.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_133.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_133.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_133.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_133.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_137.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_137.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_137.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_137.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_137.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_137.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_193.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_193.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_193.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_193.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_193.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_193.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_197.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_197.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_197.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_197.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_197.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_197.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_253.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_253.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_253.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_253.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_253.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_253.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_257.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_257.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_257.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_257.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_257.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_257.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_313.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_313.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_313.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_313.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_313.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_313.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_317.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_317.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_317.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_317.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_317.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_317.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_373.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_373.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_373.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_373.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_373.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_373.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_377.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_377.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_377.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_377.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_377.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_377.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_433.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_433.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_433.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_433.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_433.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_433.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_437.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_437.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_437.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_437.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_437.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_437.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_493.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_493.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_493.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_493.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_493.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_493.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_497.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_497.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_497.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_497.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_497.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_497.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_553.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_553.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_553.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_553.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_553.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_553.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_557.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_557.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_557.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_557.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_557.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_557.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_613.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_613.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_613.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_613.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_613.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_613.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_617.jpg",
+    "method": "stretched",
+    "output": "stretched_frame_617.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_617.jpg",
+    "method": "preserved",
+    "output": "preserved_frame_617.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  },
+  {
+    "source": "frame_617.jpg",
+    "method": "neutral",
+    "output": "neutral_frame_617.jpg",
+    "dimensions": [
+      768,
+      768
+    ]
+  }
+]

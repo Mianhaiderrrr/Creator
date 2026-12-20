@@ -1,0 +1,202 @@
+[
+  {
+    "file": "candidate_01_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_02_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_03_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_04_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_05_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_06_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_07_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_08_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_09_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "file": "candidate_10_after_neutral.jpg",
+    "original_size": [
+      1280,
+      720
+    ],
+    "resized_size": [
+      768,
+      432
+    ],
+    "output_size": [
+      768,
+      768
+    ],
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ]
+  }
+]

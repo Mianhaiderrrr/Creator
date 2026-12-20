@@ -1,0 +1,302 @@
+[
+  {
+    "image": "candidate_01_after_neutral.jpg",
+    "candidate": "01",
+    "method": "neutral",
+    "caption": "A group of people posing for a picture with a man in a hoodie.",
+    "seconds": 5.695,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_01_after_preserved.jpg",
+    "candidate": "01",
+    "method": "preserved",
+    "caption": "A group of people standing in a field with their hands together.",
+    "seconds": 5.463,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_01_after_stretched.jpg",
+    "candidate": "01",
+    "method": "stretched",
+    "caption": "A group of people standing next to each other.",
+    "seconds": 5.567,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_02_after_neutral.jpg",
+    "candidate": "02",
+    "method": "neutral",
+    "caption": "A plane and a car are shown in this picture.",
+    "seconds": 5.641,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_02_after_preserved.jpg",
+    "candidate": "02",
+    "method": "preserved",
+    "caption": "A plane and a car are on the runway.",
+    "seconds": 5.066,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_02_after_stretched.jpg",
+    "candidate": "02",
+    "method": "stretched",
+    "caption": "A car is parked next to a jet airplane.",
+    "seconds": 4.724,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_03_after_neutral.jpg",
+    "candidate": "03",
+    "method": "neutral",
+    "caption": "A boy sitting in front of a large airplane.",
+    "seconds": 4.995,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_03_after_preserved.jpg",
+    "candidate": "03",
+    "method": "preserved",
+    "caption": "A boy is holding a large toy airplane.",
+    "seconds": 4.92,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_03_after_stretched.jpg",
+    "candidate": "03",
+    "method": "stretched",
+    "caption": "A boy standing in front of a large wheel.",
+    "seconds": 4.5,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_04_after_neutral.jpg",
+    "candidate": "04",
+    "method": "neutral",
+    "caption": "A group of people on a vehicle with a man in a white shirt.",
+    "seconds": 5.495,
+    "tokens": 16,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_04_after_preserved.jpg",
+    "candidate": "04",
+    "method": "preserved",
+    "caption": "A group of people sitting on a boat.",
+    "seconds": 4.558,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_04_after_stretched.jpg",
+    "candidate": "04",
+    "method": "stretched",
+    "caption": "A group of people are on a bus.",
+    "seconds": 4.723,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_05_after_neutral.jpg",
+    "candidate": "05",
+    "method": "neutral",
+    "caption": "A blurry photo of a football game in a stadium.",
+    "seconds": 4.969,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_05_after_preserved.jpg",
+    "candidate": "05",
+    "method": "preserved",
+    "caption": "A blurry photo of a football stadium.",
+    "seconds": 4.39,
+    "tokens": 9,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_05_after_stretched.jpg",
+    "candidate": "05",
+    "method": "stretched",
+    "caption": "A large group of people walking around a field.",
+    "seconds": 4.468,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_06_after_neutral.jpg",
+    "candidate": "06",
+    "method": "neutral",
+    "caption": "A large group of cars parked in a parking lot.",
+    "seconds": 4.465,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_06_after_preserved.jpg",
+    "candidate": "06",
+    "method": "preserved",
+    "caption": "A large stadium with a lot of cars in it.",
+    "seconds": 4.801,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_06_after_stretched.jpg",
+    "candidate": "06",
+    "method": "stretched",
+    "caption": "A large stadium with a lot of seats.",
+    "seconds": 4.474,
+    "tokens": 10,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_07_after_neutral.jpg",
+    "candidate": "07",
+    "method": "neutral",
+    "caption": "Two men sitting on a bus with headphones on.",
+    "seconds": 4.805,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_07_after_preserved.jpg",
+    "candidate": "07",
+    "method": "preserved",
+    "caption": "Two men sitting in a car with headphones on.",
+    "seconds": 4.616,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_07_after_stretched.jpg",
+    "candidate": "07",
+    "method": "stretched",
+    "caption": "Two men sitting in a bus with headphones on.",
+    "seconds": 4.611,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_08_after_neutral.jpg",
+    "candidate": "08",
+    "method": "neutral",
+    "caption": "Two men sitting on a bed playing a game.",
+    "seconds": 4.347,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_08_after_preserved.jpg",
+    "candidate": "08",
+    "method": "preserved",
+    "caption": "Two men sitting on a bed talking to each other.",
+    "seconds": 4.712,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_08_after_stretched.jpg",
+    "candidate": "08",
+    "method": "stretched",
+    "caption": "Two men sitting on a seat in a room.",
+    "seconds": 4.9,
+    "tokens": 11,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_09_after_neutral.jpg",
+    "candidate": "09",
+    "method": "neutral",
+    "caption": "A man laying on a bed with another man standing over him.",
+    "seconds": 5.028,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_09_after_preserved.jpg",
+    "candidate": "09",
+    "method": "preserved",
+    "caption": "A man laying on a bed with another man standing over him.",
+    "seconds": 4.903,
+    "tokens": 14,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_09_after_stretched.jpg",
+    "candidate": "09",
+    "method": "stretched",
+    "caption": "A woman is being lifted by a man in a bathroom.",
+    "seconds": 4.946,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_10_after_neutral.jpg",
+    "candidate": "10",
+    "method": "neutral",
+    "caption": "A group of people are doing a trick in a room.",
+    "seconds": 4.964,
+    "tokens": 13,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_10_after_preserved.jpg",
+    "candidate": "10",
+    "method": "preserved",
+    "caption": "A group of people doing a trick in a room.",
+    "seconds": 4.583,
+    "tokens": 12,
+    "eos_reached": true,
+    "status": "success"
+  },
+  {
+    "image": "candidate_10_after_stretched.jpg",
+    "candidate": "10",
+    "method": "stretched",
+    "caption": "A group of people in a room with the caption \"Seatbelts\".",
+    "seconds": 5.067,
+    "tokens": 17,
+    "eos_reached": true,
+    "status": "success"
+  }
+]

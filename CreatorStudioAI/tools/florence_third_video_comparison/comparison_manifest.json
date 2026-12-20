@@ -1,0 +1,838 @@
+[
+  {
+    "method": "stretched",
+    "source_frame": "frame_01_2s.jpg",
+    "output_file": "stretched_frame_01_2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_01_2s.jpg",
+    "output_file": "preserved_frame_01_2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_01_2s.jpg",
+    "output_file": "neutral_frame_01_2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_02_6.4s.jpg",
+    "output_file": "stretched_frame_02_6.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_02_6.4s.jpg",
+    "output_file": "preserved_frame_02_6.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_02_6.4s.jpg",
+    "output_file": "neutral_frame_02_6.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_03_10.7s.jpg",
+    "output_file": "stretched_frame_03_10.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_03_10.7s.jpg",
+    "output_file": "preserved_frame_03_10.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_03_10.7s.jpg",
+    "output_file": "neutral_frame_03_10.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_04_15.1s.jpg",
+    "output_file": "stretched_frame_04_15.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_04_15.1s.jpg",
+    "output_file": "preserved_frame_04_15.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_04_15.1s.jpg",
+    "output_file": "neutral_frame_04_15.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_05_19.5s.jpg",
+    "output_file": "stretched_frame_05_19.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_05_19.5s.jpg",
+    "output_file": "preserved_frame_05_19.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_05_19.5s.jpg",
+    "output_file": "neutral_frame_05_19.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_06_23.8s.jpg",
+    "output_file": "stretched_frame_06_23.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_06_23.8s.jpg",
+    "output_file": "preserved_frame_06_23.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_06_23.8s.jpg",
+    "output_file": "neutral_frame_06_23.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_07_28.2s.jpg",
+    "output_file": "stretched_frame_07_28.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_07_28.2s.jpg",
+    "output_file": "preserved_frame_07_28.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_07_28.2s.jpg",
+    "output_file": "neutral_frame_07_28.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_08_32.6s.jpg",
+    "output_file": "stretched_frame_08_32.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_08_32.6s.jpg",
+    "output_file": "preserved_frame_08_32.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_08_32.6s.jpg",
+    "output_file": "neutral_frame_08_32.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_09_36.9s.jpg",
+    "output_file": "stretched_frame_09_36.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_09_36.9s.jpg",
+    "output_file": "preserved_frame_09_36.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_09_36.9s.jpg",
+    "output_file": "neutral_frame_09_36.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_10_41.3s.jpg",
+    "output_file": "stretched_frame_10_41.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_10_41.3s.jpg",
+    "output_file": "preserved_frame_10_41.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_10_41.3s.jpg",
+    "output_file": "neutral_frame_10_41.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_11_45.7s.jpg",
+    "output_file": "stretched_frame_11_45.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_11_45.7s.jpg",
+    "output_file": "preserved_frame_11_45.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_11_45.7s.jpg",
+    "output_file": "neutral_frame_11_45.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_12_50s.jpg",
+    "output_file": "stretched_frame_12_50s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_12_50s.jpg",
+    "output_file": "preserved_frame_12_50s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_12_50s.jpg",
+    "output_file": "neutral_frame_12_50s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_13_54.4s.jpg",
+    "output_file": "stretched_frame_13_54.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_13_54.4s.jpg",
+    "output_file": "preserved_frame_13_54.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_13_54.4s.jpg",
+    "output_file": "neutral_frame_13_54.4s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_14_58.8s.jpg",
+    "output_file": "stretched_frame_14_58.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_14_58.8s.jpg",
+    "output_file": "preserved_frame_14_58.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_14_58.8s.jpg",
+    "output_file": "neutral_frame_14_58.8s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_15_63.1s.jpg",
+    "output_file": "stretched_frame_15_63.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_15_63.1s.jpg",
+    "output_file": "preserved_frame_15_63.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_15_63.1s.jpg",
+    "output_file": "neutral_frame_15_63.1s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_16_67.5s.jpg",
+    "output_file": "stretched_frame_16_67.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_16_67.5s.jpg",
+    "output_file": "preserved_frame_16_67.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_16_67.5s.jpg",
+    "output_file": "neutral_frame_16_67.5s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_17_71.9s.jpg",
+    "output_file": "stretched_frame_17_71.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_17_71.9s.jpg",
+    "output_file": "preserved_frame_17_71.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_17_71.9s.jpg",
+    "output_file": "neutral_frame_17_71.9s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_18_76.2s.jpg",
+    "output_file": "stretched_frame_18_76.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_18_76.2s.jpg",
+    "output_file": "preserved_frame_18_76.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_18_76.2s.jpg",
+    "output_file": "neutral_frame_18_76.2s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_19_80.6s.jpg",
+    "output_file": "stretched_frame_19_80.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_19_80.6s.jpg",
+    "output_file": "preserved_frame_19_80.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_19_80.6s.jpg",
+    "output_file": "neutral_frame_19_80.6s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_20_85s.jpg",
+    "output_file": "stretched_frame_20_85s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_20_85s.jpg",
+    "output_file": "preserved_frame_20_85s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_20_85s.jpg",
+    "output_file": "neutral_frame_20_85s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_21_89.3s.jpg",
+    "output_file": "stretched_frame_21_89.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_21_89.3s.jpg",
+    "output_file": "preserved_frame_21_89.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_21_89.3s.jpg",
+    "output_file": "neutral_frame_21_89.3s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  },
+  {
+    "method": "stretched",
+    "source_frame": "frame_22_93.7s.jpg",
+    "output_file": "stretched_frame_22_93.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": null
+  },
+  {
+    "method": "preserved",
+    "source_frame": "frame_22_93.7s.jpg",
+    "output_file": "preserved_frame_22_93.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "neutral",
+    "source_frame": "frame_22_93.7s.jpg",
+    "output_file": "neutral_frame_22_93.7s.jpg",
+    "source_width": 1080,
+    "source_height": 1920,
+    "output_width": 768,
+    "output_height": 768,
+    "padding_color": [
+      124,
+      116,
+      104
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+﻿# Python environments and generated files
+.venv/
+video_env/
+vision_env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+*token*
+
+# AI models and caches
+models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.bin
+.cache/
+huggingface/
+
+# Personal media and project data
+media/
+projects/
+01_RAW_DATA/
+02_PROJECTS/
+02_REFERENCE_LIBRARY/
+02_REFERENCE_LIBRARY_BACKUP_*/
+03_EDITED_VIDEOS/
+04_SHORTS/
+05_ASSETS/
+06_SUBTITLES/
+07_THUMBNAILS/
+08_ARCHIVE/
+Adobe Premiere Pro Auto-Save/
+
+# Backups, logs and generated archives
+backups/
+logs/
+*.log
+*.backup*
+*_before_*.py
+*_backup*.py
+*.zip
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.prproj
+
+# Temporary and local-only folders
+frontend_review/
+project_transfer/
+project_transfer_complete/
+scene_validation/
+
+# Local backups and generated analysis artifacts
+**/*_before_*
+**/*.bak
+**/*.backup*
+CreatorStudioAI/scene_metadata.txt
+CreatorStudioAI/tools/**/*.jpg
+
+# Generated scene-analysis and visual-test artifacts
+CreatorStudioAI/scene_metadata.txt
+CreatorStudioAI/tools/florence_preprocessing_comparison/*.jpg
+CreatorStudioAI/tools/florence_second_video_comparison/*.jpg
+CreatorStudioAI/tools/florence_third_video_comparison/*.jpg
+CreatorStudioAI/tools/florence_second_video_fullspan/
+CreatorStudioAI/tools/florence_second_video_test/
+
+# Generated analysis outputs (keep local; do not commit)
+/scene_metadata.txt
+/tools/florence_preprocessing_comparison/*.jpg
+/tools/florence_second_video_comparison/*.jpg
+/tools/florence_third_video_comparison/*.jpg
+/tools/florence_second_video_fullspan/
+/tools/florence_second_video_test/
+/tools/florence_third_video_fullspan/

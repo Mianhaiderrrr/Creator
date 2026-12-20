@@ -1,0 +1,212 @@
+{
+  "name": "CreatorStudio AI Free Skill Library",
+  "version": "1.0.0",
+  "skill_count": 51,
+  "skills": [
+    {
+      "name": "editing-director",
+      "description": "Plan an edit from the user's brief, footage inventory, target platform, pacing, and approval settings. Produce a non-destructive edit plan and explain major creative decisions."
+    },
+    {
+      "name": "video-ingestion",
+      "description": "Import media by reference, inspect files with FFprobe, create proxies when requested, and never alter originals."
+    },
+    {
+      "name": "video-transcription",
+      "description": "Transcribe speech locally with a configured local Whisper-compatible engine. Preserve timestamps and mark uncertain words."
+    },
+    {
+      "name": "scene-detection",
+      "description": "Detect scene boundaries locally and return timestamped shots with confidence values."
+    },
+    {
+      "name": "speaker-detection",
+      "description": "Identify speaker turns where technically possible. Avoid asserting real-world identity; label speakers neutrally."
+    },
+    {
+      "name": "face-and-object-tracking",
+      "description": "Track visible faces and objects for framing and overlays. Do not identify people."
+    },
+    {
+      "name": "highlight-detection",
+      "description": "Rank candidate highlights using speech, audio peaks, scene changes, and user-defined topics; show evidence and timestamps."
+    },
+    {
+      "name": "footage-quality-analysis",
+      "description": "Check blur, exposure, shake, clipping, audio peaks, and resolution; report issues without changing source media."
+    },
+    {
+      "name": "video-storytelling",
+      "description": "Arrange selected moments into a coherent narrative with a hook, progression, payoff, and ending."
+    },
+    {
+      "name": "rough-cut-editor",
+      "description": "Create a first-pass timeline from approved selects, preserving source timecodes and edit rationale."
+    },
+    {
+      "name": "fine-cut-editor",
+      "description": "Refine timing, pacing, continuity, and transitions on a duplicate or non-destructive timeline."
+    },
+    {
+      "name": "silence-and-retake-removal",
+      "description": "Suggest removable pauses and retakes; preserve context and require review before applying cuts."
+    },
+    {
+      "name": "multicam-editor",
+      "description": "Synchronize camera angles using audio or timecode and propose angle changes; retain source references."
+    },
+    {
+      "name": "beat-sync-editor",
+      "description": "Estimate musical beats locally and suggest cut points aligned to the rhythm."
+    },
+    {
+      "name": "b-roll-director",
+      "description": "Suggest B-roll placements that support the spoken topic and identify missing coverage."
+    },
+    {
+      "name": "video-reframing",
+      "description": "Create aspect-ratio crops with subject-aware framing and preview before approval."
+    },
+    {
+      "name": "motion-graphics-director",
+      "description": "Plan titles, animated elements, transitions, and graphic sequences using local tools."
+    },
+    {
+      "name": "kinetic-typography",
+      "description": "Design readable animated text with timing, hierarchy, and safe margins."
+    },
+    {
+      "name": "animated-captions",
+      "description": "Create timed captions with readable line lengths, styling presets, and editable subtitle files."
+    },
+    {
+      "name": "lower-thirds-designer",
+      "description": "Create consistent speaker or topic lower thirds with safe positioning and restrained animation."
+    },
+    {
+      "name": "transition-designer",
+      "description": "Choose transitions based on narrative continuity; avoid excessive effects."
+    },
+    {
+      "name": "logo-animation",
+      "description": "Create simple logo reveal concepts using user-provided assets and licensed fonts."
+    },
+    {
+      "name": "callout-designer",
+      "description": "Add arrows, highlights, labels, and pointer graphics to clarify on-screen information."
+    },
+    {
+      "name": "charts-and-infographics",
+      "description": "Turn supplied data into accurate charts and animated explanatory graphics; do not invent values."
+    },
+    {
+      "name": "stream-overlay-designer",
+      "description": "Design stream overlays, alerts, labels, and scene layouts with readable safe areas."
+    },
+    {
+      "name": "audio-cleanup",
+      "description": "Analyze noise and suggest local denoise, hum removal, and cleanup settings; preserve original audio."
+    },
+    {
+      "name": "voice-enhancement",
+      "description": "Suggest EQ, compression, de-essing, and level adjustments for clear dialogue."
+    },
+    {
+      "name": "audio-mixing",
+      "description": "Balance dialogue, music, and effects with headroom and previewable settings."
+    },
+    {
+      "name": "music-director",
+      "description": "Recommend mood, pacing, and placement for music the user has rights to use."
+    },
+    {
+      "name": "sound-effects-designer",
+      "description": "Suggest sound-effect cues and timing; use only user-provided or properly licensed assets."
+    },
+    {
+      "name": "audio-loudness-qc",
+      "description": "Measure loudness, peaks, clipping, and channel issues against the chosen delivery target."
+    },
+    {
+      "name": "colour-correction",
+      "description": "Correct exposure and white balance consistently while preserving a reversible grade."
+    },
+    {
+      "name": "colour-grading",
+      "description": "Create a look based on references and apply it non-destructively."
+    },
+    {
+      "name": "shot-matching",
+      "description": "Compare adjacent shots and suggest adjustments for consistent exposure and colour."
+    },
+    {
+      "name": "visual-effects-director",
+      "description": "Plan practical VFX using available local tools; identify performance limits and required assets."
+    },
+    {
+      "name": "cinematic-finishing",
+      "description": "Review pacing, sound, colour, titles, and continuity before delivery."
+    },
+    {
+      "name": "youtube-editor",
+      "description": "Prepare landscape YouTube edits with hook, retention pacing, captions, and platform-safe framing."
+    },
+    {
+      "name": "gaming-highlight-editor",
+      "description": "Find gameplay highlights, reactions, clutch moments, and funny sequences; create reviewable selects."
+    },
+    {
+      "name": "stream-production-director",
+      "description": "Plan OBS scenes, sources, overlays, and transitions; require confirmation before live actions."
+    },
+    {
+      "name": "shorts-editor",
+      "description": "Create vertical short-form edits with a fast hook, captions, reframing, and clear payoff."
+    },
+    {
+      "name": "vlog-editor",
+      "description": "Shape vlog footage into a clear sequence with location context, B-roll, dialogue, and natural pacing."
+    },
+    {
+      "name": "podcast-editor",
+      "description": "Synchronize speakers, remove approved dead air, create multicam cuts, and prepare clips."
+    },
+    {
+      "name": "thumbnail-designer",
+      "description": "Develop thumbnail concepts and layouts; use user-owned imagery and avoid misleading claims."
+    },
+    {
+      "name": "editing-quality-control",
+      "description": "Check timeline gaps, black frames, audio peaks, aspect ratio, frame rate, and export integrity."
+    },
+    {
+      "name": "subtitle-quality-control",
+      "description": "Check subtitle timing, spelling, line length, speaker labels, and sync."
+    },
+    {
+      "name": "render-manager",
+      "description": "Render to a temporary output, log settings, verify output, and never overwrite without approval."
+    },
+    {
+      "name": "platform-export-manager",
+      "description": "Prepare export presets for requested platforms and explain codec, resolution, frame rate, and bitrate."
+    },
+    {
+      "name": "version-and-project-manager",
+      "description": "Save versioned project manifests, assets, and edit decisions; keep originals untouched."
+    },
+    {
+      "name": "premiere-integration",
+      "description": "Use only supported, version-checked Premiere UXP capabilities. Keep a fallback interchange workflow."
+    },
+    {
+      "name": "capcut-handoff",
+      "description": "Prepare organised media, subtitles, graphics, edit decision lists, and assembly notes for CapCut; do not promise unsupported timeline APIs."
+    },
+    {
+      "name": "obs-integration",
+      "description": "Connect to OBS through its supported local WebSocket interface; protect credentials and confirm live start/stop or scene changes."
+    }
+  ],
+  "note": "Original instruction files; not upstream repositories or a completed editor."
+}
