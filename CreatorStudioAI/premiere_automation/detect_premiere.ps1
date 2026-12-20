@@ -17,14 +17,23 @@ foreach ($root in $registryRoots) {
             $item = Get-ItemProperty -Path $root -ErrorAction Stop
             foreach ($prop in @('Path','InstallPath','InstallDir','(default)')) {
                 if ($item.PSObject.Properties.Name -contains $prop) {
-                    $v = [string]$item.$prop
-                    if ($v -and (Test-Path $v -PathType Leaf)) { Add-Candidate $candidates $v }
-                    elseif ($v) { Add-Candidate $candidates (Join-Path $v 'Adobe Premiere Pro.exe') }
+                    $v = [Environment]::ExpandEnvironmentVariables(([string]$item.$prop).Trim().Trim('"'))
+                    if ($v) {
+                        try {
+                            if (Test-Path -LiteralPath $v -PathType Leaf -ErrorAction Stop) { Add-Candidate $candidates $v }
+                            else { Add-Candidate $candidates (Join-Path $v 'Adobe Premiere Pro.exe') }
+                        } catch { }
+                    }
                 }
             }
             foreach ($sub in (Get-ChildItem $root -ErrorAction SilentlyContinue)) {
-                $v = [string](Get-ItemProperty $sub.PSPath -ErrorAction SilentlyContinue).Path
-                if ($v) { Add-Candidate $candidates (Join-Path $v 'Adobe Premiere Pro.exe'); Add-Candidate $candidates $v }
+                $v = [Environment]::ExpandEnvironmentVariables(([string](Get-ItemProperty $sub.PSPath -ErrorAction SilentlyContinue).Path).Trim().Trim('"'))
+                if ($v) {
+                    try {
+                        if (Test-Path -LiteralPath $v -PathType Leaf -ErrorAction Stop) { Add-Candidate $candidates $v }
+                        else { Add-Candidate $candidates (Join-Path $v 'Adobe Premiere Pro.exe') }
+                    } catch { }
+                }
             }
         } catch {}
     }
