@@ -82,8 +82,8 @@ def pick_fps(fps):
 def output_dimensions(src_w, src_h, want_height=None, max_dimension=1080):
     """Return even-pixel output dimensions without changing the source aspect ratio.
 
-    Explicit height wins. Otherwise, fit the source inside a 1080-pixel maximum
-    dimension without upscaling either axis.
+    Explicit height wins. Otherwise, cap portrait width or landscape height at
+    1080 pixels without upscaling either source dimension.
     """
     src_w = max(2, int(src_w))
     src_h = max(2, int(src_h))
