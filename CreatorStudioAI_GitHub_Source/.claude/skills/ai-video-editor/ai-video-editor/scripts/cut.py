@@ -26,7 +26,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import die, load_state, need, out_height, pick_fps, probe, run, save_state, style_meta  # noqa: E402
+from common import die, load_state, need, output_dimensions, pick_fps, probe, run, save_state, style_meta  # noqa: E402
 from transcribe import write_txt  # noqa: E402
 
 SR = 48000
@@ -395,9 +395,7 @@ def main():
     if a.dry_run:
         print(json.dumps(summary, indent=1, ensure_ascii=False))
         return
-    H = max(2, int(out_height(info["height"], st.get("height"))) // 2 * 2)
-    source_ratio = info["width"] / max(1, info["height"])
-    W = max(2, int(round((H * source_ratio) / 2) * 2))
+    W, H = output_dimensions(info["width"], info["height"], st.get("height"))
     print(
         f"rendering cut.mp4: {duration:.1f}s -> {new_len:.1f}s, "
         f"{W}x{H} @ {fps}fps (source aspect ratio preserved)",
