@@ -1,4 +1,4 @@
-faster-whisper>=1.1
-playwright>=1.40
-numpy
-pillow
+faster-whisper>=1.1,<2
+playwright>=1.40,<2
+numpy==1.26.4
+pillow==11.1.0
