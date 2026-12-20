@@ -296,7 +296,14 @@ def remap_words(words, gone, frames, fps):
 def render_cut(src, work, frames, fps, W, H, audio):
     # video: constant frame rate, then keep only the planned frame ranges
     expr = "+".join(f"between(n,{a},{b - 1})" for a, b in frames)
-    vf = f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H},setsar=1,select='{expr}',setpts=N/({fps}*TB)[v]"
+    # Preserve the source aspect ratio. Never center-crop portrait or square footage.
+    # The output canvas is derived from the source dimensions; pad only for even-pixel rounding.
+    vf = (
+        f"[0:v]fps={fps},"
+        f"scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
+        f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,"
+        f"setsar=1,select='{expr}',setpts=N/({fps}*TB)[v]"
+    )
     open(os.path.join(work, ".cut_filter.txt"), "w").write(vf)
     # audio: slice by the same frame grid, 6 ms fades at every join so there are no clicks
     parts, f = [], int(SR * 0.006)
@@ -388,11 +395,14 @@ def main():
     if a.dry_run:
         print(json.dumps(summary, indent=1, ensure_ascii=False))
         return
-    H = out_height(info["height"], st.get("height"))
-    W = int(round(H * 16 / 9 / 2) * 2)
-    if info["width"] / max(1, info["height"]) < 1.6:
-        print("note: this video is not 16:9, so it is center-cropped to 16:9 (vertical video support is planned).")
-    print(f"rendering cut.mp4: {duration:.1f}s -> {new_len:.1f}s, {W}x{H} @ {fps}fps", flush=True)
+    H = max(2, int(out_height(info["height"], st.get("height"))) // 2 * 2)
+    source_ratio = info["width"] / max(1, info["height"])
+    W = max(2, int(round((H * source_ratio) / 2) * 2))
+    print(
+        f"rendering cut.mp4: {duration:.1f}s -> {new_len:.1f}s, "
+        f"{W}x{H} @ {fps}fps (source aspect ratio preserved)",
+        flush=True,
+    )
     render_cut(src, work, frames, fps, W, H, audio)
     ew, elen = remap_words(words, gone, frames, fps)
     json.dump({"language": tr.get("language"), "duration": round(elen, 3), "words": ew}, open(os.path.join(work, "transcript_edited.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
