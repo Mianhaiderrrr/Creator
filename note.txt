@@ -1,0 +1,1852 @@
+
+=== 1. CHECKING DESTINATION ===
+
+=== 2. CLONING EXISTING GITHUB BRANCH ===
+Cloning into 'C:\CreatorStudioAI_GitSync'...
+info: please complete authentication in your browser...
+remote: Enumerating objects: 1454, done.
+remote: Counting objects: 100% (123/123), done.
+remote: Compressing objects: 100% (114/114), done.
+remote: Total 1454 (delta 59), reused 2 (delta 0), pack-reused 1331 (from 2)
+Receiving objects: 100% (1454/1454), 102.27 MiB | 647.00 KiB/s, done.
+Resolving deltas: 100% (287/287), done.
+Updating files: 100% (1525/1525), done.
+Switched to a new branch 'integrate-current-local-source'
+
+=== 3. COPYING CURRENT APPLICATION SOURCE ===
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : Sunday, December 20, 2026 2:25:55 PM
+   Source : C:\CreatorStudioAI\
+     Dest : C:\CreatorStudioAI_GitSync\CreatorStudioAI\
+
+    Files : *.*
+
+Exc Files : .env
+            CREATORSTUDIO_AUDIT.txt
+            *.log
+            *.pyc
+            *.onnx
+            *.zip
+            *.mp4
+            *.mov
+            *.mkv
+            *.wav
+            *.mp3
+            *.prproj
+            *.pem
+            *.key
+            .env.*
+            *.backup*
+            *_before_*.py
+            *_backup*.py
+
+ Exc Dirs : .git
+            .venv
+            video_env
+            vision_env
+            node_modules
+            dist
+            __pycache__
+            .cache
+            .pytest_cache
+            .mypy_cache
+            media
+            projects
+            models
+            01_RAW_DATA
+            02_PROJECTS
+            02_REFERENCE_LIBRARY
+            02_REFERENCE_LIBRARY_BACKUP_20261203_121143
+            03_EDITED_VIDEOS
+            04_SHORTS
+            05_ASSETS
+            06_SUBTITLES
+            07_THUMBNAILS
+            08_ARCHIVE
+            backups
+            logs
+            Adobe Premiere Pro Auto-Save
+            frontend_review
+            project_transfer
+            project_transfer_complete
+            scene_validation
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /R:1 /W:1
+
+------------------------------------------------------------------------------
+
+                          98    C:\CreatorStudioAI\
+100%        New File                  51        .gitignore
+100%        New File                5167        apply_scene_sampling_patch.py
+100%        New File                1985        CLAUDE.md
+100%        New File                 444        install.ps1
+100%        New File                 698        LICENSE
+100%        New File              125219        main.py
+100%        New File                 978        patch_classifier.py
+100%        New File                9698        patch_decision_controls.py
+100%        New File                3721        patch_timestamp_validation.py
+100%        New File                1400        README.md
+100%        New File                1391        run.ps1
+100%        New File                1504        run_scene_sampling_validation.py
+100%        New File              372661        scene_metadata.txt
+100%        New File                8725        skills-manifest.json
+100%        New File                 232        START_HERE.txt
+100%        New File                3851        test_decision_endpoint.py
+100%        New File                6857        test_render_endpoint.py
+100%        New File                2046        test_scene_sampling.py
+100%        New File                 458        THIRD_PARTY_AUDIT.md
+100%        New File                2469        validate_scene_sampling.py
+100%        New File                 535        verify.ps1
+          New Dir          0    C:\CreatorStudioAI\.claude\
+          New Dir          0    C:\CreatorStudioAI\.claude\skills\
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\ai-video-editor\
+100%        New File                8775        SKILL.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\
+100%        New File                1569        README.md
+100%        New File                  50        requirements.txt
+100%        New File                8775        SKILL.md
+          New Dir          0    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\assets\
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\assets\fonts\
+100%        New File               4.6 m        fonts.css
+          New Dir         12    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\assets\fonts\ttf\
+100%        New File               95072        anton-400.ttf
+100%        New File               85256        archivo-800.ttf
+100%        New File              257876        cabin-sketch-700.ttf
+100%        New File               49596        dm-sans-700.ttf
+100%        New File               76324        fraunces-600.ttf
+100%        New File               76352        fraunces-700.ttf
+100%        New File               38984        fredoka-700.ttf
+100%        New File              155296        inter-700.ttf
+100%        New File              155708        inter-800.ttf
+100%        New File              150432        inter-tight-800.ttf
+100%        New File              244292        kalam-700.ttf
+100%        New File              224820        noto-sans-devanagari-700.ttf
+          New Dir          5    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\assets\fonts\web\
+100%        New File               50416        noto-sans-devanagari-devanagari-400-normal.woff2
+100%        New File               53620        noto-sans-devanagari-devanagari-500-normal.woff2
+100%        New File               53716        noto-sans-devanagari-devanagari-600-normal.woff2
+100%        New File               53984        noto-sans-devanagari-devanagari-700-normal.woff2
+100%        New File               53768        noto-sans-devanagari-devanagari-800-normal.woff2
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\engine\
+100%        New File                5847        hidpi.js
+100%        New File                2663        page.html
+100%        New File                8921        player.js
+          New Dir          2    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\references\
+100%        New File                5941        example-story-warm-canvas.js
+100%        New File                6658        story-guide.md
+          New Dir         14    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\scripts\
+100%        New File                5027        captions.py
+100%        New File                7370        common.py
+100%        New File               17480        cut.py
+100%        New File                1281        preview.py
+100%        New File               12982        render.py
+100%        New File                3384        setup.py
+100%        New File                6709        transcribe.py
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\
+100%        New File                2068        index.json
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\chalk-talk\
+100%        New File               41757        base.js
+100%        New File                 256        style.json
+100%        New File                4770        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\clean-tech\
+100%        New File               40671        base.js
+100%        New File                 307        style.json
+100%        New File                4571        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\creator-motion-graphics\
+100%        New File               58610        base.js
+100%        New File                 335        style.json
+100%        New File                5068        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\data-story\
+100%        New File               41472        base.js
+100%        New File                 262        style.json
+100%        New File                4825        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\pop-info\
+100%        New File               42360        base.js
+100%        New File                 227        style.json
+100%        New File                5076        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\software-walkthrough\
+100%        New File               51300        base.js
+100%        New File                 306        style.json
+100%        New File                5186        style.md
+          New Dir          3    C:\CreatorStudioAI\.claude\skills\ai-video-editor\ai-video-editor\styles\warm-canvas\
+100%        New File               56641        base.js
+100%        New File                 258        style.json
+100%        New File                5137        style.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\animated-captions\
+100%        New File                 890        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\audio-cleanup\
+100%        New File                 892        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\audio-loudness-qc\
+100%        New File                 878        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\audio-mixing\
+100%        New File                 842        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\b-roll-director\
+100%        New File                 868        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\beat-sync-editor\
+100%        New File                 850        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\callout-designer\
+100%        New File                 870        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\capcut-handoff\
+100%        New File                 972        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\charts-and-infographics\
+100%        New File                 904        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\cinematic-finishing\
+100%        New File                 842        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\colour-correction\
+100%        New File                 868        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\colour-grading\
+100%        New File                 824        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\editing-director\
+100%        New File                1050        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\editing-quality-control\
+100%        New File                 902        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\face-and-object-tracking\
+100%        New File                 876        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\fine-cut-editor\
+100%        New File                 884        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\footage-quality-analysis\
+100%        New File                 938        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\gaming-highlight-editor\
+100%        New File                 912        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\highlight-detection\
+100%        New File                 948        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\kinetic-typography\
+100%        New File                 844        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\logo-animation\
+100%        New File                 856        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\lower-thirds-designer\
+100%        New File                 898        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\motion-graphics-director\
+100%        New File                 884        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\multicam-editor\
+100%        New File                 900        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\music-director\
+100%        New File                 844        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\obs-integration\
+100%        New File                 954        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\platform-export-manager\
+100%        New File                 916        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\podcast-editor\
+100%        New File                 870        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\premiere-integration\
+100%        New File                 906        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\render-manager\
+100%        New File                 886        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\rough-cut-editor\
+100%        New File                 896        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\scene-detection\
+100%        New File                 864        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\shorts-editor\
+100%        New File                 870        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\shot-matching\
+100%        New File                 856        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\silence-and-retake-removal\
+100%        New File                 908        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\sound-effects-designer\
+100%        New File                 888        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\speaker-detection\
+100%        New File                 926        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\stream-clips\
+100%        New File               10063        SKILL.md
+          New Dir          5    C:\CreatorStudioAI\.claude\skills\stream-clips\stream-clips\
+100%        New File                 415        AGENTS.md
+100%        New File                 392        GEMINI.md
+100%        New File                2721        README.md
+100%        New File               10063        SKILL.md
+100%        New File                 396        watchlist.txt
+          New Dir          2    C:\CreatorStudioAI\.claude\skills\stream-clips\stream-clips\scripts\
+100%        New File                5777        setup_env.py
+100%        New File                1894        streamclips.py
+          New Dir         14    C:\CreatorStudioAI\.claude\skills\stream-clips\stream-clips\scripts\sc\
+100%        New File                5035        brains.py
+100%        New File                8361        cli.py
+100%        New File                6346        common.py
+100%        New File                5007        discover.py
+100%        New File               11444        frame.py
+100%        New File               11974        highlights.py
+100%        New File                6215        listen.py
+100%        New File                4728        media.py
+100%        New File                4708        pipeline.py
+100%        New File                6854        produce.py
+100%        New File                3104        settings.py
+100%        New File                3309        subs.py
+100%        New File                5563        titlecard.py
+100%        New File                  97        __init__.py
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\stream-overlay-designer\
+100%        New File                 878        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\stream-production-director\
+100%        New File                 906        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\subtitle-quality-control\
+100%        New File                 856        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\thumbnail-designer\
+100%        New File                 884        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\transition-designer\
+100%        New File                 852        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\version-and-project-manager\
+100%        New File                 894        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\video-ingestion\
+100%        New File                 920        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\video-reframing\
+100%        New File                 858        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\video-storytelling\
+100%        New File                 894        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\video-transcription\
+100%        New File                 948        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\visual-effects-director\
+100%        New File                 904        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\vlog-editor\
+100%        New File                 890        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\voice-enhancement\
+100%        New File                 854        SKILL.md
+          New Dir          1    C:\CreatorStudioAI\.claude\skills\youtube-editor\
+100%        New File                 888        SKILL.md
+          New Dir         10    C:\CreatorStudioAI\frontend\
+100%        New File                 253        .gitignore
+100%        New File                 591        eslint.config.js
+100%        New File                 360        index.html
+100%        New File               98179        package-lock.json
+100%        New File                 709        package.json
+100%        New File                2345        README.md
+100%        New File                 655        tsconfig.app.json
+100%        New File                 119        tsconfig.json
+100%        New File                 558        tsconfig.node.json
+100%        New File                 161        vite.config.ts
+          New Dir          2    C:\CreatorStudioAI\frontend\public\
+100%        New File                9522        favicon.svg
+100%        New File                5031        icons.svg
+          New Dir         17    C:\CreatorStudioAI\frontend\src\
+100%        New File                8387        api.ts
+100%        New File                8042        api_before_decision_controls_20261205_215802.ts
+100%        New File                8042        api_before_decision_controls_20261205_220126.ts
+100%        New File                4522        api_before_fit_fill.ts
+100%        New File                7676        api_before_phase19.ts
+100%        New File                6788        api_before_phase22_reference_guidance.ts
+100%        New File                6968        api_before_render_button.ts
+100%        New File                8251        api_before_visual_status_20261205_221426.ts
+100%        New File               11049        App.css
+100%        New File               71873        App.tsx
+100%        New File               64225        App_before_allow_zero_cut_render.tsx
+100%        New File               65983        App_before_decision_controls_20261205_215802.tsx
+100%        New File               65983        App_before_decision_controls_20261205_220126.tsx
+100%        New File               71060        App_before_visual_status_20261205_221426.tsx
+100%        New File               10425        Director.tsx
+100%        New File                2169        index.css
+100%        New File                 230        main.tsx
+          New Dir          3    C:\CreatorStudioAI\frontend\src\assets\
+100%        New File               13057        hero.png
+100%        New File                4126        react.svg
+100%        New File                8709        vite.svg
+          New Dir         47    C:\CreatorStudioAI\tools\
+100%        New File                1961        create_florence_review_dataset.py
+100%        New File                9220        florence2_decode_comparison.py
+100%        New File                7372        florence2_prompt_comparison.py
+100%        New File                9949        florence2_sample_worker.py
+100%        New File               11596        florence2_worker.py
+100%        New File                2870        florence_caption_diagnostic.py
+100%        New File                 223        florence_caption_diagnostic_step2.py
+100%        New File                2835        florence_caption_quality_checker.py
+100%        New File                2377        florence_caption_refinement_test.py
+100%        New File                6136        florence_caption_task_test.py
+100%        New File                1153        florence_caption_token_trace.py
+100%        New File                4142        florence_correct_task_prompts_10images.py
+100%        New File                5510        florence_detailed_80_test.py
+100%        New File                5508        florence_detailed_sample_test.py
+100%        New File                5047        florence_native_tasks_10images.py
+100%        New File                4191        florence_prompt_token_trace.py
+100%        New File                2937        florence_results_evaluator.ps1
+100%        New File                5604        florence_scene_context_test.py
+100%        New File                5709        florence_scene_description_test.py
+100%        New File                4673        florence_scene_prompt_v3.py
+100%        New File                4848        florence_scene_prompt_v4_10images.py
+100%        New File                4848        florence_scene_prompt_v4_10images.py.before_output_fix.bak
+100%        New File                5013        florence_scene_prompt_v5_10images.py
+100%        New File                4939        florence_scene_prompt_v6_10images.py
+100%        New File                4992        florence_scene_prompt_v7_10images.py
+100%        New File                5745        florence_structured_visual_test.py
+100%        New File                5459        scene_classifier.py
+100%        New File                4852        scene_classifier.py.before_outdoor_fix_20261206_114419.bak
+100%        New File                8193        scene_continuity.py
+100%        New File                3678        scene_sampler.py
+100%        New File                4261        scene_sampler_v2.py
+100%        New File                1835        test_florence_neutral_padding.py
+100%        New File                2388        test_florence_preprocessing.py
+100%        New File                6050        test_florence_preprocessing_60.py
+100%        New File                5989        test_florence_preprocessing_inference.py
+100%        New File                6091        test_florence_second_video_inference.py
+100%        New File                6091        test_florence_third_video_inference.py
+          New Dir         68    C:\CreatorStudioAI\tools\florence_preprocessing_comparison\
+100%        New File                2803        before_preprocessing_metadata.json
+100%        New File               96697        candidate_01_after_neutral.jpg
+100%        New File               96359        candidate_01_after_preserved.jpg
+100%        New File              139531        candidate_01_after_stretched.jpg
+100%        New File               45358        candidate_01_before_neutral.jpg
+100%        New File               45217        candidate_01_before_preserved.jpg
+100%        New File               59953        candidate_01_before_stretched.jpg
+100%        New File               63681        candidate_02_after_neutral.jpg
+100%        New File               63244        candidate_02_after_preserved.jpg
+100%        New File               89092        candidate_02_after_stretched.jpg
+100%        New File               82148        candidate_02_before_neutral.jpg
+100%        New File               82093        candidate_02_before_preserved.jpg
+100%        New File              113206        candidate_02_before_stretched.jpg
+100%        New File               82467        candidate_03_after_neutral.jpg
+100%        New File               82589        candidate_03_after_preserved.jpg
+100%        New File              118404        candidate_03_after_stretched.jpg
+100%        New File               62969        candidate_03_before_neutral.jpg
+100%        New File               62767        candidate_03_before_preserved.jpg
+100%        New File               85604        candidate_03_before_stretched.jpg
+100%        New File              100634        candidate_04_after_neutral.jpg
+100%        New File               99931        candidate_04_after_preserved.jpg
+100%        New File              144527        candidate_04_after_stretched.jpg
+100%        New File               59099        candidate_04_before_neutral.jpg
+100%        New File               58640        candidate_04_before_preserved.jpg
+100%        New File               81056        candidate_04_before_stretched.jpg
+100%        New File               85911        candidate_05_after_neutral.jpg
+100%        New File               85504        candidate_05_after_preserved.jpg
+100%        New File              124034        candidate_05_after_stretched.jpg
+100%        New File               40818        candidate_05_before_neutral.jpg
+100%        New File               40686        candidate_05_before_preserved.jpg
+100%        New File               53088        candidate_05_before_stretched.jpg
+100%        New File              129980        candidate_06_after_neutral.jpg
+100%        New File              129543        candidate_06_after_preserved.jpg
+100%        New File              188251        candidate_06_after_stretched.jpg
+100%        New File               86700        candidate_06_before_neutral.jpg
+100%        New File               86077        candidate_06_before_preserved.jpg
+100%        New File              123645        candidate_06_before_stretched.jpg
+100%        New File               88444        candidate_07_after_neutral.jpg
+100%        New File               87823        candidate_07_after_preserved.jpg
+100%        New File              126940        candidate_07_after_stretched.jpg
+100%        New File               51798        candidate_07_before_neutral.jpg
+100%        New File               51479        candidate_07_before_preserved.jpg
+100%        New File               69628        candidate_07_before_stretched.jpg
+100%        New File               66885        candidate_08_after_neutral.jpg
+100%        New File               66540        candidate_08_after_preserved.jpg
+100%        New File               93789        candidate_08_after_stretched.jpg
+100%        New File               74700        candidate_08_before_neutral.jpg
+100%        New File               74332        candidate_08_before_preserved.jpg
+100%        New File              107111        candidate_08_before_stretched.jpg
+100%        New File               61240        candidate_09_after_neutral.jpg
+100%        New File               60889        candidate_09_after_preserved.jpg
+100%        New File               86812        candidate_09_after_stretched.jpg
+100%        New File               56279        candidate_09_before_neutral.jpg
+100%        New File               55658        candidate_09_before_preserved.jpg
+100%        New File               80038        candidate_09_before_stretched.jpg
+100%        New File               81152        candidate_10_after_neutral.jpg
+100%        New File               80756        candidate_10_after_preserved.jpg
+100%        New File              113997        candidate_10_after_stretched.jpg
+100%        New File               67729        candidate_10_before_neutral.jpg
+100%        New File               67165        candidate_10_before_preserved.jpg
+100%        New File               95723        candidate_10_before_stretched.jpg
+100%        New File                4244        florence_human_review.csv
+100%        New File                8092        florence_inference_comparison.json
+100%        New File               18349        florence_inference_comparison_60.json
+100%        New File                2853        neutral_padding_metadata.json
+100%        New File                5873        preprocessing_comparison.json
+100%        New File                4537        second_video_metadata.json
+100%        New File              785228        video1_preprocessing_contact_sheet.jpg
+          New Dir         73    C:\CreatorStudioAI\tools\florence_second_video_comparison\
+100%        New File               10739        comparison_manifest.json
+100%        New File                5436        florence_second_video_human_review.csv
+100%        New File               18107        florence_second_video_inference_comparison.json
+100%        New File               82210        neutral_frame_013.jpg
+100%        New File               75202        neutral_frame_017.jpg
+100%        New File               79719        neutral_frame_073.jpg
+100%        New File               71041        neutral_frame_077.jpg
+100%        New File               55976        neutral_frame_133.jpg
+100%        New File               92116        neutral_frame_137.jpg
+100%        New File              106839        neutral_frame_193.jpg
+100%        New File              104198        neutral_frame_197.jpg
+100%        New File               50801        neutral_frame_253.jpg
+100%        New File               44861        neutral_frame_257.jpg
+100%        New File               50055        neutral_frame_313.jpg
+100%        New File               52527        neutral_frame_317.jpg
+100%        New File              104027        neutral_frame_373.jpg
+100%        New File               54496        neutral_frame_377.jpg
+100%        New File               44087        neutral_frame_433.jpg
+100%        New File               50631        neutral_frame_437.jpg
+100%        New File               56908        neutral_frame_493.jpg
+100%        New File               58423        neutral_frame_497.jpg
+100%        New File               70412        neutral_frame_553.jpg
+100%        New File               76968        neutral_frame_557.jpg
+100%        New File              100271        neutral_frame_613.jpg
+100%        New File               49582        neutral_frame_617.jpg
+100%        New File               82243        preserved_frame_013.jpg
+100%        New File               75213        preserved_frame_017.jpg
+100%        New File               79309        preserved_frame_073.jpg
+100%        New File               71003        preserved_frame_077.jpg
+100%        New File               55774        preserved_frame_133.jpg
+100%        New File               92480        preserved_frame_137.jpg
+100%        New File              106872        preserved_frame_193.jpg
+100%        New File              104219        preserved_frame_197.jpg
+100%        New File               49325        preserved_frame_253.jpg
+100%        New File               43698        preserved_frame_257.jpg
+100%        New File               48656        preserved_frame_313.jpg
+100%        New File               51224        preserved_frame_317.jpg
+100%        New File              103076        preserved_frame_373.jpg
+100%        New File               53158        preserved_frame_377.jpg
+100%        New File               42697        preserved_frame_433.jpg
+100%        New File               49172        preserved_frame_437.jpg
+100%        New File               55494        preserved_frame_493.jpg
+100%        New File               57027        preserved_frame_497.jpg
+100%        New File               70772        preserved_frame_553.jpg
+100%        New File               77526        preserved_frame_557.jpg
+100%        New File              100595        preserved_frame_613.jpg
+100%        New File               49055        preserved_frame_617.jpg
+100%        New File              138884        stretched_frame_013.jpg
+100%        New File              126242        stretched_frame_017.jpg
+100%        New File              134278        stretched_frame_073.jpg
+100%        New File              117624        stretched_frame_077.jpg
+100%        New File               90994        stretched_frame_133.jpg
+100%        New File              156259        stretched_frame_137.jpg
+100%        New File              184155        stretched_frame_193.jpg
+100%        New File              179302        stretched_frame_197.jpg
+100%        New File               78951        stretched_frame_253.jpg
+100%        New File               68017        stretched_frame_257.jpg
+100%        New File               76845        stretched_frame_313.jpg
+100%        New File               82641        stretched_frame_317.jpg
+100%        New File              176384        stretched_frame_373.jpg
+100%        New File               86949        stretched_frame_377.jpg
+100%        New File               67532        stretched_frame_433.jpg
+100%        New File               79511        stretched_frame_437.jpg
+100%        New File               89968        stretched_frame_493.jpg
+100%        New File               93104        stretched_frame_497.jpg
+100%        New File              119453        stretched_frame_553.jpg
+100%        New File              129125        stretched_frame_557.jpg
+100%        New File              165158        stretched_frame_613.jpg
+100%        New File               75913        stretched_frame_617.jpg
+100%        New File              162111        video2_batch_437_493_497.jpg
+100%        New File              311018        video2_first_three_comparison.jpg
+100%        New File              199156        video2_next_batch_comparison.jpg
+100%        New File              225997        video2_next_three_comparison.jpg
+          New Dir         23    C:\CreatorStudioAI\tools\florence_second_video_fullspan\
+100%        New File              559406        contact_sheet_fullspan.jpg
+100%        New File              120498        frame_013.jpg
+100%        New File              102896        frame_017.jpg
+100%        New File              116641        frame_073.jpg
+100%        New File               93876        frame_077.jpg
+100%        New File               67034        frame_133.jpg
+100%        New File              145776        frame_137.jpg
+100%        New File              182449        frame_193.jpg
+100%        New File              173673        frame_197.jpg
+100%        New File               55531        frame_253.jpg
+100%        New File               43084        frame_257.jpg
+100%        New File               52715        frame_313.jpg
+100%        New File               55197        frame_317.jpg
+100%        New File              169168        frame_373.jpg
+100%        New File               61812        frame_377.jpg
+100%        New File               42065        frame_433.jpg
+100%        New File               54089        frame_437.jpg
+100%        New File               65667        frame_493.jpg
+100%        New File               66729        frame_497.jpg
+100%        New File              107016        frame_553.jpg
+100%        New File              119085        frame_557.jpg
+100%        New File              199928        frame_613.jpg
+100%        New File               55287        frame_617.jpg
+          New Dir         21    C:\CreatorStudioAI\tools\florence_second_video_test\
+100%        New File              622881        contact_sheet.jpg
+100%        New File              120498        frame_013.jpg
+100%        New File              102896        frame_017.jpg
+100%        New File              117599        frame_043.jpg
+100%        New File              128310        frame_047.jpg
+100%        New File              116641        frame_073.jpg
+100%        New File               93876        frame_077.jpg
+100%        New File              104098        frame_103.jpg
+100%        New File               90717        frame_107.jpg
+100%        New File               67034        frame_133.jpg
+100%        New File              145776        frame_137.jpg
+100%        New File              158636        frame_163.jpg
+100%        New File              127728        frame_167.jpg
+100%        New File              182449        frame_193.jpg
+100%        New File              173673        frame_197.jpg
+100%        New File              127889        frame_223.jpg
+100%        New File              203543        frame_227.jpg
+100%        New File               55531        frame_253.jpg
+100%        New File               43084        frame_257.jpg
+100%        New File              231688        frame_283.jpg
+100%        New File              147816        frame_287.jpg
+          New Dir         69    C:\CreatorStudioAI\tools\florence_third_video_comparison\
+100%        New File               19205        comparison_manifest.json
+100%        New File                6961        florence_third_video_human_review.csv
+100%        New File               19442        florence_third_video_inference_comparison.json
+100%        New File              120529        neutral_frame_01_2s.jpg
+100%        New File              123521        neutral_frame_02_6.4s.jpg
+100%        New File              120641        neutral_frame_03_10.7s.jpg
+100%        New File              119398        neutral_frame_04_15.1s.jpg
+100%        New File              123160        neutral_frame_05_19.5s.jpg
+100%        New File              117215        neutral_frame_06_23.8s.jpg
+100%        New File              122171        neutral_frame_07_28.2s.jpg
+100%        New File              119842        neutral_frame_08_32.6s.jpg
+100%        New File              123633        neutral_frame_09_36.9s.jpg
+100%        New File              113608        neutral_frame_10_41.3s.jpg
+100%        New File              117219        neutral_frame_11_45.7s.jpg
+100%        New File              104717        neutral_frame_12_50s.jpg
+100%        New File              115935        neutral_frame_13_54.4s.jpg
+100%        New File              112039        neutral_frame_14_58.8s.jpg
+100%        New File              106766        neutral_frame_15_63.1s.jpg
+100%        New File              112346        neutral_frame_16_67.5s.jpg
+100%        New File              105169        neutral_frame_17_71.9s.jpg
+100%        New File              100012        neutral_frame_18_76.2s.jpg
+100%        New File              106075        neutral_frame_19_80.6s.jpg
+100%        New File              103002        neutral_frame_20_85s.jpg
+100%        New File              104868        neutral_frame_21_89.3s.jpg
+100%        New File              100531        neutral_frame_22_93.7s.jpg
+100%        New File              120751        preserved_frame_01_2s.jpg
+100%        New File              123737        preserved_frame_02_6.4s.jpg
+100%        New File              120828        preserved_frame_03_10.7s.jpg
+100%        New File              119542        preserved_frame_04_15.1s.jpg
+100%        New File              123360        preserved_frame_05_19.5s.jpg
+100%        New File              117439        preserved_frame_06_23.8s.jpg
+100%        New File              122320        preserved_frame_07_28.2s.jpg
+100%        New File              120048        preserved_frame_08_32.6s.jpg
+100%        New File              123868        preserved_frame_09_36.9s.jpg
+100%        New File              113783        preserved_frame_10_41.3s.jpg
+100%        New File              117544        preserved_frame_11_45.7s.jpg
+100%        New File              104750        preserved_frame_12_50s.jpg
+100%        New File              116035        preserved_frame_13_54.4s.jpg
+100%        New File              112170        preserved_frame_14_58.8s.jpg
+100%        New File              106898        preserved_frame_15_63.1s.jpg
+100%        New File              112477        preserved_frame_16_67.5s.jpg
+100%        New File              105464        preserved_frame_17_71.9s.jpg
+100%        New File              100222        preserved_frame_18_76.2s.jpg
+100%        New File              106344        preserved_frame_19_80.6s.jpg
+100%        New File              103259        preserved_frame_20_85s.jpg
+100%        New File              105154        preserved_frame_21_89.3s.jpg
+100%        New File              100806        preserved_frame_22_93.7s.jpg
+100%        New File              177770        stretched_frame_01_2s.jpg
+100%        New File              183510        stretched_frame_02_6.4s.jpg
+100%        New File              177172        stretched_frame_03_10.7s.jpg
+100%        New File              175261        stretched_frame_04_15.1s.jpg
+100%        New File              181902        stretched_frame_05_19.5s.jpg
+100%        New File              173406        stretched_frame_06_23.8s.jpg
+100%        New File              181481        stretched_frame_07_28.2s.jpg
+100%        New File              177322        stretched_frame_08_32.6s.jpg
+100%        New File              183160        stretched_frame_09_36.9s.jpg
+100%        New File              167218        stretched_frame_10_41.3s.jpg
+100%        New File              172984        stretched_frame_11_45.7s.jpg
+100%        New File              151666        stretched_frame_12_50s.jpg
+100%        New File              170495        stretched_frame_13_54.4s.jpg
+100%        New File              163737        stretched_frame_14_58.8s.jpg
+100%        New File              154730        stretched_frame_15_63.1s.jpg
+100%        New File              164655        stretched_frame_16_67.5s.jpg
+100%        New File              152606        stretched_frame_17_71.9s.jpg
+100%        New File              144725        stretched_frame_18_76.2s.jpg
+100%        New File              154388        stretched_frame_19_80.6s.jpg
+100%        New File              149544        stretched_frame_20_85s.jpg
+100%        New File              152914        stretched_frame_21_89.3s.jpg
+100%        New File              145297        stretched_frame_22_93.7s.jpg
+          New Dir         23    C:\CreatorStudioAI\tools\florence_third_video_fullspan\
+100%        New File              722293        contact_sheet_third_video.jpg
+100%        New File              242954        frame_01_2s.jpg
+100%        New File              259267        frame_02_6.4s.jpg
+100%        New File              239963        frame_03_10.7s.jpg
+100%        New File              237291        frame_04_15.1s.jpg
+100%        New File              251111        frame_05_19.5s.jpg
+100%        New File              230970        frame_06_23.8s.jpg
+100%        New File              250371        frame_07_28.2s.jpg
+100%        New File              241905        frame_08_32.6s.jpg
+100%        New File              252131        frame_09_36.9s.jpg
+100%        New File              217610        frame_10_41.3s.jpg
+100%        New File              232853        frame_11_45.7s.jpg
+100%        New File              192504        frame_12_50s.jpg
+100%        New File              230374        frame_13_54.4s.jpg
+100%        New File              214432        frame_14_58.8s.jpg
+100%        New File              193791        frame_15_63.1s.jpg
+100%        New File              214020        frame_16_67.5s.jpg
+100%        New File              202347        frame_17_71.9s.jpg
+100%        New File              187936        frame_18_76.2s.jpg
+100%        New File              207034        frame_19_80.6s.jpg
+100%        New File              198581        frame_20_85s.jpg
+100%        New File              203920        frame_21_89.3s.jpg
+100%        New File              191309        frame_22_93.7s.jpg
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :       114        85        29         0         0         0
+   Files :       590       496        94         0         0         0
+   Bytes :   44.42 m   39.31 m    5.10 m         0         0         0
+   Times :   0:00:05   0:00:03                       0:00:00   0:00:01
+
+
+   Speed :            11461288 Bytes/sec.
+   Speed :             655.820 MegaBytes/min.
+   Ended : Sunday, December 20, 2026 2:26:00 PM
+
+
+=== 4. APPLYING PROJECT-SPECIFIC GITIGNORE ===
+
+=== 5. STAGING SOURCE FILES ===
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/fonts.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/hidpi.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/page.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/player.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/references/example-story-warm-canvas.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/references/story-guide.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/requirements.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/captions.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/preview.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/render.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/setup.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/transcribe.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/index.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/base.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/style.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/animated-captions/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/audio-cleanup/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/audio-loudness-qc/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/audio-mixing/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/b-roll-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/beat-sync-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/callout-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/capcut-handoff/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/charts-and-infographics/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/cinematic-finishing/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/colour-correction/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/colour-grading/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/editing-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/editing-quality-control/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/face-and-object-tracking/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/fine-cut-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/footage-quality-analysis/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/gaming-highlight-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/highlight-detection/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/kinetic-typography/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/logo-animation/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/lower-thirds-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/motion-graphics-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/multicam-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/music-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/obs-integration/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/platform-export-manager/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/podcast-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/premiere-integration/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/render-manager/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/rough-cut-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/scene-detection/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/shorts-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/shot-matching/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/silence-and-retake-removal/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/sound-effects-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/speaker-detection/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/GEMINI.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/brains.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/common.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/discover.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/frame.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/highlights.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/listen.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/media.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/produce.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/subs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/titlecard.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/setup_env.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/streamclips.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-clips/stream-clips/watchlist.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-overlay-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/stream-production-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/subtitle-quality-control/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/thumbnail-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/transition-designer/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/version-and-project-manager/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/video-ingestion/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/video-reframing/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/video-storytelling/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/video-transcription/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/visual-effects-director/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/vlog-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/voice-enhancement/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.claude/skills/youtube-editor/SKILL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/LICENSE', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/START_HERE.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/THIRD_PARTY_AUDIT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/apply_scene_sampling_patch.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/eslint.config.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/public/icons.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/src/App.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/src/App_before_allow_zero_cut_render.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/src/assets/vite.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/src/main.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/tsconfig.app.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/tsconfig.node.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/frontend/vite.config.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/install.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/patch_decision_controls.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/patch_timestamp_validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/run.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/run_scene_sampling_validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/scene_metadata.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/skills-manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/test_render_endpoint.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/test_scene_sampling.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/create_florence_review_dataset.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence2_decode_comparison.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence2_prompt_comparison.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence2_sample_worker.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence2_worker.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_caption_diagnostic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_caption_diagnostic_step2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_caption_quality_checker.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_caption_refinement_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_caption_task_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_correct_task_prompts_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_detailed_80_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_detailed_sample_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_native_tasks_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_results_evaluator.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_context_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_description_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v3.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v4_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v4_10images.py.before_output_fix.bak', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v5_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v6_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_scene_prompt_v7_10images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/florence_structured_visual_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/scene_classifier.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/scene_classifier.py.before_outdoor_fix_20261206_114419.bak', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/scene_continuity.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/scene_sampler.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/scene_sampler_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/test_florence_neutral_padding.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/test_florence_preprocessing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/test_florence_preprocessing_60.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/tools/test_florence_preprocessing_inference.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/validate_scene_sampling.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CreatorStudioAI/verify.ps1', LF will be replaced by CRLF the next time Git touches it
+
+=== 6. STAGING SUMMARY ===
+## integrate-current-local-source
+A  CreatorStudioAI/.claude/skills/ai-video-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/README.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/fonts.css
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/anton-400.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/archivo-800.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/cabin-sketch-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/dm-sans-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/fraunces-600.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/fraunces-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/fredoka-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/inter-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/inter-800.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/inter-tight-800.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/kalam-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/ttf/noto-sans-devanagari-700.ttf
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/web/noto-sans-devanagari-devanagari-400-normal.woff2
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/web/noto-sans-devanagari-devanagari-500-normal.woff2
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/web/noto-sans-devanagari-devanagari-600-normal.woff2
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/web/noto-sans-devanagari-devanagari-700-normal.woff2
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/assets/fonts/web/noto-sans-devanagari-devanagari-800-normal.woff2
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/hidpi.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/page.html
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/engine/player.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/references/example-story-warm-canvas.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/references/story-guide.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/requirements.txt
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/captions.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/common.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/cut.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/preview.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/render.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/setup.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/scripts/transcribe.py
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/chalk-talk/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/clean-tech/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/creator-motion-graphics/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/data-story/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/index.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/pop-info/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/software-walkthrough/style.md
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/base.js
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/style.json
+A  CreatorStudioAI/.claude/skills/ai-video-editor/ai-video-editor/styles/warm-canvas/style.md
+A  CreatorStudioAI/.claude/skills/animated-captions/SKILL.md
+A  CreatorStudioAI/.claude/skills/audio-cleanup/SKILL.md
+A  CreatorStudioAI/.claude/skills/audio-loudness-qc/SKILL.md
+A  CreatorStudioAI/.claude/skills/audio-mixing/SKILL.md
+A  CreatorStudioAI/.claude/skills/b-roll-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/beat-sync-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/callout-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/capcut-handoff/SKILL.md
+A  CreatorStudioAI/.claude/skills/charts-and-infographics/SKILL.md
+A  CreatorStudioAI/.claude/skills/cinematic-finishing/SKILL.md
+A  CreatorStudioAI/.claude/skills/colour-correction/SKILL.md
+A  CreatorStudioAI/.claude/skills/colour-grading/SKILL.md
+A  CreatorStudioAI/.claude/skills/editing-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/editing-quality-control/SKILL.md
+A  CreatorStudioAI/.claude/skills/face-and-object-tracking/SKILL.md
+A  CreatorStudioAI/.claude/skills/fine-cut-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/footage-quality-analysis/SKILL.md
+A  CreatorStudioAI/.claude/skills/gaming-highlight-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/highlight-detection/SKILL.md
+A  CreatorStudioAI/.claude/skills/kinetic-typography/SKILL.md
+A  CreatorStudioAI/.claude/skills/logo-animation/SKILL.md
+A  CreatorStudioAI/.claude/skills/lower-thirds-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/motion-graphics-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/multicam-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/music-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/obs-integration/SKILL.md
+A  CreatorStudioAI/.claude/skills/platform-export-manager/SKILL.md
+A  CreatorStudioAI/.claude/skills/podcast-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/premiere-integration/SKILL.md
+A  CreatorStudioAI/.claude/skills/render-manager/SKILL.md
+A  CreatorStudioAI/.claude/skills/rough-cut-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/scene-detection/SKILL.md
+A  CreatorStudioAI/.claude/skills/shorts-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/shot-matching/SKILL.md
+A  CreatorStudioAI/.claude/skills/silence-and-retake-removal/SKILL.md
+A  CreatorStudioAI/.claude/skills/sound-effects-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/speaker-detection/SKILL.md
+A  CreatorStudioAI/.claude/skills/stream-clips/SKILL.md
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/AGENTS.md
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/GEMINI.md
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/README.md
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/SKILL.md
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/__init__.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/brains.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/cli.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/common.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/discover.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/frame.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/highlights.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/listen.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/media.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/pipeline.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/produce.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/settings.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/subs.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/sc/titlecard.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/setup_env.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/scripts/streamclips.py
+A  CreatorStudioAI/.claude/skills/stream-clips/stream-clips/watchlist.txt
+A  CreatorStudioAI/.claude/skills/stream-overlay-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/stream-production-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/subtitle-quality-control/SKILL.md
+A  CreatorStudioAI/.claude/skills/thumbnail-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/transition-designer/SKILL.md
+A  CreatorStudioAI/.claude/skills/version-and-project-manager/SKILL.md
+A  CreatorStudioAI/.claude/skills/video-ingestion/SKILL.md
+A  CreatorStudioAI/.claude/skills/video-reframing/SKILL.md
+A  CreatorStudioAI/.claude/skills/video-storytelling/SKILL.md
+A  CreatorStudioAI/.claude/skills/video-transcription/SKILL.md
+A  CreatorStudioAI/.claude/skills/visual-effects-director/SKILL.md
+A  CreatorStudioAI/.claude/skills/vlog-editor/SKILL.md
+A  CreatorStudioAI/.claude/skills/voice-enhancement/SKILL.md
+A  CreatorStudioAI/.claude/skills/youtube-editor/SKILL.md
+A  CreatorStudioAI/.gitignore
+A  CreatorStudioAI/CLAUDE.md
+A  CreatorStudioAI/LICENSE
+A  CreatorStudioAI/README.md
+A  CreatorStudioAI/START_HERE.txt
+A  CreatorStudioAI/THIRD_PARTY_AUDIT.md
+A  CreatorStudioAI/apply_scene_sampling_patch.py
+A  CreatorStudioAI/frontend/.gitignore
+A  CreatorStudioAI/frontend/README.md
+A  CreatorStudioAI/frontend/eslint.config.js
+A  CreatorStudioAI/frontend/index.html
+A  CreatorStudioAI/frontend/package-lock.json
+A  CreatorStudioAI/frontend/package.json
+A  CreatorStudioAI/frontend/public/favicon.svg
+A  CreatorStudioAI/frontend/public/icons.svg
+A  CreatorStudioAI/frontend/src/App.css
+A  CreatorStudioAI/frontend/src/App.tsx
+A  CreatorStudioAI/frontend/src/App_before_allow_zero_cut_render.tsx
+A  CreatorStudioAI/frontend/src/App_before_decision_controls_20261205_215802.tsx
+A  CreatorStudioAI/frontend/src/App_before_decision_controls_20261205_220126.tsx
+A  CreatorStudioAI/frontend/src/App_before_visual_status_20261205_221426.tsx
+A  CreatorStudioAI/frontend/src/Director.tsx
+A  CreatorStudioAI/frontend/src/api.ts
+A  CreatorStudioAI/frontend/src/api_before_decision_controls_20261205_215802.ts
+A  CreatorStudioAI/frontend/src/api_before_decision_controls_20261205_220126.ts
+A  CreatorStudioAI/frontend/src/api_before_fit_fill.ts
+A  CreatorStudioAI/frontend/src/api_before_phase19.ts
+A  CreatorStudioAI/frontend/src/api_before_phase22_reference_guidance.ts
+A  CreatorStudioAI/frontend/src/api_before_render_button.ts
+A  CreatorStudioAI/frontend/src/api_before_visual_status_20261205_221426.ts
+A  CreatorStudioAI/frontend/src/assets/hero.png
+A  CreatorStudioAI/frontend/src/assets/react.svg
+A  CreatorStudioAI/frontend/src/assets/vite.svg
+A  CreatorStudioAI/frontend/src/index.css
+A  CreatorStudioAI/frontend/src/main.tsx
+A  CreatorStudioAI/frontend/tsconfig.app.json
+A  CreatorStudioAI/frontend/tsconfig.json
+A  CreatorStudioAI/frontend/tsconfig.node.json
+A  CreatorStudioAI/frontend/vite.config.ts
+A  CreatorStudioAI/install.ps1
+A  CreatorStudioAI/main.py
+A  CreatorStudioAI/patch_classifier.py
+A  CreatorStudioAI/patch_decision_controls.py
+A  CreatorStudioAI/patch_timestamp_validation.py
+A  CreatorStudioAI/run.ps1
+A  CreatorStudioAI/run_scene_sampling_validation.py
+A  CreatorStudioAI/scene_metadata.txt
+A  CreatorStudioAI/skills-manifest.json
+A  CreatorStudioAI/test_decision_endpoint.py
+A  CreatorStudioAI/test_render_endpoint.py
+A  CreatorStudioAI/test_scene_sampling.py
+A  CreatorStudioAI/tools/create_florence_review_dataset.py
+A  CreatorStudioAI/tools/florence2_decode_comparison.py
+A  CreatorStudioAI/tools/florence2_prompt_comparison.py
+A  CreatorStudioAI/tools/florence2_sample_worker.py
+A  CreatorStudioAI/tools/florence2_worker.py
+A  CreatorStudioAI/tools/florence_caption_diagnostic.py
+A  CreatorStudioAI/tools/florence_caption_diagnostic_step2.py
+A  CreatorStudioAI/tools/florence_caption_quality_checker.py
+A  CreatorStudioAI/tools/florence_caption_refinement_test.py
+A  CreatorStudioAI/tools/florence_caption_task_test.py
+A  CreatorStudioAI/tools/florence_correct_task_prompts_10images.py
+A  CreatorStudioAI/tools/florence_detailed_80_test.py
+A  CreatorStudioAI/tools/florence_detailed_sample_test.py
+A  CreatorStudioAI/tools/florence_native_tasks_10images.py
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/before_preprocessing_metadata.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_01_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_02_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_03_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_04_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_05_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_06_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_07_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_08_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_09_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_after_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_after_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_after_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_before_neutral.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_before_preserved.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/candidate_10_before_stretched.jpg
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/florence_human_review.csv
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/florence_inference_comparison.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/florence_inference_comparison_60.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/neutral_padding_metadata.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/preprocessing_comparison.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/second_video_metadata.json
+A  CreatorStudioAI/tools/florence_preprocessing_comparison/video1_preprocessing_contact_sheet.jpg
+A  CreatorStudioAI/tools/florence_results_evaluator.ps1
+A  CreatorStudioAI/tools/florence_scene_context_test.py
+A  CreatorStudioAI/tools/florence_scene_description_test.py
+A  CreatorStudioAI/tools/florence_scene_prompt_v3.py
+A  CreatorStudioAI/tools/florence_scene_prompt_v4_10images.py
+A  CreatorStudioAI/tools/florence_scene_prompt_v4_10images.py.before_output_fix.bak
+A  CreatorStudioAI/tools/florence_scene_prompt_v5_10images.py
+A  CreatorStudioAI/tools/florence_scene_prompt_v6_10images.py
+A  CreatorStudioAI/tools/florence_scene_prompt_v7_10images.py
+A  CreatorStudioAI/tools/florence_second_video_comparison/comparison_manifest.json
+A  CreatorStudioAI/tools/florence_second_video_comparison/florence_second_video_human_review.csv
+A  CreatorStudioAI/tools/florence_second_video_comparison/florence_second_video_inference_comparison.json
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_013.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_017.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_073.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_077.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_133.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_137.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_193.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_197.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_253.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_257.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_313.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_317.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_373.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_377.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_433.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_437.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_493.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_497.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_553.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_557.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_613.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/neutral_frame_617.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_013.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_017.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_073.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_077.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_133.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_137.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_193.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_197.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_253.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_257.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_313.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_317.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_373.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_377.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_433.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_437.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_493.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_497.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_553.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_557.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_613.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/preserved_frame_617.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_013.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_017.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_073.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_077.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_133.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_137.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_193.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_197.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_253.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_257.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_313.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_317.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_373.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_377.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_433.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_437.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_493.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_497.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_553.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_557.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_613.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/stretched_frame_617.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/video2_batch_437_493_497.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/video2_first_three_comparison.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/video2_next_batch_comparison.jpg
+A  CreatorStudioAI/tools/florence_second_video_comparison/video2_next_three_comparison.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/contact_sheet_fullspan.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_013.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_017.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_073.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_077.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_133.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_137.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_193.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_197.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_253.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_257.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_313.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_317.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_373.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_377.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_433.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_437.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_493.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_497.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_553.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_557.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_613.jpg
+A  CreatorStudioAI/tools/florence_second_video_fullspan/frame_617.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/contact_sheet.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_013.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_017.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_043.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_047.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_073.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_077.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_103.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_107.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_133.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_137.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_163.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_167.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_193.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_197.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_223.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_227.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_253.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_257.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_283.jpg
+A  CreatorStudioAI/tools/florence_second_video_test/frame_287.jpg
+A  CreatorStudioAI/tools/florence_structured_visual_test.py
+A  CreatorStudioAI/tools/florence_third_video_comparison/comparison_manifest.json
+A  CreatorStudioAI/tools/florence_third_video_comparison/florence_third_video_human_review.csv
+A  CreatorStudioAI/tools/florence_third_video_comparison/florence_third_video_inference_comparison.json
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_01_2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_02_6.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_03_10.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_04_15.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_05_19.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_06_23.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_07_28.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_08_32.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_09_36.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_10_41.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_11_45.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_12_50s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_13_54.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_14_58.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_15_63.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_16_67.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_17_71.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_18_76.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_19_80.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_20_85s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_21_89.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/neutral_frame_22_93.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_01_2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_02_6.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_03_10.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_04_15.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_05_19.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_06_23.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_07_28.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_08_32.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_09_36.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_10_41.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_11_45.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_12_50s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_13_54.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_14_58.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_15_63.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_16_67.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_17_71.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_18_76.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_19_80.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_20_85s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_21_89.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/preserved_frame_22_93.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_01_2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_02_6.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_03_10.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_04_15.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_05_19.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_06_23.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_07_28.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_08_32.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_09_36.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_10_41.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_11_45.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_12_50s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_13_54.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_14_58.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_15_63.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_16_67.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_17_71.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_18_76.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_19_80.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_20_85s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_21_89.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_comparison/stretched_frame_22_93.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/contact_sheet_third_video.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_01_2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_02_6.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_03_10.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_04_15.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_05_19.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_06_23.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_07_28.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_08_32.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_09_36.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_10_41.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_11_45.7s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_12_50s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_13_54.4s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_14_58.8s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_15_63.1s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_16_67.5s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_17_71.9s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_18_76.2s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_19_80.6s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_20_85s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_21_89.3s.jpg
+A  CreatorStudioAI/tools/florence_third_video_fullspan/frame_22_93.7s.jpg
+A  CreatorStudioAI/tools/scene_classifier.py
+A  CreatorStudioAI/tools/scene_classifier.py.before_outdoor_fix_20261206_114419.bak
+A  CreatorStudioAI/tools/scene_continuity.py
+A  CreatorStudioAI/tools/scene_sampler.py
+A  CreatorStudioAI/tools/scene_sampler_v2.py
+A  CreatorStudioAI/tools/test_florence_neutral_padding.py
+A  CreatorStudioAI/tools/test_florence_preprocessing.py
+A  CreatorStudioAI/tools/test_florence_preprocessing_60.py
+A  CreatorStudioAI/tools/test_florence_preprocessing_inference.py
+A  CreatorStudioAI/tools/test_florence_second_video_inference.py
+A  CreatorStudioAI/tools/test_florence_third_video_inference.py
+A  CreatorStudioAI/validate_scene_sampling.py
+A  CreatorStudioAI/verify.ps1
+ .../.claude/skills/ai-video-editor/SKILL.md        |   152 +
+ .../ai-video-editor/ai-video-editor/README.md      |    32 +
+ .../ai-video-editor/ai-video-editor/SKILL.md       |   152 +
+ .../ai-video-editor/assets/fonts/fonts.css         |  2409 ++++
+ .../ai-video-editor/assets/fonts/ttf/anton-400.ttf |   Bin 0 -> 95072 bytes
+ .../assets/fonts/ttf/archivo-800.ttf               |   Bin 0 -> 85256 bytes
+ .../assets/fonts/ttf/cabin-sketch-700.ttf          |   Bin 0 -> 257876 bytes
+ .../assets/fonts/ttf/dm-sans-700.ttf               |   Bin 0 -> 49596 bytes
+ .../assets/fonts/ttf/fraunces-600.ttf              |   Bin 0 -> 76324 bytes
+ .../assets/fonts/ttf/fraunces-700.ttf              |   Bin 0 -> 76352 bytes
+ .../assets/fonts/ttf/fredoka-700.ttf               |   Bin 0 -> 38984 bytes
+ .../ai-video-editor/assets/fonts/ttf/inter-700.ttf |   Bin 0 -> 155296 bytes
+ .../ai-video-editor/assets/fonts/ttf/inter-800.ttf |   Bin 0 -> 155708 bytes
+ .../assets/fonts/ttf/inter-tight-800.ttf           |   Bin 0 -> 150432 bytes
+ .../ai-video-editor/assets/fonts/ttf/kalam-700.ttf |   Bin 0 -> 244292 bytes
+ .../assets/fonts/ttf/noto-sans-devanagari-700.ttf  |   Bin 0 -> 224820 bytes
+ ...oto-sans-devanagari-devanagari-400-normal.woff2 |   Bin 0 -> 50416 bytes
+ ...oto-sans-devanagari-devanagari-500-normal.woff2 |   Bin 0 -> 53620 bytes
+ ...oto-sans-devanagari-devanagari-600-normal.woff2 |   Bin 0 -> 53716 bytes
+ ...oto-sans-devanagari-devanagari-700-normal.woff2 |   Bin 0 -> 53984 bytes
+ ...oto-sans-devanagari-devanagari-800-normal.woff2 |   Bin 0 -> 53768 bytes
+ .../ai-video-editor/engine/hidpi.js                |   117 +
+ .../ai-video-editor/engine/page.html               |    43 +
+ .../ai-video-editor/engine/player.js               |   145 +
+ .../references/example-story-warm-canvas.js        |    95 +
+ .../ai-video-editor/references/story-guide.md      |   112 +
+ .../ai-video-editor/requirements.txt               |     4 +
+ .../ai-video-editor/scripts/captions.py            |   112 +
+ .../ai-video-editor/scripts/common.py              |   197 +
+ .../ai-video-editor/ai-video-editor/scripts/cut.py |   406 +
+ .../ai-video-editor/scripts/preview.py             |    41 +
+ .../ai-video-editor/scripts/render.py              |   270 +
+ .../ai-video-editor/scripts/setup.py               |    90 +
+ .../ai-video-editor/scripts/transcribe.py          |   143 +
+ .../ai-video-editor/styles/chalk-talk/base.js      |   490 +
+ .../ai-video-editor/styles/chalk-talk/style.json   |    14 +
+ .../ai-video-editor/styles/chalk-talk/style.md     |    41 +
+ .../ai-video-editor/styles/clean-tech/base.js      |   447 +
+ .../ai-video-editor/styles/clean-tech/style.json   |    15 +
+ .../ai-video-editor/styles/clean-tech/style.md     |    38 +
+ .../styles/creator-motion-graphics/base.js         |   698 +
+ .../styles/creator-motion-graphics/style.json      |    16 +
+ .../styles/creator-motion-graphics/style.md        |    39 +
+ .../ai-video-editor/styles/data-story/base.js      |   432 +
+ .../ai-video-editor/styles/data-story/style.json   |    14 +
+ .../ai-video-editor/styles/data-story/style.md     |    38 +
+ .../ai-video-editor/styles/index.json              |   103 +
+ .../ai-video-editor/styles/pop-info/base.js        |   570 +
+ .../ai-video-editor/styles/pop-info/style.json     |    13 +
+ .../ai-video-editor/styles/pop-info/style.md       |    37 +
+ .../styles/software-walkthrough/base.js            |   544 +
+ .../styles/software-walkthrough/style.json         |    15 +
+ .../styles/software-walkthrough/style.md           |    38 +
+ .../ai-video-editor/styles/warm-canvas/base.js     |   610 +
+ .../ai-video-editor/styles/warm-canvas/style.json  |    14 +
+ .../ai-video-editor/styles/warm-canvas/style.md    |    37 +
+ .../.claude/skills/animated-captions/SKILL.md      |    22 +
+ .../.claude/skills/audio-cleanup/SKILL.md          |    22 +
+ .../.claude/skills/audio-loudness-qc/SKILL.md      |    22 +
+ .../.claude/skills/audio-mixing/SKILL.md           |    22 +
+ .../.claude/skills/b-roll-director/SKILL.md        |    22 +
+ .../.claude/skills/beat-sync-editor/SKILL.md       |    22 +
+ .../.claude/skills/callout-designer/SKILL.md       |    22 +
+ .../.claude/skills/capcut-handoff/SKILL.md         |    22 +
+ .../skills/charts-and-infographics/SKILL.md        |    22 +
+ .../.claude/skills/cinematic-finishing/SKILL.md    |    22 +
+ .../.claude/skills/colour-correction/SKILL.md      |    22 +
+ .../.claude/skills/colour-grading/SKILL.md         |    22 +
+ .../.claude/skills/editing-director/SKILL.md       |    22 +
+ .../skills/editing-quality-control/SKILL.md        |    22 +
+ .../skills/face-and-object-tracking/SKILL.md       |    22 +
+ .../.claude/skills/fine-cut-editor/SKILL.md        |    22 +
+ .../skills/footage-quality-analysis/SKILL.md       |    22 +
+ .../skills/gaming-highlight-editor/SKILL.md        |    22 +
+ .../.claude/skills/highlight-detection/SKILL.md    |    22 +
+ .../.claude/skills/kinetic-typography/SKILL.md     |    22 +
+ .../.claude/skills/logo-animation/SKILL.md         |    22 +
+ .../.claude/skills/lower-thirds-designer/SKILL.md  |    22 +
+ .../skills/motion-graphics-director/SKILL.md       |    22 +
+ .../.claude/skills/multicam-editor/SKILL.md        |    22 +
+ .../.claude/skills/music-director/SKILL.md         |    22 +
+ .../.claude/skills/obs-integration/SKILL.md        |    22 +
+ .../skills/platform-export-manager/SKILL.md        |    22 +
+ .../.claude/skills/podcast-editor/SKILL.md         |    22 +
+ .../.claude/skills/premiere-integration/SKILL.md   |    22 +
+ .../.claude/skills/render-manager/SKILL.md         |    22 +
+ .../.claude/skills/rough-cut-editor/SKILL.md       |    22 +
+ .../.claude/skills/scene-detection/SKILL.md        |    22 +
+ .../.claude/skills/shorts-editor/SKILL.md          |    22 +
+ .../.claude/skills/shot-matching/SKILL.md          |    22 +
+ .../skills/silence-and-retake-removal/SKILL.md     |    22 +
+ .../.claude/skills/sound-effects-designer/SKILL.md |    22 +
+ .../.claude/skills/speaker-detection/SKILL.md      |    22 +
+ .../.claude/skills/stream-clips/SKILL.md           |   150 +
+ .../skills/stream-clips/stream-clips/AGENTS.md     |     8 +
+ .../skills/stream-clips/stream-clips/GEMINI.md     |     8 +
+ .../skills/stream-clips/stream-clips/README.md     |    53 +
+ .../skills/stream-clips/stream-clips/SKILL.md      |   150 +
+ .../stream-clips/scripts/sc/__init__.py            |     1 +
+ .../stream-clips/stream-clips/scripts/sc/brains.py |   118 +
+ .../stream-clips/stream-clips/scripts/sc/cli.py    |   175 +
+ .../stream-clips/stream-clips/scripts/sc/common.py |   205 +
+ .../stream-clips/scripts/sc/discover.py            |   118 +
+ .../stream-clips/stream-clips/scripts/sc/frame.py  |   261 +
+ .../stream-clips/scripts/sc/highlights.py          |   294 +
+ .../stream-clips/stream-clips/scripts/sc/listen.py |   153 +
+ .../stream-clips/stream-clips/scripts/sc/media.py  |   112 +
+ .../stream-clips/scripts/sc/pipeline.py            |   105 +
+ .../stream-clips/scripts/sc/produce.py             |   151 +
+ .../stream-clips/scripts/sc/settings.py            |    78 +
+ .../stream-clips/stream-clips/scripts/sc/subs.py   |    87 +
+ .../stream-clips/scripts/sc/titlecard.py           |   150 +
+ .../stream-clips/stream-clips/scripts/setup_env.py |   157 +
+ .../stream-clips/scripts/streamclips.py            |    57 +
+ .../skills/stream-clips/stream-clips/watchlist.txt |     7 +
+ .../skills/stream-overlay-designer/SKILL.md        |    22 +
+ .../skills/stream-production-director/SKILL.md     |    22 +
+ .../skills/subtitle-quality-control/SKILL.md       |    22 +
+ .../.claude/skills/thumbnail-designer/SKILL.md     |    22 +
+ .../.claude/skills/transition-designer/SKILL.md    |    22 +
+ .../skills/version-and-project-manager/SKILL.md    |    22 +
+ .../.claude/skills/video-ingestion/SKILL.md        |    22 +
+ .../.claude/skills/video-reframing/SKILL.md        |    22 +
+ .../.claude/skills/video-storytelling/SKILL.md     |    22 +
+ .../.claude/skills/video-transcription/SKILL.md    |    22 +
+ .../skills/visual-effects-director/SKILL.md        |    22 +
+ .../.claude/skills/vlog-editor/SKILL.md            |    22 +
+ .../.claude/skills/voice-enhancement/SKILL.md      |    22 +
+ .../.claude/skills/youtube-editor/SKILL.md         |    22 +
+ CreatorStudioAI/.gitignore                         |    70 +
+ CreatorStudioAI/CLAUDE.md                          |    45 +
+ CreatorStudioAI/LICENSE                            |    15 +
+ CreatorStudioAI/README.md                          |    21 +
+ CreatorStudioAI/START_HERE.txt                     |     6 +
+ CreatorStudioAI/THIRD_PARTY_AUDIT.md               |     5 +
+ CreatorStudioAI/apply_scene_sampling_patch.py      |   167 +
+ CreatorStudioAI/frontend/.gitignore                |    24 +
+ CreatorStudioAI/frontend/README.md                 |    75 +
+ CreatorStudioAI/frontend/eslint.config.js          |    22 +
+ CreatorStudioAI/frontend/index.html                |    13 +
+ CreatorStudioAI/frontend/package-lock.json         |  2842 ++++
+ CreatorStudioAI/frontend/package.json              |    30 +
+ CreatorStudioAI/frontend/public/favicon.svg        |     1 +
+ CreatorStudioAI/frontend/public/icons.svg          |    24 +
+ CreatorStudioAI/frontend/src/App.css               |   634 +
+ CreatorStudioAI/frontend/src/App.tsx               |  2165 +++
+ .../src/App_before_allow_zero_cut_render.tsx       |  2042 +++
+ ...pp_before_decision_controls_20261205_215802.tsx |  2028 +++
+ ...pp_before_decision_controls_20261205_220126.tsx |  2028 +++
+ .../App_before_visual_status_20261205_221426.tsx   |  2140 +++
+ CreatorStudioAI/frontend/src/Director.tsx          |   345 +
+ CreatorStudioAI/frontend/src/api.ts                |   374 +
+ ...api_before_decision_controls_20261205_215802.ts |   360 +
+ ...api_before_decision_controls_20261205_220126.ts |   360 +
+ .../frontend/src/api_before_fit_fill.ts            |   197 +
+ CreatorStudioAI/frontend/src/api_before_phase19.ts |   339 +
+ .../src/api_before_phase22_reference_guidance.ts   |   296 +
+ .../frontend/src/api_before_render_button.ts       |   305 +
+ .../api_before_visual_status_20261205_221426.ts    |   369 +
+ CreatorStudioAI/frontend/src/assets/hero.png       |   Bin 0 -> 13057 bytes
+ CreatorStudioAI/frontend/src/assets/react.svg      |     1 +
+ CreatorStudioAI/frontend/src/assets/vite.svg       |     1 +
+ CreatorStudioAI/frontend/src/index.css             |   111 +
+ CreatorStudioAI/frontend/src/main.tsx              |    10 +
+ CreatorStudioAI/frontend/tsconfig.app.json         |    26 +
+ CreatorStudioAI/frontend/tsconfig.json             |     7 +
+ CreatorStudioAI/frontend/tsconfig.node.json        |    23 +
+ CreatorStudioAI/frontend/vite.config.ts            |     7 +
+ CreatorStudioAI/install.ps1                        |     7 +
+ CreatorStudioAI/main.py                            |  3888 ++++++
+ CreatorStudioAI/patch_classifier.py                |    29 +
+ CreatorStudioAI/patch_decision_controls.py         |   259 +
+ CreatorStudioAI/patch_timestamp_validation.py      |   112 +
+ CreatorStudioAI/run.ps1                            |    50 +
+ CreatorStudioAI/run_scene_sampling_validation.py   |    58 +
+ CreatorStudioAI/scene_metadata.txt                 | 13296 +++++++++++++++++++
+ CreatorStudioAI/skills-manifest.json               |   212 +
+ CreatorStudioAI/test_decision_endpoint.py          |   120 +
+ CreatorStudioAI/test_render_endpoint.py            |   203 +
+ CreatorStudioAI/test_scene_sampling.py             |    78 +
+ .../tools/create_florence_review_dataset.py        |    75 +
+ .../tools/florence2_decode_comparison.py           |   363 +
+ .../tools/florence2_prompt_comparison.py           |   298 +
+ CreatorStudioAI/tools/florence2_sample_worker.py   |   297 +
+ CreatorStudioAI/tools/florence2_worker.py          |   341 +
+ .../tools/florence_caption_diagnostic.py           |    93 +
+ .../tools/florence_caption_diagnostic_step2.py     |     4 +
+ .../tools/florence_caption_quality_checker.py      |   100 +
+ .../tools/florence_caption_refinement_test.py      |    89 +
+ .../tools/florence_caption_task_test.py            |   178 +
+ .../florence_correct_task_prompts_10images.py      |   144 +
+ CreatorStudioAI/tools/florence_detailed_80_test.py |   205 +
+ .../tools/florence_detailed_sample_test.py         |   204 +
+ .../tools/florence_native_tasks_10images.py        |   204 +
+ .../before_preprocessing_metadata.json             |   202 +
+ .../candidate_01_after_neutral.jpg                 |   Bin 0 -> 96697 bytes
+ .../candidate_01_after_preserved.jpg               |   Bin 0 -> 96359 bytes
+ .../candidate_01_after_stretched.jpg               |   Bin 0 -> 139531 bytes
+ .../candidate_01_before_neutral.jpg                |   Bin 0 -> 45358 bytes
+ .../candidate_01_before_preserved.jpg              |   Bin 0 -> 45217 bytes
+ .../candidate_01_before_stretched.jpg              |   Bin 0 -> 59953 bytes
+ .../candidate_02_after_neutral.jpg                 |   Bin 0 -> 63681 bytes
+ .../candidate_02_after_preserved.jpg               |   Bin 0 -> 63244 bytes
+ .../candidate_02_after_stretched.jpg               |   Bin 0 -> 89092 bytes
+ .../candidate_02_before_neutral.jpg                |   Bin 0 -> 82148 bytes
+ .../candidate_02_before_preserved.jpg              |   Bin 0 -> 82093 bytes
+ .../candidate_02_before_stretched.jpg              |   Bin 0 -> 113206 bytes
+ .../candidate_03_after_neutral.jpg                 |   Bin 0 -> 82467 bytes
+ .../candidate_03_after_preserved.jpg               |   Bin 0 -> 82589 bytes
+ .../candidate_03_after_stretched.jpg               |   Bin 0 -> 118404 bytes
+ .../candidate_03_before_neutral.jpg                |   Bin 0 -> 62969 bytes
+ .../candidate_03_before_preserved.jpg              |   Bin 0 -> 62767 bytes
+ .../candidate_03_before_stretched.jpg              |   Bin 0 -> 85604 bytes
+ .../candidate_04_after_neutral.jpg                 |   Bin 0 -> 100634 bytes
+ .../candidate_04_after_preserved.jpg               |   Bin 0 -> 99931 bytes
+ .../candidate_04_after_stretched.jpg               |   Bin 0 -> 144527 bytes
+ .../candidate_04_before_neutral.jpg                |   Bin 0 -> 59099 bytes
+ .../candidate_04_before_preserved.jpg              |   Bin 0 -> 58640 bytes
+ .../candidate_04_before_stretched.jpg              |   Bin 0 -> 81056 bytes
+ .../candidate_05_after_neutral.jpg                 |   Bin 0 -> 85911 bytes
+ .../candidate_05_after_preserved.jpg               |   Bin 0 -> 85504 bytes
+ .../candidate_05_after_stretched.jpg               |   Bin 0 -> 124034 bytes
+ .../candidate_05_before_neutral.jpg                |   Bin 0 -> 40818 bytes
+ .../candidate_05_before_preserved.jpg              |   Bin 0 -> 40686 bytes
+ .../candidate_05_before_stretched.jpg              |   Bin 0 -> 53088 bytes
+ .../candidate_06_after_neutral.jpg                 |   Bin 0 -> 129980 bytes
+ .../candidate_06_after_preserved.jpg               |   Bin 0 -> 129543 bytes
+ .../candidate_06_after_stretched.jpg               |   Bin 0 -> 188251 bytes
+ .../candidate_06_before_neutral.jpg                |   Bin 0 -> 86700 bytes
+ .../candidate_06_before_preserved.jpg              |   Bin 0 -> 86077 bytes
+ .../candidate_06_before_stretched.jpg              |   Bin 0 -> 123645 bytes
+ .../candidate_07_after_neutral.jpg                 |   Bin 0 -> 88444 bytes
+ .../candidate_07_after_preserved.jpg               |   Bin 0 -> 87823 bytes
+ .../candidate_07_after_stretched.jpg               |   Bin 0 -> 126940 bytes
+ .../candidate_07_before_neutral.jpg                |   Bin 0 -> 51798 bytes
+ .../candidate_07_before_preserved.jpg              |   Bin 0 -> 51479 bytes
+ .../candidate_07_before_stretched.jpg              |   Bin 0 -> 69628 bytes
+ .../candidate_08_after_neutral.jpg                 |   Bin 0 -> 66885 bytes
+ .../candidate_08_after_preserved.jpg               |   Bin 0 -> 66540 bytes
+ .../candidate_08_after_stretched.jpg               |   Bin 0 -> 93789 bytes
+ .../candidate_08_before_neutral.jpg                |   Bin 0 -> 74700 bytes
+ .../candidate_08_before_preserved.jpg              |   Bin 0 -> 74332 bytes
+ .../candidate_08_before_stretched.jpg              |   Bin 0 -> 107111 bytes
+ .../candidate_09_after_neutral.jpg                 |   Bin 0 -> 61240 bytes
+ .../candidate_09_after_preserved.jpg               |   Bin 0 -> 60889 bytes
+ .../candidate_09_after_stretched.jpg               |   Bin 0 -> 86812 bytes
+ .../candidate_09_before_neutral.jpg                |   Bin 0 -> 56279 bytes
+ .../candidate_09_before_preserved.jpg              |   Bin 0 -> 55658 bytes
+ .../candidate_09_before_stretched.jpg              |   Bin 0 -> 80038 bytes
+ .../candidate_10_after_neutral.jpg                 |   Bin 0 -> 81152 bytes
+ .../candidate_10_after_preserved.jpg               |   Bin 0 -> 80756 bytes
+ .../candidate_10_after_stretched.jpg               |   Bin 0 -> 113997 bytes
+ .../candidate_10_before_neutral.jpg                |   Bin 0 -> 67729 bytes
+ .../candidate_10_before_preserved.jpg              |   Bin 0 -> 67165 bytes
+ .../candidate_10_before_stretched.jpg              |   Bin 0 -> 95723 bytes
+ .../florence_human_review.csv                      |    21 +
+ .../florence_inference_comparison.json             |   302 +
+ .../florence_inference_comparison_60.json          |   662 +
+ .../neutral_padding_metadata.json                  |   202 +
+ .../preprocessing_comparison.json                  |   382 +
+ .../second_video_metadata.json                     |   136 +
+ .../video1_preprocessing_contact_sheet.jpg         |   Bin 0 -> 785228 bytes
+ .../tools/florence_results_evaluator.ps1           |    94 +
+ .../tools/florence_scene_context_test.py           |   206 +
+ .../tools/florence_scene_description_test.py       |   213 +
+ CreatorStudioAI/tools/florence_scene_prompt_v3.py  |   183 +
+ .../tools/florence_scene_prompt_v4_10images.py     |   190 +
+ ...ene_prompt_v4_10images.py.before_output_fix.bak |   190 +
+ .../tools/florence_scene_prompt_v5_10images.py     |   192 +
+ .../tools/florence_scene_prompt_v6_10images.py     |   192 +
+ .../tools/florence_scene_prompt_v7_10images.py     |   193 +
+ .../comparison_manifest.json                       |   596 +
+ .../florence_second_video_human_review.csv         |    23 +
+ ...florence_second_video_inference_comparison.json |   662 +
+ .../neutral_frame_013.jpg                          |   Bin 0 -> 82210 bytes
+ .../neutral_frame_017.jpg                          |   Bin 0 -> 75202 bytes
+ .../neutral_frame_073.jpg                          |   Bin 0 -> 79719 bytes
+ .../neutral_frame_077.jpg                          |   Bin 0 -> 71041 bytes
+ .../neutral_frame_133.jpg                          |   Bin 0 -> 55976 bytes
+ .../neutral_frame_137.jpg                          |   Bin 0 -> 92116 bytes
+ .../neutral_frame_193.jpg                          |   Bin 0 -> 106839 bytes
+ .../neutral_frame_197.jpg                          |   Bin 0 -> 104198 bytes
+ .../neutral_frame_253.jpg                          |   Bin 0 -> 50801 bytes
+ .../neutral_frame_257.jpg                          |   Bin 0 -> 44861 bytes
+ .../neutral_frame_313.jpg                          |   Bin 0 -> 50055 bytes
+ .../neutral_frame_317.jpg                          |   Bin 0 -> 52527 bytes
+ .../neutral_frame_373.jpg                          |   Bin 0 -> 104027 bytes
+ .../neutral_frame_377.jpg                          |   Bin 0 -> 54496 bytes
+ .../neutral_frame_433.jpg                          |   Bin 0 -> 44087 bytes
+ .../neutral_frame_437.jpg                          |   Bin 0 -> 50631 bytes
+ .../neutral_frame_493.jpg                          |   Bin 0 -> 56908 bytes
+ .../neutral_frame_497.jpg                          |   Bin 0 -> 58423 bytes
+ .../neutral_frame_553.jpg                          |   Bin 0 -> 70412 bytes
+ .../neutral_frame_557.jpg                          |   Bin 0 -> 76968 bytes
+ .../neutral_frame_613.jpg                          |   Bin 0 -> 100271 bytes
+ .../neutral_frame_617.jpg                          |   Bin 0 -> 49582 bytes
+ .../preserved_frame_013.jpg                        |   Bin 0 -> 82243 bytes
+ .../preserved_frame_017.jpg                        |   Bin 0 -> 75213 bytes
+ .../preserved_frame_073.jpg                        |   Bin 0 -> 79309 bytes
+ .../preserved_frame_077.jpg                        |   Bin 0 -> 71003 bytes
+ .../preserved_frame_133.jpg                        |   Bin 0 -> 55774 bytes
+ .../preserved_frame_137.jpg                        |   Bin 0 -> 92480 bytes
+ .../preserved_frame_193.jpg                        |   Bin 0 -> 106872 bytes
+ .../preserved_frame_197.jpg                        |   Bin 0 -> 104219 bytes
+ .../preserved_frame_253.jpg                        |   Bin 0 -> 49325 bytes
+ .../preserved_frame_257.jpg                        |   Bin 0 -> 43698 bytes
+ .../preserved_frame_313.jpg                        |   Bin 0 -> 48656 bytes
+ .../preserved_frame_317.jpg                        |   Bin 0 -> 51224 bytes
+ .../preserved_frame_373.jpg                        |   Bin 0 -> 103076 bytes
+ .../preserved_frame_377.jpg                        |   Bin 0 -> 53158 bytes
+ .../preserved_frame_433.jpg                        |   Bin 0 -> 42697 bytes
+ .../preserved_frame_437.jpg                        |   Bin 0 -> 49172 bytes
+ .../preserved_frame_493.jpg                        |   Bin 0 -> 55494 bytes
+ .../preserved_frame_497.jpg                        |   Bin 0 -> 57027 bytes
+ .../preserved_frame_553.jpg                        |   Bin 0 -> 70772 bytes
+ .../preserved_frame_557.jpg                        |   Bin 0 -> 77526 bytes
+ .../preserved_frame_613.jpg                        |   Bin 0 -> 100595 bytes
+ .../preserved_frame_617.jpg                        |   Bin 0 -> 49055 bytes
+ .../stretched_frame_013.jpg                        |   Bin 0 -> 138884 bytes
+ .../stretched_frame_017.jpg                        |   Bin 0 -> 126242 bytes
+ .../stretched_frame_073.jpg                        |   Bin 0 -> 134278 bytes
+ .../stretched_frame_077.jpg                        |   Bin 0 -> 117624 bytes
+ .../stretched_frame_133.jpg                        |   Bin 0 -> 90994 bytes
+ .../stretched_frame_137.jpg                        |   Bin 0 -> 156259 bytes
+ .../stretched_frame_193.jpg                        |   Bin 0 -> 184155 bytes
+ .../stretched_frame_197.jpg                        |   Bin 0 -> 179302 bytes
+ .../stretched_frame_253.jpg                        |   Bin 0 -> 78951 bytes
+ .../stretched_frame_257.jpg                        |   Bin 0 -> 68017 bytes
+ .../stretched_frame_313.jpg                        |   Bin 0 -> 76845 bytes
+ .../stretched_frame_317.jpg                        |   Bin 0 -> 82641 bytes
+ .../stretched_frame_373.jpg                        |   Bin 0 -> 176384 bytes
+ .../stretched_frame_377.jpg                        |   Bin 0 -> 86949 bytes
+ .../stretched_frame_433.jpg                        |   Bin 0 -> 67532 bytes
+ .../stretched_frame_437.jpg                        |   Bin 0 -> 79511 bytes
+ .../stretched_frame_493.jpg                        |   Bin 0 -> 89968 bytes
+ .../stretched_frame_497.jpg                        |   Bin 0 -> 93104 bytes
+ .../stretched_frame_553.jpg                        |   Bin 0 -> 119453 bytes
+ .../stretched_frame_557.jpg                        |   Bin 0 -> 129125 bytes
+ .../stretched_frame_613.jpg                        |   Bin 0 -> 165158 bytes
+ .../stretched_frame_617.jpg                        |   Bin 0 -> 75913 bytes
+ .../video2_batch_437_493_497.jpg                   |   Bin 0 -> 162111 bytes
+ .../video2_first_three_comparison.jpg              |   Bin 0 -> 311018 bytes
+ .../video2_next_batch_comparison.jpg               |   Bin 0 -> 199156 bytes
+ .../video2_next_three_comparison.jpg               |   Bin 0 -> 225997 bytes
+ .../contact_sheet_fullspan.jpg                     |   Bin 0 -> 559406 bytes
+ .../florence_second_video_fullspan/frame_013.jpg   |   Bin 0 -> 120498 bytes
+ .../florence_second_video_fullspan/frame_017.jpg   |   Bin 0 -> 102896 bytes
+ .../florence_second_video_fullspan/frame_073.jpg   |   Bin 0 -> 116641 bytes
+ .../florence_second_video_fullspan/frame_077.jpg   |   Bin 0 -> 93876 bytes
+ .../florence_second_video_fullspan/frame_133.jpg   |   Bin 0 -> 67034 bytes
+ .../florence_second_video_fullspan/frame_137.jpg   |   Bin 0 -> 145776 bytes
+ .../florence_second_video_fullspan/frame_193.jpg   |   Bin 0 -> 182449 bytes
+ .../florence_second_video_fullspan/frame_197.jpg   |   Bin 0 -> 173673 bytes
+ .../florence_second_video_fullspan/frame_253.jpg   |   Bin 0 -> 55531 bytes
+ .../florence_second_video_fullspan/frame_257.jpg   |   Bin 0 -> 43084 bytes
+ .../florence_second_video_fullspan/frame_313.jpg   |   Bin 0 -> 52715 bytes
+ .../florence_second_video_fullspan/frame_317.jpg   |   Bin 0 -> 55197 bytes
+ .../florence_second_video_fullspan/frame_373.jpg   |   Bin 0 -> 169168 bytes
+ .../florence_second_video_fullspan/frame_377.jpg   |   Bin 0 -> 61812 bytes
+ .../florence_second_video_fullspan/frame_433.jpg   |   Bin 0 -> 42065 bytes
+ .../florence_second_video_fullspan/frame_437.jpg   |   Bin 0 -> 54089 bytes
+ .../florence_second_video_fullspan/frame_493.jpg   |   Bin 0 -> 65667 bytes
+ .../florence_second_video_fullspan/frame_497.jpg   |   Bin 0 -> 66729 bytes
+ .../florence_second_video_fullspan/frame_553.jpg   |   Bin 0 -> 107016 bytes
+ .../florence_second_video_fullspan/frame_557.jpg   |   Bin 0 -> 119085 bytes
+ .../florence_second_video_fullspan/frame_613.jpg   |   Bin 0 -> 199928 bytes
+ .../florence_second_video_fullspan/frame_617.jpg   |   Bin 0 -> 55287 bytes
+ .../florence_second_video_test/contact_sheet.jpg   |   Bin 0 -> 622881 bytes
+ .../tools/florence_second_video_test/frame_013.jpg |   Bin 0 -> 120498 bytes
+ .../tools/florence_second_video_test/frame_017.jpg |   Bin 0 -> 102896 bytes
+ .../tools/florence_second_video_test/frame_043.jpg |   Bin 0 -> 117599 bytes
+ .../tools/florence_second_video_test/frame_047.jpg |   Bin 0 -> 128310 bytes
+ .../tools/florence_second_video_test/frame_073.jpg |   Bin 0 -> 116641 bytes
+ .../tools/florence_second_video_test/frame_077.jpg |   Bin 0 -> 93876 bytes
+ .../tools/florence_second_video_test/frame_103.jpg |   Bin 0 -> 104098 bytes
+ .../tools/florence_second_video_test/frame_107.jpg |   Bin 0 -> 90717 bytes
+ .../tools/florence_second_video_test/frame_133.jpg |   Bin 0 -> 67034 bytes
+ .../tools/florence_second_video_test/frame_137.jpg |   Bin 0 -> 145776 bytes
+ .../tools/florence_second_video_test/frame_163.jpg |   Bin 0 -> 158636 bytes
+ .../tools/florence_second_video_test/frame_167.jpg |   Bin 0 -> 127728 bytes
+ .../tools/florence_second_video_test/frame_193.jpg |   Bin 0 -> 182449 bytes
+ .../tools/florence_second_video_test/frame_197.jpg |   Bin 0 -> 173673 bytes
+ .../tools/florence_second_video_test/frame_223.jpg |   Bin 0 -> 127889 bytes
+ .../tools/florence_second_video_test/frame_227.jpg |   Bin 0 -> 203543 bytes
+ .../tools/florence_second_video_test/frame_253.jpg |   Bin 0 -> 55531 bytes
+ .../tools/florence_second_video_test/frame_257.jpg |   Bin 0 -> 43084 bytes
+ .../tools/florence_second_video_test/frame_283.jpg |   Bin 0 -> 231688 bytes
+ .../tools/florence_second_video_test/frame_287.jpg |   Bin 0 -> 147816 bytes
+ .../tools/florence_structured_visual_test.py       |   206 +
+ .../comparison_manifest.json                       |   838 ++
+ .../florence_third_video_human_review.csv          |    67 +
+ .../florence_third_video_inference_comparison.json |   662 +
+ .../neutral_frame_01_2s.jpg                        |   Bin 0 -> 120529 bytes
+ .../neutral_frame_02_6.4s.jpg                      |   Bin 0 -> 123521 bytes
+ .../neutral_frame_03_10.7s.jpg                     |   Bin 0 -> 120641 bytes
+ .../neutral_frame_04_15.1s.jpg                     |   Bin 0 -> 119398 bytes
+ .../neutral_frame_05_19.5s.jpg                     |   Bin 0 -> 123160 bytes
+ .../neutral_frame_06_23.8s.jpg                     |   Bin 0 -> 117215 bytes
+ .../neutral_frame_07_28.2s.jpg                     |   Bin 0 -> 122171 bytes
+ .../neutral_frame_08_32.6s.jpg                     |   Bin 0 -> 119842 bytes
+ .../neutral_frame_09_36.9s.jpg                     |   Bin 0 -> 123633 bytes
+ .../neutral_frame_10_41.3s.jpg                     |   Bin 0 -> 113608 bytes
+ .../neutral_frame_11_45.7s.jpg                     |   Bin 0 -> 117219 bytes
+ .../neutral_frame_12_50s.jpg                       |   Bin 0 -> 104717 bytes
+ .../neutral_frame_13_54.4s.jpg                     |   Bin 0 -> 115935 bytes
+ .../neutral_frame_14_58.8s.jpg                     |   Bin 0 -> 112039 bytes
+ .../neutral_frame_15_63.1s.jpg                     |   Bin 0 -> 106766 bytes
+ .../neutral_frame_16_67.5s.jpg                     |   Bin 0 -> 112346 bytes
+ .../neutral_frame_17_71.9s.jpg                     |   Bin 0 -> 105169 bytes
+ .../neutral_frame_18_76.2s.jpg                     |   Bin 0 -> 100012 bytes
+ .../neutral_frame_19_80.6s.jpg                     |   Bin 0 -> 106075 bytes
+ .../neutral_frame_20_85s.jpg                       |   Bin 0 -> 103002 bytes
+ .../neutral_frame_21_89.3s.jpg                     |   Bin 0 -> 104868 bytes
+ .../neutral_frame_22_93.7s.jpg                     |   Bin 0 -> 100531 bytes
+ .../preserved_frame_01_2s.jpg                      |   Bin 0 -> 120751 bytes
+ .../preserved_frame_02_6.4s.jpg                    |   Bin 0 -> 123737 bytes
+ .../preserved_frame_03_10.7s.jpg                   |   Bin 0 -> 120828 bytes
+ .../preserved_frame_04_15.1s.jpg                   |   Bin 0 -> 119542 bytes
+ .../preserved_frame_05_19.5s.jpg                   |   Bin 0 -> 123360 bytes
+ .../preserved_frame_06_23.8s.jpg                   |   Bin 0 -> 117439 bytes
+ .../preserved_frame_07_28.2s.jpg                   |   Bin 0 -> 122320 bytes
+ .../preserved_frame_08_32.6s.jpg                   |   Bin 0 -> 120048 bytes
+ .../preserved_frame_09_36.9s.jpg                   |   Bin 0 -> 123868 bytes
+ .../preserved_frame_10_41.3s.jpg                   |   Bin 0 -> 113783 bytes
+ .../preserved_frame_11_45.7s.jpg                   |   Bin 0 -> 117544 bytes
+ .../preserved_frame_12_50s.jpg                     |   Bin 0 -> 104750 bytes
+ .../preserved_frame_13_54.4s.jpg                   |   Bin 0 -> 116035 bytes
+ .../preserved_frame_14_58.8s.jpg                   |   Bin 0 -> 112170 bytes
+ .../preserved_frame_15_63.1s.jpg                   |   Bin 0 -> 106898 bytes
+ .../preserved_frame_16_67.5s.jpg                   |   Bin 0 -> 112477 bytes
+ .../preserved_frame_17_71.9s.jpg                   |   Bin 0 -> 105464 bytes
+ .../preserved_frame_18_76.2s.jpg                   |   Bin 0 -> 100222 bytes
+ .../preserved_frame_19_80.6s.jpg                   |   Bin 0 -> 106344 bytes
+ .../preserved_frame_20_85s.jpg                     |   Bin 0 -> 103259 bytes
+ .../preserved_frame_21_89.3s.jpg                   |   Bin 0 -> 105154 bytes
+ .../preserved_frame_22_93.7s.jpg                   |   Bin 0 -> 100806 bytes
+ .../stretched_frame_01_2s.jpg                      |   Bin 0 -> 177770 bytes
+ .../stretched_frame_02_6.4s.jpg                    |   Bin 0 -> 183510 bytes
+ .../stretched_frame_03_10.7s.jpg                   |   Bin 0 -> 177172 bytes
+ .../stretched_frame_04_15.1s.jpg                   |   Bin 0 -> 175261 bytes
+ .../stretched_frame_05_19.5s.jpg                   |   Bin 0 -> 181902 bytes
+ .../stretched_frame_06_23.8s.jpg                   |   Bin 0 -> 173406 bytes
+ .../stretched_frame_07_28.2s.jpg                   |   Bin 0 -> 181481 bytes
+ .../stretched_frame_08_32.6s.jpg                   |   Bin 0 -> 177322 bytes
+ .../stretched_frame_09_36.9s.jpg                   |   Bin 0 -> 183160 bytes
+ .../stretched_frame_10_41.3s.jpg                   |   Bin 0 -> 167218 bytes
+ .../stretched_frame_11_45.7s.jpg                   |   Bin 0 -> 172984 bytes
+ .../stretched_frame_12_50s.jpg                     |   Bin 0 -> 151666 bytes
+ .../stretched_frame_13_54.4s.jpg                   |   Bin 0 -> 170495 bytes
+ .../stretched_frame_14_58.8s.jpg                   |   Bin 0 -> 163737 bytes
+ .../stretched_frame_15_63.1s.jpg                   |   Bin 0 -> 154730 bytes
+ .../stretched_frame_16_67.5s.jpg                   |   Bin 0 -> 164655 bytes
+ .../stretched_frame_17_71.9s.jpg                   |   Bin 0 -> 152606 bytes
+ .../stretched_frame_18_76.2s.jpg                   |   Bin 0 -> 144725 bytes
+ .../stretched_frame_19_80.6s.jpg                   |   Bin 0 -> 154388 bytes
+ .../stretched_frame_20_85s.jpg                     |   Bin 0 -> 149544 bytes
+ .../stretched_frame_21_89.3s.jpg                   |   Bin 0 -> 152914 bytes
+ .../stretched_frame_22_93.7s.jpg                   |   Bin 0 -> 145297 bytes
+ .../contact_sheet_third_video.jpg                  |   Bin 0 -> 722293 bytes
+ .../florence_third_video_fullspan/frame_01_2s.jpg  |   Bin 0 -> 242954 bytes
+ .../frame_02_6.4s.jpg                              |   Bin 0 -> 259267 bytes
+ .../frame_03_10.7s.jpg                             |   Bin 0 -> 239963 bytes
+ .../frame_04_15.1s.jpg                             |   Bin 0 -> 237291 bytes
+ .../frame_05_19.5s.jpg                             |   Bin 0 -> 251111 bytes
+ .../frame_06_23.8s.jpg                             |   Bin 0 -> 230970 bytes
+ .../frame_07_28.2s.jpg                             |   Bin 0 -> 250371 bytes
+ .../frame_08_32.6s.jpg                             |   Bin 0 -> 241905 bytes
+ .../frame_09_36.9s.jpg                             |   Bin 0 -> 252131 bytes
+ .../frame_10_41.3s.jpg                             |   Bin 0 -> 217610 bytes
+ .../frame_11_45.7s.jpg                             |   Bin 0 -> 232853 bytes
+ .../florence_third_video_fullspan/frame_12_50s.jpg |   Bin 0 -> 192504 bytes
+ .../frame_13_54.4s.jpg                             |   Bin 0 -> 230374 bytes
+ .../frame_14_58.8s.jpg                             |   Bin 0 -> 214432 bytes
+ .../frame_15_63.1s.jpg                             |   Bin 0 -> 193791 bytes
+ .../frame_16_67.5s.jpg                             |   Bin 0 -> 214020 bytes
+ .../frame_17_71.9s.jpg                             |   Bin 0 -> 202347 bytes
+ .../frame_18_76.2s.jpg                             |   Bin 0 -> 187936 bytes
+ .../frame_19_80.6s.jpg                             |   Bin 0 -> 207034 bytes
+ .../florence_third_video_fullspan/frame_20_85s.jpg |   Bin 0 -> 198581 bytes
+ .../frame_21_89.3s.jpg                             |   Bin 0 -> 203920 bytes
+ .../frame_22_93.7s.jpg                             |   Bin 0 -> 191309 bytes
+ CreatorStudioAI/tools/scene_classifier.py          |   192 +
+ ...ifier.py.before_outdoor_fix_20261206_114419.bak |   171 +
+ CreatorStudioAI/tools/scene_continuity.py          |   247 +
+ CreatorStudioAI/tools/scene_sampler.py             |   117 +
+ CreatorStudioAI/tools/scene_sampler_v2.py          |   132 +
+ .../tools/test_florence_neutral_padding.py         |    64 +
+ .../tools/test_florence_preprocessing.py           |    79 +
+ .../tools/test_florence_preprocessing_60.py        |   227 +
+ .../tools/test_florence_preprocessing_inference.py |   225 +
+ .../tools/test_florence_second_video_inference.py  |   221 +
+ .../tools/test_florence_third_video_inference.py   |   222 +
+ CreatorStudioAI/validate_scene_sampling.py         |    93 +
+ CreatorStudioAI/verify.ps1                         |    13 +
+ 494 files changed, 59555 insertions(+)
+(END) 
