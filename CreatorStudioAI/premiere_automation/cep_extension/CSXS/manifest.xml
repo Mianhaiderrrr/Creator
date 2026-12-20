@@ -26,7 +26,6 @@
         </Lifecycle>
         <UI>
           <Type>Panel</Type>
-          <範囲/>
           <Menu>CreatorStudio AI</Menu>
           <Geometry>
             <Size>
