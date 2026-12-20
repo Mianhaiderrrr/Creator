@@ -14,11 +14,14 @@
       <h1>CreatorStudio <span>AI</span></h1>
       <p class="sub">Approval-first editing assistant</p>
     </header>
+
     <section class="status-card">
       <div class="status-line"><span id="statusDot" class="dot"></span><strong id="statusTitle">Not connected</strong></div>
       <p id="statusMessage">Connect to the active Premiere Pro session to inspect its project.</p>
     </section>
+
     <button id="connectButton" class="primary">Connect to Premiere</button>
+
     <section id="projectCard" class="project-card hidden">
       <div class="section-label">ACTIVE PROJECT</div>
       <div class="project-name" id="projectName">—</div>
@@ -27,14 +30,28 @@
       <div class="detail" id="premiereVersion"></div>
       <p id="projectSafety" class="safety-note">Connect to inspect the project save location.</p>
     </section>
+
     <section class="action-card">
       <div class="section-label">MEDIA INTAKE</div>
       <p class="action-copy">Import source media into the Premiere Project panel. This does not add clips to a sequence or timeline.</p>
       <button id="importButton" class="secondary" disabled>Import Media to Project</button>
       <p id="importMessage" class="action-message">Connect to Premiere first. Save a working copy before importing.</p>
     </section>
+
+    <section class="action-card">
+      <div class="section-label">APPROVED AI EDITS</div>
+      <p class="action-copy">Choose a completed CreatorStudio AI job. Every suggestion must have an explicit saved decision before Premiere can build its timeline.</p>
+      <button id="refreshJobsButton" class="tertiary">Refresh Approved Plans</button>
+      <select id="approvedJobSelect" aria-label="Approved editing job">
+        <option value="">No approved jobs loaded</option>
+      </select>
+      <p id="planMessage" class="action-message">Connect Premiere and refresh after saving editing decisions in CreatorStudio AI.</p>
+      <button id="buildButton" class="primary build-button" disabled>Build Approved Timeline</button>
+      <p class="safety-note">Build creates a separate sequence from approved keep-ranges. Existing sequences and original media are not removed.</p>
+    </section>
+
     <footer>
-      <span>Local-first</span><span>•</span><span>Timeline remains untouched</span>
+      <span>Local-first</span><span>•</span><span>Approval required before timeline build</span>
     </footer>
   </main>
   <script src="cep_bridge.js"></script>

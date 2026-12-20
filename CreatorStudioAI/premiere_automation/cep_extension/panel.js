@@ -1,34 +1,143 @@
 (function () {
   "use strict";
+
+  var API_BASE = "http://127.0.0.1:8000";
   var connectButton = document.getElementById("connectButton");
   var importButton = document.getElementById("importButton");
+  var refreshJobsButton = document.getElementById("refreshJobsButton");
+  var buildButton = document.getElementById("buildButton");
+  var approvedJobSelect = document.getElementById("approvedJobSelect");
   var dot = document.getElementById("statusDot");
   var title = document.getElementById("statusTitle");
   var message = document.getElementById("statusMessage");
   var card = document.getElementById("projectCard");
   var safetyNote = document.getElementById("projectSafety");
   var importMessage = document.getElementById("importMessage");
+  var planMessage = document.getElementById("planMessage");
+
+  var premiereConnected = false;
+  var projectIsAutoSave = false;
+  var approvedJobs = [];
 
   function showFailure(reason) {
+    premiereConnected = false;
     dot.className = "dot bad";
     title.textContent = "Connection failed";
     message.textContent = String(reason || "Premiere did not return a response.");
     card.className = "project-card hidden";
     importButton.disabled = true;
+    updateBuildState();
+  }
+
+  function selectedJob() {
+    var id = approvedJobSelect.value;
+    for (var i = 0; i < approvedJobs.length; i++) {
+      if (approvedJobs[i].job_id === id) return approvedJobs[i];
+    }
+    return null;
+  }
+
+  function updateBuildState() {
+    var job = selectedJob();
+    buildButton.disabled = !(
+      premiereConnected &&
+      !projectIsAutoSave &&
+      job &&
+      job.pending_count === 0
+    );
+  }
+
+  function renderSelectedJob() {
+    var job = selectedJob();
+    if (!job) {
+      planMessage.textContent = approvedJobs.length
+        ? "Select an approved job."
+        : "No saved editing decisions found. Generate a plan, review every suggestion, and save the decisions in CreatorStudio AI.";
+      updateBuildState();
+      return;
+    }
+
+    if (job.pending_count > 0) {
+      planMessage.textContent = job.source_filename + ": " +
+        job.approved_count + " approved cuts; " +
+        job.reviewed_count + "/" + job.total_suggestions +
+        " reviewed. " + job.pending_count +
+        " suggestions still need a decision in CreatorStudio AI.";
+    } else {
+      planMessage.textContent = job.source_filename + ": " +
+        job.approved_count + " approved cuts; all " +
+        job.total_suggestions + " suggestions reviewed. Ready to build a new sequence.";
+    }
+    updateBuildState();
+  }
+
+  function refreshApprovedJobs() {
+    refreshJobsButton.disabled = true;
+    refreshJobsButton.textContent = "Refreshing…";
+    planMessage.textContent = "Checking the local CreatorStudio AI backend…";
+
+    fetch(API_BASE + "/premiere/approved-jobs", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "omit"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data.detail || ("Backend returned " + response.status));
+        return data;
+      });
+    }).then(function (data) {
+      approvedJobs = Array.isArray(data.jobs) ? data.jobs : [];
+      while (approvedJobSelect.options.length > 1) {
+        approvedJobSelect.remove(1);
+      }
+
+      approvedJobs.forEach(function (job) {
+        var option = document.createElement("option");
+        option.value = job.job_id;
+        option.textContent = job.job_id.substring(0, 8) + " | " +
+          job.source_filename + " | " +
+          job.approved_count + " approved | " +
+          job.reviewed_count + "/" + job.total_suggestions + " reviewed";
+        approvedJobSelect.appendChild(option);
+      });
+
+      if (approvedJobs.length) {
+        approvedJobSelect.value = approvedJobs[0].job_id;
+      } else {
+        approvedJobSelect.value = "";
+      }
+      renderSelectedJob();
+    }).catch(function (error) {
+      approvedJobs = [];
+      while (approvedJobSelect.options.length > 1) {
+        approvedJobSelect.remove(1);
+      }
+      approvedJobSelect.value = "";
+      planMessage.textContent = "CreatorStudio AI backend unavailable: " +
+        (error && error.message ? error.message : String(error)) +
+        ". Start the local backend and refresh.";
+      updateBuildState();
+    }).finally(function () {
+      refreshJobsButton.disabled = false;
+      refreshJobsButton.textContent = "Refresh Approved Plans";
+    });
   }
 
   function showConnected(raw) {
     if (raw === "NO_PROJECT") {
+      premiereConnected = true;
+      projectIsAutoSave = false;
       dot.className = "dot ok";
       title.textContent = "Connected to Premiere Pro";
-      message.textContent = "ExtendScript is responding, but no active project is open. Open or create a Premiere project and connect again.";
+      message.textContent = "ExtendScript is responding, but no active project is open. Open or create a project and connect again.";
       document.getElementById("projectName").textContent = "No active project";
       document.getElementById("projectPath").textContent = "Open or create a project in Premiere.";
       document.getElementById("sequenceName").textContent = "No active sequence";
       document.getElementById("premiereVersion").textContent = "";
-      safetyNote.textContent = "Open a project before importing media.";
+      safetyNote.textContent = "Open and save a normal working project before using media or timeline actions.";
       card.className = "project-card";
       importButton.disabled = true;
+      updateBuildState();
       return;
     }
 
@@ -43,7 +152,8 @@
     }
 
     var fields = raw.substring(3).split(/\r?\n/);
-    var isAutoSave = fields[4] === "1";
+    projectIsAutoSave = fields[4] === "1";
+    premiereConnected = true;
 
     dot.className = "dot ok";
     title.textContent = "Connected to Premiere Pro";
@@ -54,13 +164,15 @@
     document.getElementById("premiereVersion").textContent = "Premiere version: " + (fields[3] || "Unknown");
     card.className = "project-card";
 
-    if (isAutoSave) {
-      safetyNote.textContent = "This project is inside an Auto-Save folder. In Premiere, use File > Save As to create a normal working copy before importing media. Import is disabled for this recovery project.";
+    if (projectIsAutoSave || !fields[1]) {
+      safetyNote.textContent = "Save a normal working project with File > Save As. Project import and timeline building are disabled for Auto-Save or unsaved projects.";
       importButton.disabled = true;
     } else {
-      safetyNote.textContent = "Ready. Imported media goes into the Premiere Project panel only; this action does not place clips on the timeline.";
+      safetyNote.textContent = "Working project verified. Media can be imported, and only fully reviewed, saved AI decisions can be used to create a separate sequence.";
       importButton.disabled = false;
+      refreshApprovedJobs();
     }
+    updateBuildState();
   }
 
   function connect() {
@@ -101,19 +213,19 @@
   function importMedia() {
     importButton.disabled = true;
     importButton.textContent = "Choose media…";
-    importMessage.textContent = "Premiere will open a native file picker. Choose only the media you want added to this project.";
+    importMessage.textContent = "Premiere will open a native file picker. Choose source media to add to the Project panel.";
 
     var script = "(typeof $._CreatorStudioAI !== 'undefined' && typeof $._CreatorStudioAI.importMedia === 'function') ? $._CreatorStudioAI.importMedia() : 'IMPORT_SCRIPT_NOT_LOADED'";
     window.CreatorStudioCEP.evalScript(script, function (raw) {
       importButton.textContent = "Import Media to Project";
-      importButton.disabled = false;
+      importButton.disabled = projectIsAutoSave || !premiereConnected;
 
       if (raw === "CANCELLED") {
         importMessage.textContent = "Import cancelled. No media was added.";
         return;
       }
       if (raw === "SAVE_COPY_FIRST") {
-        importMessage.textContent = "Save a normal working copy with File > Save As before importing. Auto-Save projects are protected.";
+        importMessage.textContent = "Save a normal working copy with File > Save As before importing.";
         importButton.disabled = true;
         return;
       }
@@ -127,7 +239,7 @@
       }
       if (raw.indexOf("IMPORTED\n") === 0) {
         var count = parseInt(raw.substring(9), 10) || 0;
-        importMessage.textContent = "Premiere accepted " + count + " media file(s). Check the Project panel. Nothing was placed on the timeline.";
+        importMessage.textContent = "Premiere accepted " + count + " media file(s). Nothing was placed on the timeline.";
         return;
       }
       if (raw.indexOf("ERROR\n") === 0) {
@@ -138,6 +250,103 @@
     });
   }
 
+  function buildApprovedTimeline() {
+    var job = selectedJob();
+    if (!job || !premiereConnected || projectIsAutoSave) return;
+    if (job.pending_count !== 0) {
+      renderSelectedJob();
+      return;
+    }
+
+    buildButton.disabled = true;
+    buildButton.textContent = "Preparing approved edit…";
+    planMessage.textContent = "Loading the saved approval manifest and checking source timing…";
+
+    fetch(API_BASE + "/premiere/jobs/" + encodeURIComponent(job.job_id) + "/manifest", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "omit"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data.detail || ("Backend returned " + response.status));
+        return data;
+      });
+    }).then(function (manifest) {
+      var segmentCount = manifest.kept_ranges ? manifest.kept_ranges.length : 0;
+      var summary = "Create a NEW Premiere sequence from the saved, approved edit?\n\n" +
+        "Source: " + manifest.source_filename + "\n" +
+        "Approved cuts: " + manifest.approved_count + "\n" +
+        "Kept timeline segments: " + segmentCount + "\n" +
+        "Expected duration: " + manifest.kept_duration_seconds + " seconds\n\n" +
+        "Existing sequences and source media will not be removed. Premiere will add subclips and save the project.";
+      if (!window.confirm(summary)) {
+        planMessage.textContent = "Timeline build cancelled. No sequence was created.";
+        return;
+      }
+
+      var ranges = manifest.kept_ranges.map(function (range) {
+        return range.start_ticks + "," + range.end_ticks;
+      }).join(";");
+      var uniqueName = manifest.sequence_name + " - " +
+        new Date().toISOString().replace(/[-:TZ.]/g, "").substring(0, 14);
+      var fields = [
+        manifest.job_id,
+        manifest.source_path,
+        uniqueName,
+        manifest.has_audio ? "1" : "0",
+        ranges
+      ];
+      var payload = fields.map(function (value) {
+        return encodeURIComponent(String(value));
+      }).join("|");
+      var script = "$._CreatorStudioAI.buildApprovedSequence(" + JSON.stringify(payload) + ")";
+
+      planMessage.textContent = "Premiere is creating the new sequence from the approved source ranges. Please do not close Premiere.";
+      window.CreatorStudioCEP.evalScript(script, function (raw) {
+        buildButton.textContent = "Build Approved Timeline";
+        updateBuildState();
+
+        if (raw && raw.indexOf("BUILT\n") === 0) {
+          var parts = raw.split(/\r?\n/);
+          planMessage.textContent = "Sequence created and project saved: " + parts[1] +
+            ". Premiere reports " + parts[2] + " timeline segments.";
+          return;
+        }
+        if (raw && raw.indexOf("CREATED_SAVE_WARNING\n") === 0) {
+          var saveParts = raw.split(/\r?\n/);
+          planMessage.textContent = "Sequence created: " + saveParts[1] +
+            ". " + saveParts.slice(3).join(" ");
+          return;
+        }
+        if (raw && raw.indexOf("CREATED_VERIFY_WARNING\n") === 0) {
+          var verifyParts = raw.split(/\r?\n/);
+          planMessage.textContent = "Sequence created, but needs timeline inspection: " +
+            verifyParts[1] + ". " + verifyParts.slice(3).join(" ");
+          return;
+        }
+        if (raw === "SAVE_COPY_FIRST") {
+          planMessage.textContent = "Save a normal working project with File > Save As, then reconnect.";
+          return;
+        }
+        if (raw && raw.indexOf("ERROR\n") === 0) {
+          planMessage.textContent = "Premiere could not build the sequence: " + raw.substring(6);
+          return;
+        }
+        planMessage.textContent = "Premiere returned an unexpected response: " + String(raw);
+      });
+    }).catch(function (error) {
+      planMessage.textContent = "Could not prepare the approved edit: " +
+        (error && error.message ? error.message : String(error));
+      buildButton.textContent = "Build Approved Timeline";
+      updateBuildState();
+    });
+  }
+
+  approvedJobSelect.addEventListener("change", renderSelectedJob);
   connectButton.addEventListener("click", connect);
   importButton.addEventListener("click", importMedia);
+  refreshJobsButton.addEventListener("click", refreshApprovedJobs);
+  buildButton.addEventListener("click", buildApprovedTimeline);
+
+  updateBuildState();
 }());

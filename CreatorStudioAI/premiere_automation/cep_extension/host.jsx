@@ -1,6 +1,6 @@
 /* CreatorStudio AI host-side ExtendScript adapter.
    Premiere Pro 23.x / CEP 11 compatibility.
-   All project-changing operations require an explicit panel action.
+   Project changes occur only after an explicit user action in the panel.
    ExtendScript does not provide JSON.stringify() by default. */
 
 if (!$._CreatorStudioAI) {
@@ -58,8 +58,8 @@ $._CreatorStudioAI.getStatus = function () {
     }
 };
 
-/* Opens a native multi-select file dialog and imports selected media to
-   the active project's root bin. It never places clips on a sequence. */
+/* Opens a native multi-select dialog and imports selected source media
+   into the active project's root bin. Does not place clips on a timeline. */
 $._CreatorStudioAI.importMedia = function () {
     try {
         if (typeof app === "undefined" || !app.project) {
@@ -70,7 +70,7 @@ $._CreatorStudioAI.importMedia = function () {
         var currentPath = "";
         try { currentPath = $._CreatorStudioAI._safeText(project.path); } catch (pathError) {}
 
-        if (currentPath.toLowerCase().indexOf("auto-save") !== -1) {
+        if (!currentPath || currentPath.toLowerCase().indexOf("auto-save") !== -1) {
             return "SAVE_COPY_FIRST";
         }
 
@@ -101,18 +101,191 @@ $._CreatorStudioAI.importMedia = function () {
             return "NO_SUPPORTED_FILES";
         }
 
-        var importResult = project.importFiles(
-            importPaths,
-            false,
-            project.rootItem,
-            false
-        );
-
+        var importResult = project.importFiles(importPaths, false, project.rootItem, false);
         if (importResult === true || importResult === 0) {
             return "IMPORTED\n" + importPaths.length;
         }
 
         return "ERROR\nPremiere did not confirm the media import. Check the Project panel and try again.";
+    } catch (error) {
+        return "ERROR\n" + $._CreatorStudioAI._safeText(error);
+    }
+};
+
+$._CreatorStudioAI._normalizePath = function (pathValue) {
+    return $._CreatorStudioAI._safeText(pathValue)
+        .replace(/\//g, "\\")
+        .toLowerCase();
+};
+
+$._CreatorStudioAI._findProjectItem = function (bin, targetPath, depth) {
+    if (!bin || depth > 20) {
+        return null;
+    }
+
+    try {
+        if (bin.type === "CLIP" || bin.type === "FILE") {
+            var mediaPath = "";
+            try { mediaPath = bin.getMediaPath(); } catch (mediaPathError) {}
+            if (mediaPath && $._CreatorStudioAI._normalizePath(mediaPath) ===
+                $._CreatorStudioAI._normalizePath(targetPath)) {
+                return bin;
+            }
+        }
+    } catch (itemError) {}
+
+    try {
+        var children = bin.children;
+        var count = children ? children.numItems : 0;
+        for (var i = 0; i < count; i++) {
+            var found = $._CreatorStudioAI._findProjectItem(children[i], targetPath, depth + 1);
+            if (found) {
+                return found;
+            }
+        }
+    } catch (childrenError) {}
+
+    return null;
+};
+
+/* Builds a NEW sequence from frame-aligned kept ranges in a saved,
+   fully-reviewed CreatorStudio AI approval manifest.
+   Payload format is URL-encoded fields joined by |:
+   job ID | source path | sequence name | has-audio flag | startTicks,endTicks;...
+   It never modifies or removes existing timeline clips. */
+$._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
+    var createdSubclips = [];
+    try {
+        if (typeof app === "undefined" || !app.project) {
+            return "ERROR\nNo active Premiere project is open.";
+        }
+
+        var project = app.project;
+        var projectPath = "";
+        try { projectPath = $._CreatorStudioAI._safeText(project.path); } catch (projectPathError) {}
+        if (!projectPath || projectPath.toLowerCase().indexOf("auto-save") !== -1) {
+            return "SAVE_COPY_FIRST";
+        }
+
+        var parts = String(encodedPayload).split("|");
+        if (parts.length !== 5) {
+            return "ERROR\nInvalid approved-edit payload.";
+        }
+
+        var jobId = decodeURIComponent(parts[0]);
+        var sourcePath = decodeURIComponent(parts[1]);
+        var sequenceName = decodeURIComponent(parts[2]);
+        var hasAudio = parts[3] === "1";
+        var rangeText = decodeURIComponent(parts[4]);
+
+        if (!/^[0-9a-fA-F-]{36}$/.test(jobId)) {
+            return "ERROR\nInvalid transcription job ID.";
+        }
+        if (!sourcePath || !sequenceName) {
+            return "ERROR\nSource path or sequence name is missing.";
+        }
+
+        var sourceFile = new File(sourcePath);
+        if (!sourceFile.exists) {
+            return "ERROR\nThe backend source-media file does not exist: " + sourcePath;
+        }
+        sourcePath = sourceFile.fsName;
+
+        var rangeParts = rangeText.split(";");
+        if (!rangeParts.length || rangeParts.length > 500) {
+            return "ERROR\nInvalid timeline segment count.";
+        }
+
+        var ranges = [];
+        for (var r = 0; r < rangeParts.length; r++) {
+            var pair = rangeParts[r].split(",");
+            if (pair.length !== 2 || !/^\d+$/.test(pair[0]) || !/^\d+$/.test(pair[1])) {
+                return "ERROR\nInvalid frame-aligned source range.";
+            }
+            var startTicks = pair[0];
+            var endTicks = pair[1];
+            if (Number(endTicks) <= Number(startTicks)) {
+                return "ERROR\nA kept source range has zero or negative duration.";
+            }
+            ranges.push({ startTicks: startTicks, endTicks: endTicks });
+        }
+
+        var projectItem = $._CreatorStudioAI._findProjectItem(project.rootItem, sourcePath, 0);
+        if (!projectItem) {
+            var imported = project.importFiles([sourcePath], true, project.rootItem, false);
+            if (imported !== true && imported !== 0) {
+                return "ERROR\nPremiere could not import the approved source media.";
+            }
+            projectItem = $._CreatorStudioAI._findProjectItem(project.rootItem, sourcePath, 0);
+        }
+
+        if (!projectItem) {
+            return "ERROR\nPremiere imported the source but the Project item could not be located.";
+        }
+
+        if (typeof projectItem.createSubClip !== "function") {
+            return "ERROR\nThis Premiere installation does not expose ProjectItem.createSubClip().";
+        }
+        if (typeof project.createNewSequenceFromClips !== "function") {
+            return "ERROR\nThis Premiere installation does not expose Project.createNewSequenceFromClips().";
+        }
+
+        for (var s = 0; s < ranges.length; s++) {
+            var clipName = "CSAI_" + jobId.substring(0, 8) + "_segment_" + ("000" + (s + 1)).slice(-3);
+            var subclip = projectItem.createSubClip(
+                clipName,
+                ranges[s].startTicks,
+                ranges[s].endTicks,
+                1,
+                hasAudio ? 1 : 0,
+                1
+            );
+            if (!subclip) {
+                return "ERROR\nPremiere could not create approved source segment " + (s + 1) + ". No new sequence was created.";
+            }
+            createdSubclips.push(subclip);
+        }
+
+        var sequence = project.createNewSequenceFromClips(
+            sequenceName,
+            createdSubclips,
+            project.rootItem
+        );
+        if (!sequence) {
+            return "ERROR\nPremiere could not create a sequence from the approved source segments. The original sequence and source remain unchanged.";
+        }
+
+        try {
+            if (sequence.sequenceID) {
+                project.openSequence(sequence.sequenceID);
+            }
+        } catch (openError) {}
+
+        try {
+            project.save();
+        } catch (saveError) {
+            return "CREATED_SAVE_WARNING\n" + $._CreatorStudioAI._safeText(sequence.name) +
+                "\n" + createdSubclips.length +
+                "\nPremiere created the sequence, but automatic project save failed. Use File > Save.";
+        }
+
+        var verifyCount = -1;
+        try {
+            if (sequence.videoTracks && sequence.videoTracks[0] &&
+                sequence.videoTracks[0].clips) {
+                verifyCount = sequence.videoTracks[0].clips.numItems;
+            }
+        } catch (verifyError) {}
+
+        if (verifyCount >= 0 && verifyCount !== ranges.length) {
+            return "CREATED_VERIFY_WARNING\n" + $._CreatorStudioAI._safeText(sequence.name) +
+                "\n" + ranges.length +
+                "\nPremiere created the sequence, but its visible video-clip count did not match the planned segment count. Inspect the timeline before continuing.";
+        }
+
+        return "BUILT\n" + $._CreatorStudioAI._safeText(sequence.name) +
+            "\n" + createdSubclips.length +
+            "\n" + (verifyCount >= 0 ? verifyCount : "not_available");
     } catch (error) {
         return "ERROR\n" + $._CreatorStudioAI._safeText(error);
     }

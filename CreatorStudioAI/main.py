@@ -16,13 +16,14 @@ import sys
 import xml.etree.ElementTree as ET
 import math
 import shutil
+from fractions import Fraction
 from PIL import Image, ImageStat
 
 app = FastAPI(title="CreatorStudio AI")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "null"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -3214,6 +3215,319 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
         "message": "Editing decisions saved successfully.",
         "approved_count": len(approved),
         "decision_count": len(decisions),
+        "rendered": False,
+    }
+
+
+
+PREMIERE_TICKS_PER_SECOND = 254016000000
+PREMIERE_MAX_TIMELINE_SEGMENTS = 500
+
+
+def _load_premiere_review(job_id):
+    """Load a completed job and its saved review decisions; never infer approvals."""
+    try:
+        normalized_id = str(uuid.UUID(job_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid job ID")
+
+    if normalized_id != job_id:
+        raise HTTPException(status_code=400, detail="Job ID must be a normalized UUID")
+
+    job = get_or_restore_job(job_id)
+    if not job or job.get("status") != "completed":
+        raise HTTPException(status_code=404, detail="Completed transcription job not found")
+
+    work_path = os.path.realpath(job.get("work_path") or "")
+    expected_root = os.path.realpath(os.path.join(PROJECTS_DIR, "transcriptions"))
+    try:
+        if os.path.normcase(os.path.commonpath([work_path, expected_root])) != os.path.normcase(expected_root):
+            raise HTTPException(status_code=400, detail="Job workspace is outside the transcription directory")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid job workspace")
+
+    approved_path = os.path.join(work_path, "approved_edits.json")
+    plan_path = os.path.join(work_path, "cut_plan.json")
+    if not os.path.isfile(approved_path):
+        raise HTTPException(status_code=409, detail="Save your editing decisions in CreatorStudio AI first")
+    if not os.path.isfile(plan_path):
+        raise HTTPException(status_code=404, detail="Editing plan file not found")
+
+    try:
+        with open(approved_path, "r", encoding="utf-8") as handle:
+            approved_data = json.load(handle)
+        with open(plan_path, "r", encoding="utf-8") as handle:
+            plan_data = json.load(handle)
+    except (OSError, json.JSONDecodeError, TypeError):
+        raise HTTPException(status_code=500, detail="Could not read saved editing decisions")
+
+    if not isinstance(approved_data, dict) or not isinstance(plan_data, dict):
+        raise HTTPException(status_code=500, detail="Saved editing plan has an invalid format")
+
+    removed = plan_data.get("removed", [])
+    decisions = approved_data.get("decisions", [])
+    approved_edits = approved_data.get("approved_edits", [])
+    if not isinstance(removed, list) or not isinstance(decisions, list) or not isinstance(approved_edits, list):
+        raise HTTPException(status_code=500, detail="Saved editing plan has an invalid format")
+
+    total_suggestions = len(removed)
+    decisions_by_id = {}
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            raise HTTPException(status_code=500, detail="Invalid saved review decision")
+        decision_id = decision.get("id")
+        if not isinstance(decision_id, int) or decision_id < 0 or decision_id >= total_suggestions:
+            raise HTTPException(status_code=500, detail="Saved review contains an invalid suggestion ID")
+        if decision_id in decisions_by_id:
+            raise HTTPException(status_code=500, detail="Saved review contains duplicate suggestion decisions")
+        if decision.get("status") not in ("approved", "rejected", "modified"):
+            raise HTTPException(status_code=500, detail="Saved review contains an invalid decision status")
+        decisions_by_id[decision_id] = decision
+
+    pending_count = total_suggestions - len(decisions_by_id)
+    for edit in approved_edits:
+        if not isinstance(edit, dict):
+            raise HTTPException(status_code=500, detail="Invalid approved edit entry")
+        edit_id = edit.get("id")
+        if edit_id not in decisions_by_id or decisions_by_id[edit_id].get("status") not in ("approved", "modified"):
+            raise HTTPException(status_code=500, detail="An edit is present without an approved review decision")
+
+    filename = job.get("filename", "")
+    if not filename or os.path.basename(filename) != filename:
+        raise HTTPException(status_code=400, detail="Invalid source filename")
+
+    source_path = os.path.realpath(os.path.join(MEDIA_DIR, filename))
+    media_root = os.path.realpath(MEDIA_DIR)
+    try:
+        if os.path.normcase(os.path.commonpath([source_path, media_root])) != os.path.normcase(media_root):
+            raise HTTPException(status_code=400, detail="Source media path is outside the media directory")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid source media path")
+    if not os.path.isfile(source_path):
+        raise HTTPException(status_code=404, detail="Original source media is missing")
+
+    return {
+        "job": job,
+        "work_path": work_path,
+        "source_path": source_path,
+        "source_filename": filename,
+        "approved_edits": approved_edits,
+        "total_suggestions": total_suggestions,
+        "reviewed_count": len(decisions_by_id),
+        "pending_count": pending_count,
+    }
+
+
+@app.get("/premiere/approved-jobs")
+def list_premiere_approved_jobs():
+    """Expose completed local jobs with saved review decisions to the CEP panel."""
+    transcriptions_dir = os.path.join(PROJECTS_DIR, "transcriptions")
+    if not os.path.isdir(transcriptions_dir):
+        return {"jobs": []}
+
+    results = []
+    try:
+        entries = list(os.scandir(transcriptions_dir))
+    except OSError:
+        raise HTTPException(status_code=500, detail="Could not inspect transcription projects")
+
+    for entry in entries:
+        if not entry.is_dir():
+            continue
+        job_id = entry.name
+        try:
+            if str(uuid.UUID(job_id)) != job_id:
+                continue
+        except (ValueError, TypeError, AttributeError):
+            continue
+
+        try:
+            job = get_or_restore_job(job_id)
+            if not job or job.get("status") != "completed":
+                continue
+
+            approval_path = os.path.join(entry.path, "approved_edits.json")
+            plan_path = os.path.join(entry.path, "cut_plan.json")
+            if not os.path.isfile(approval_path) or not os.path.isfile(plan_path):
+                continue
+
+            with open(approval_path, "r", encoding="utf-8") as handle:
+                approval = json.load(handle)
+            with open(plan_path, "r", encoding="utf-8") as handle:
+                plan = json.load(handle)
+            if not isinstance(approval, dict) or not isinstance(plan, dict):
+                continue
+
+            decisions = approval.get("decisions", [])
+            suggestions = plan.get("removed", [])
+            approved = approval.get("approved_edits", [])
+            if not isinstance(decisions, list) or not isinstance(suggestions, list) or not isinstance(approved, list):
+                continue
+
+            filename = job.get("filename", "")
+            source_path = os.path.join(MEDIA_DIR, filename)
+            if not filename or os.path.basename(filename) != filename or not os.path.isfile(source_path):
+                continue
+
+            results.append({
+                "job_id": job_id,
+                "source_filename": filename,
+                "approved_count": len(approved),
+                "reviewed_count": len(decisions),
+                "total_suggestions": len(suggestions),
+                "pending_count": max(0, len(suggestions) - len(decisions)),
+                "saved_at": os.path.getmtime(approval_path),
+            })
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
+            continue
+
+    results.sort(key=lambda item: item["saved_at"], reverse=True)
+    return {"jobs": results}
+
+
+@app.get("/premiere/jobs/{job_id}/manifest")
+def get_premiere_timeline_manifest(job_id: str):
+    """Return frame-aligned kept ranges from a fully reviewed saved approval file."""
+    review = _load_premiere_review(job_id)
+
+    if review["pending_count"] > 0:
+        raise HTTPException(
+            status_code=409,
+            detail=f"{review['pending_count']} editing suggestions are still awaiting a decision. Review every suggestion before building a Premiere timeline.",
+        )
+
+    try:
+        probe = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_format", "-show_streams",
+                "-of", "json",
+                review["source_path"],
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+        )
+    except subprocess.TimeoutExpired:
+        raise HTTPException(status_code=504, detail="Source-video inspection timed out")
+
+    if probe.returncode != 0:
+        raise HTTPException(status_code=422, detail="Could not inspect source video for Premiere timeline")
+
+    try:
+        metadata = json.loads(probe.stdout)
+        video_stream = next(
+            stream for stream in metadata.get("streams", [])
+            if stream.get("codec_type") == "video"
+        )
+        duration_seconds = float(metadata["format"]["duration"])
+        rate_text = video_stream.get("avg_frame_rate") or video_stream.get("r_frame_rate")
+        frame_rate = Fraction(rate_text)
+        if duration_seconds <= 0 or frame_rate <= 0:
+            raise ValueError("Invalid duration or frame rate")
+        duration_frames = int(round(duration_seconds * float(frame_rate)))
+        width = int(video_stream["width"])
+        height = int(video_stream["height"])
+        has_audio = any(
+            stream.get("codec_type") == "audio"
+            for stream in metadata.get("streams", [])
+        )
+    except (KeyError, ValueError, TypeError, StopIteration, ZeroDivisionError, OverflowError):
+        raise HTTPException(status_code=422, detail="Source video metadata is incomplete or invalid")
+
+    merged_cuts = []
+    for edit in review["approved_edits"]:
+        try:
+            start = float(edit["from_s"])
+            end = float(edit["to_s"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            raise HTTPException(status_code=422, detail="Invalid approved edit timestamps")
+
+        if not math.isfinite(start) or not math.isfinite(end):
+            raise HTTPException(status_code=422, detail="Approved edit timestamps must be finite")
+        if start < 0 or end <= start or end > duration_seconds + (1.0 / float(frame_rate)):
+            raise HTTPException(status_code=422, detail="Approved edit range is outside the source duration")
+
+        start_frame = max(0, int(round(start * float(frame_rate))))
+        end_frame = min(duration_frames, int(round(end * float(frame_rate))))
+        if end_frame > start_frame:
+            merged_cuts.append((start_frame, end_frame))
+
+    merged_cuts.sort(key=lambda item: (item[0], item[1]))
+    union_cuts = []
+    for start_frame, end_frame in merged_cuts:
+        if union_cuts and start_frame <= union_cuts[-1][1]:
+            union_cuts[-1] = (union_cuts[-1][0], max(union_cuts[-1][1], end_frame))
+        else:
+            union_cuts.append((start_frame, end_frame))
+
+    kept_frame_ranges = []
+    cursor = 0
+    for start_frame, end_frame in union_cuts:
+        if start_frame > cursor:
+            kept_frame_ranges.append((cursor, start_frame))
+        cursor = max(cursor, end_frame)
+    if cursor < duration_frames:
+        kept_frame_ranges.append((cursor, duration_frames))
+
+    kept_frame_ranges = [
+        (start_frame, end_frame)
+        for start_frame, end_frame in kept_frame_ranges
+        if end_frame > start_frame
+    ]
+    if not kept_frame_ranges:
+        raise HTTPException(status_code=422, detail="Approved decisions would remove all source footage")
+    if len(kept_frame_ranges) > PREMIERE_MAX_TIMELINE_SEGMENTS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"The approved edit creates more than {PREMIERE_MAX_TIMELINE_SEGMENTS} timeline segments. Reduce the number of cuts before sending it to Premiere.",
+        )
+
+    ranges = []
+    for index, (start_frame, end_frame) in enumerate(kept_frame_ranges, start=1):
+        start_ticks = round(
+            start_frame * PREMIERE_TICKS_PER_SECOND
+            * frame_rate.denominator / frame_rate.numerator
+        )
+        end_ticks = round(
+            end_frame * PREMIERE_TICKS_PER_SECOND
+            * frame_rate.denominator / frame_rate.numerator
+        )
+        ranges.append({
+            "index": index,
+            "start_frame": start_frame,
+            "end_frame": end_frame,
+            "start_seconds": round(start_frame / float(frame_rate), 6),
+            "end_seconds": round(end_frame / float(frame_rate), 6),
+            "start_ticks": str(start_ticks),
+            "end_ticks": str(end_ticks),
+        })
+
+    kept_duration = sum(
+        end_frame - start_frame
+        for start_frame, end_frame in kept_frame_ranges
+    ) / float(frame_rate)
+
+    return {
+        "job_id": job_id,
+        "source_filename": review["source_filename"],
+        "source_path": review["source_path"],
+        "source_duration_seconds": duration_seconds,
+        "width": width,
+        "height": height,
+        "frame_rate": float(frame_rate),
+        "frame_rate_num": frame_rate.numerator,
+        "frame_rate_den": frame_rate.denominator,
+        "has_audio": has_audio,
+        "approved_count": len(review["approved_edits"]),
+        "reviewed_count": review["reviewed_count"],
+        "total_suggestions": review["total_suggestions"],
+        "pending_count": review["pending_count"],
+        "kept_duration_seconds": round(kept_duration, 3),
+        "sequence_name": "CreatorStudio AI - " + job_id[:8],
+        "kept_ranges": ranges,
         "rendered": False,
     }
 
