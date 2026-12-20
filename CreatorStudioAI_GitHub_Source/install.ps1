@@ -8,7 +8,15 @@ function Require-Command([string]$Name) {
 }
 
 Require-Command "python"
+Require-Command "node"
 Require-Command "npm"
+
+$nodeVersionText = node -p "process.versions.node"
+$nodeVersion = [version]$nodeVersionText
+$nodeSupported = (($nodeVersion.Major -eq 20 -and $nodeVersion -ge [version]"20.19.0") -or ($nodeVersion.Major -ge 22 -and $nodeVersion -ge [version]"22.12.0"))
+if (-not $nodeSupported) {
+    throw "Vite 8 requires Node 20.19+ or 22.12+. Detected: $nodeVersionText"
+}
 
 $pythonVersion = python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
 if ($LASTEXITCODE -ne 0 -or $pythonVersion -ne "3.12") {
