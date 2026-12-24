@@ -9,8 +9,9 @@ $arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$la
 $action = New-ScheduledTaskAction -Execute $powerShell -Argument $arguments -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $userId
 $principal = New-ScheduledTaskPrincipal -UserId $userId -LogonType Interactive -RunLevel Limited
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 0)
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description "Starts CreatorStudio AI local backend and frontend without opening a browser." -Force | Out-Null
+Start-ScheduledTask -TaskName $taskName
 Write-Host "Installed current-user startup task: $taskName" -ForegroundColor Green
-Write-Host "CreatorStudio AI services will start in the background at your next Windows sign-in." -ForegroundColor Cyan
+Write-Host "CreatorStudio AI services are starting in the background now and will also start at Windows sign-in." -ForegroundColor Cyan
 Write-Host "No administrator privileges or paid services are required." -ForegroundColor Gray

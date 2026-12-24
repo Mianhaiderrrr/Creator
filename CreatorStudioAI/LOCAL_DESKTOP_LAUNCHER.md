@@ -28,7 +28,7 @@ This creates **CreatorStudio AI.lnk** on the current user's Desktop. Double-clic
 To avoid opening PowerShell or starting the frontend/backend manually, run this one-time setup from the project folder:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\\install_startup_supervisor.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install_startup_supervisor.ps1
 ```
 
 It registers a current-user Windows Task Scheduler task that starts the backend and Vite frontend in the background when you sign in. It does not open a browser. When the Premiere panel opens, it checks backend readiness, automatically attempts the Premiere connection, and loads approved jobs when both sides are ready. Use **Open Full Studio** in the panel only when you want the full browser workspace.
