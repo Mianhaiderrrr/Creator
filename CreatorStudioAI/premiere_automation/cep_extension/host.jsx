@@ -274,23 +274,45 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
                 "\nPremiere created the sequence, but automatic project save failed. Use File > Save.";
         }
 
-        var verifyCount = -1;
+        var verifyVideoCount = -1;
+        var verifyAudioCount = hasAudio ? -1 : 0;
         try {
             if (sequence.videoTracks && sequence.videoTracks[0] &&
                 sequence.videoTracks[0].clips) {
-                verifyCount = sequence.videoTracks[0].clips.numItems;
+                verifyVideoCount = sequence.videoTracks[0].clips.numItems;
             }
-        } catch (verifyError) {}
+        } catch (verifyVideoError) {}
+        if (hasAudio) {
+            try {
+                if (sequence.audioTracks && sequence.audioTracks[0] &&
+                    sequence.audioTracks[0].clips) {
+                    verifyAudioCount = sequence.audioTracks[0].clips.numItems;
+                }
+            } catch (verifyAudioError) {}
+        }
 
-        if (verifyCount >= 0 && verifyCount !== ranges.length) {
+        var verificationProblems = [];
+        if (verifyVideoCount < 0) {
+            verificationProblems.push("Premiere did not expose the first video track clip count.");
+        } else if (verifyVideoCount !== ranges.length) {
+            verificationProblems.push("Expected " + ranges.length +
+                " video clips but Premiere reports " + verifyVideoCount + ".");
+        }
+        if (hasAudio && verifyAudioCount < 0) {
+            verificationProblems.push("Premiere did not expose the first audio track clip count.");
+        } else if (hasAudio && verifyAudioCount !== ranges.length) {
+            verificationProblems.push("Expected " + ranges.length +
+                " audio clips but Premiere reports " + verifyAudioCount + ".");
+        }
+        if (verificationProblems.length) {
             return "CREATED_VERIFY_WARNING\n" + $._CreatorStudioAI._safeText(sequence.name) +
                 "\n" + ranges.length +
-                "\nPremiere created the sequence, but its visible video-clip count did not match the planned segment count. Inspect the timeline before continuing.";
+                "\n" + verificationProblems.join(" ");
         }
 
         return "BUILT\n" + $._CreatorStudioAI._safeText(sequence.name) +
             "\n" + createdSubclips.length +
-            "\n" + (verifyCount >= 0 ? verifyCount : "not_available");
+            "\nvideo=" + verifyVideoCount + ";audio=" + verifyAudioCount;
     } catch (error) {
         return "ERROR\n" + $._CreatorStudioAI._safeText(error);
     }
