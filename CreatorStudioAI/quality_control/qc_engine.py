@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     rendered=json.dumps(report,indent=2)
     if a.output:
         target=Path(a.output).expanduser(); target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text(rendered+"\\n",encoding="utf-8")
+        target.write_text(rendered+"\n",encoding="utf-8")
     print(rendered); return 0
 
 if __name__ == "__main__":
