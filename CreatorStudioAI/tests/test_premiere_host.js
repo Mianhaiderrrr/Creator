@@ -27,8 +27,27 @@ function createHarness(options = {}) {
   const sequence = {
     name: "CreatorStudio Test",
     sequenceID: "sequence-123",
-    videoTracks: [{ clips: { numItems: options.videoCount ?? 2 } }],
-    audioTracks: [{ clips: { numItems: options.audioCount ?? 2 } }]
+    timebase: "8467200000",
+    videoTracks: [{
+      clips: {
+        numItems: options.videoCount ?? 2,
+        0: { start: { seconds: 0 }, end: { seconds: 1 } },
+        1: {
+          start: { seconds: options.videoGap ? 1.2 : 1 },
+          end: { seconds: 2 }
+        }
+      }
+    }],
+    audioTracks: [{
+      clips: {
+        numItems: options.audioCount ?? 2,
+        0: { start: { seconds: 0 }, end: { seconds: 1 } },
+        1: {
+          start: { seconds: options.audioGap ? 1.2 : 1 },
+          end: { seconds: 2 }
+        }
+      }
+    }]
   };
   const project = {
     path: options.autoSave ? "C:\\\\CreatorStudioAI\\\\Auto-Save\\\\test.prproj" :
@@ -76,7 +95,7 @@ function createHarness(options = {}) {
   };
 }
 
-function payload({ audio = true, ranges = "0,100;100,200", id = jobId } = {}) {
+function payload({ audio = true, ranges = "0,254016000000;254016000000,508032000000", id = jobId } = {}) {
   return [id, sourcePath, "CreatorStudio Test", audio ? "1" : "0", ranges]
     .map(encodeURIComponent)
     .join("|");
@@ -87,7 +106,7 @@ const success = successHarness.host.buildApprovedSequence(payload());
 assert.match(success, /^BUILT\n/);
 assert.match(success, /video=2;audio=2/);
 assert.equal(successHarness.subclipCalls.length, 2);
-assert.deepEqual(successHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 1]);
+assert.deepEqual(successHarness.subclipCalls[0].slice(1), ["0", "254016000000", 1, 1, 1]);
 assert.equal(successHarness.sequenceCreationCalls, 1);
 assert.equal(successHarness.saveCalls, 1);
 
@@ -106,11 +125,21 @@ const videoMismatch = createHarness({ videoCount: 1 })
 assert.match(videoMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(videoMismatch, /Expected 2 video clips/);
 
+const videoPositionMismatch = createHarness({ videoGap: true })
+  .host.buildApprovedSequence(payload());
+assert.match(videoPositionMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(videoPositionMismatch, /Video timeline verification: Clip 2 is not at its expected timeline position/);
+
+const audioPositionMismatch = createHarness({ audioGap: true })
+  .host.buildApprovedSequence(payload());
+assert.match(audioPositionMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(audioPositionMismatch, /Audio timeline verification: Clip 2 is not at its expected timeline position/);
+
 const silentHarness = createHarness({ expectedClipCount: 2 });
 const silent = silentHarness.host.buildApprovedSequence(payload({ audio: false }));
 assert.match(silent, /^BUILT\n/);
 assert.match(silent, /video=2;audio=0/);
-assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 0]);
+assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "254016000000", 1, 1, 0]);
 assert.equal(silentHarness.subclipCalls[0][4], 1, "video-only sources must retain subclip video");
 assert.equal(silentHarness.subclipCalls[0][5], 0, "video-only sources must disable subclip audio");
 
@@ -161,6 +190,6 @@ assert.match(tooManyRanges, /Invalid timeline segment count/);
 
 process.stdout.write(
   "Premiere host tests passed: sequence success, tick/audio flags, active-sequence mismatch, " +
-  "video/audio count mismatch, invalid/overlapping ranges, malformed job, save failure, " +
+  "video/audio count and timeline-position mismatch, invalid/overlapping ranges, malformed job, save failure, " +
   "subclip/sequence failure, missing source, Auto-Save guard, and segment limit.\n"
 );
