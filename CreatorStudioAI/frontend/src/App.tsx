@@ -264,7 +264,8 @@ function App() {
       limitations: [
         "This snapshot stores project settings and review decisions, not source media.",
         "It is not a complete editable Premiere Pro project.",
-        "Reopening and restoring a snapshot is not yet implemented.",
+        "Restoration rebuilds supported settings only; source media and transcription sessions must be reloaded.",
+        "Editing decisions are retained in the snapshot record for reference but are not reattached to a regenerated editing plan.",
       ],
     };
     if (saveToLibrary) {
@@ -802,6 +803,7 @@ if (renderingVideo || savingApprovedEdits) return;
       "Projects": "workspace-tools",
       "Premiere Pro": "workspace-tools",
     };
+    if (name === "Projects") void refreshStudioProjects();
     const target = document.getElementById(destinations[name] || "media-library");
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
