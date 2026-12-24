@@ -142,3 +142,138 @@ No module should be deleted, renamed, merged or declared redundant until this re
 - High-confidence technical repairs must be reversible and independently rescanned.
 - Do not install large models or GPU-only dependencies without checking target hardware, disk space, licence and fallback.
 - Do not merge existing or future pull requests without explicit approval.
+
+
+## G. Recovered original 109-module product blueprint
+
+The original blueprint has now been recovered from prior project planning records. The following is the preservation baseline. The numbered names and group assignments below are the original scope; they are not inferred from the skill directory list.
+
+**Status note:** every module below is marked **Not individually audited** until its exact implementation path, API/UI wiring, dependencies and acceptance tests have been traced. This avoids confusing a similarly named skill with a completed product feature.
+
+### Original modules 1–70
+
+| # | Original group | Module | Initial implementation status |
+|---:|---|---|---|
+| 001 | Core system | Video Import | Not individually audited |
+| 002 | Core system | Media Management | Not individually audited |
+| 003 | Core system | Metadata | Not individually audited |
+| 004 | Core system | Video Player | Not individually audited |
+| 005 | Core system | Transcription | Not individually audited |
+| 006 | Core system | Aspect Ratio | Not individually audited |
+| 007 | Core system | Premiere Export | Not individually audited |
+| 008 | Core system | Project Management | Not individually audited |
+| 009 | Reference and learning system | Reference Library | Not individually audited |
+| 010 | Reference and learning system | Reference Categories | Not individually audited |
+| 011 | Reference and learning system | Duplicate Detection | Not individually audited |
+| 012 | Reference and learning system | Reference Analyzer | Not individually audited |
+| 013 | Reference and learning system | OCR Intelligence | Not individually audited |
+| 014 | Reference and learning system | Visual Intelligence | Not individually audited |
+| 015 | Reference and learning system | Motion Graphics Analysis | Not individually audited |
+| 016 | Reference and learning system | Transition Intelligence | Not individually audited |
+| 017 | Reference and learning system | Reference Strategy Learning | Not individually audited |
+| 018 | Reference and learning system | Multi-reference Learning | Not individually audited |
+| 019 | Reference and learning system | Creator Style Profiles | Not individually audited |
+| 020 | AI Director and editing engine | AI Director | Not individually audited |
+| 021 | AI Director and editing engine | Content Understanding | Not individually audited |
+| 022 | AI Director and editing engine | Story Intelligence | Not individually audited |
+| 023 | AI Director and editing engine | Editing Planner | Not individually audited |
+| 024 | AI Director and editing engine | Smart Cutting | Not individually audited |
+| 025 | AI Director and editing engine | Professional Pacing | Not individually audited |
+| 026 | AI Director and editing engine | B-roll Intelligence | Not individually audited |
+| 027 | AI Director and editing engine | Audio Intelligence | Not individually audited |
+| 028 | AI Director and editing engine | Color Intelligence | Not individually audited |
+| 029 | AI Director and editing engine | Motion Graphics Engine | Not individually audited |
+| 030 | AI Director and editing engine | Professional Editing Styles | Not individually audited |
+| 031 | Shorts and content repurposing | Long-video Analysis | Not individually audited |
+| 032 | Shorts and content repurposing | Highlight Detection | Not individually audited |
+| 033 | Shorts and content repurposing | Hook Detection | Not individually audited |
+| 034 | Shorts and content repurposing | Context Analysis | Not individually audited |
+| 035 | Shorts and content repurposing | Smart Clipping | Not individually audited |
+| 036 | Shorts and content repurposing | Vertical Reframing | Not individually audited |
+| 037 | Shorts and content repurposing | Speaker Tracking | Not individually audited |
+| 038 | Shorts and content repurposing | Shorts Captions | Not individually audited |
+| 039 | Shorts and content repurposing | Batch Generation | Not individually audited |
+| 040 | Shorts and content repurposing | Shorts Quality Control | Not individually audited |
+| 041 | Niche intelligence | Automatic Niche Detection | Not individually audited |
+| 042 | Niche intelligence | Niche-specific Editing Strategies | Not individually audited |
+| 043 | Niche intelligence | Mixed-Niche Understanding | Not individually audited |
+| 044 | Niche intelligence | Style Mixing System | Not individually audited |
+| 045 | Prompt system | Prompt Editor | Not individually audited |
+| 046 | Prompt system | Natural-language Understanding | Not individually audited |
+| 047 | Prompt system | Prompt-to-Editing-Plan | Not individually audited |
+| 048 | Prompt system | Multi-reference Prompt Matching | Not individually audited |
+| 049 | Prompt system | Voice Instructions | Not individually audited |
+| 050 | Multilingual intelligence | Automatic Language Detection | Not individually audited |
+| 051 | Multilingual intelligence | Multilingual Understanding | Not individually audited |
+| 052 | Multilingual intelligence | Mixed-language Recognition | Not individually audited |
+| 053 | Multilingual intelligence | Translation | Not individually audited |
+| 054 | Multilingual intelligence | Bilingual Subtitles | Not individually audited |
+| 055 | Multilingual intelligence | Urdu Right-to-left Rendering | Not individually audited |
+| 056 | Multilingual intelligence | Multilingual Shorts | Not individually audited |
+| 057 | Approval and control system | Approval Manager | Not individually audited |
+| 058 | Approval and control system | Editing Plan Review | Not individually audited |
+| 059 | Approval and control system | System Validation | Not individually audited |
+| 060 | Approval and control system | Execution Permissions | Not individually audited |
+| 061 | Approval and control system | Editing History | Not individually audited |
+| 062 | Approval and control system | Revision Manager | Not individually audited |
+| 063 | Self-learning system | Knowledge Database | Not individually audited |
+| 064 | Self-learning system | Skill Discovery | Not individually audited |
+| 065 | Self-learning system | Skill Inspection | Not individually audited |
+| 066 | Self-learning system | Isolated Skill Testing | Not individually audited |
+| 067 | Self-learning system | Performance Evaluation | Not individually audited |
+| 068 | Self-learning system | User Feedback Learning | Not individually audited |
+| 069 | Self-learning system | Strategy Improvement | Not individually audited |
+| 070 | Self-learning system | Learning Dashboard | Not individually audited |
+
+### Additions 71–109
+
+| # | Addition group | Module | Initial implementation status |
+|---:|---|---|---|
+| 071 | Unified raw/reference workflow | Unified Project Workspace | Not individually audited |
+| 072 | Unified raw/reference workflow | Raw Footage Intelligence | Not individually audited |
+| 073 | Unified raw/reference workflow | Reference Footage Intelligence | Not individually audited |
+| 074 | Unified raw/reference workflow | Cross-Video Style Comparison | Not individually audited |
+| 075 | Unified raw/reference workflow | Reference-to-Footage Matching | Not individually audited |
+| 076 | Unified raw/reference workflow | Natural-language Editing Brief | Not individually audited |
+| 077 | Unified raw/reference workflow | Prompt Context Manager | Not individually audited |
+| 078 | Professional editing intelligence | Intelligent Clip Placement | Not individually audited |
+| 079 | Professional editing intelligence | Visual Storytelling Engine | Not individually audited |
+| 080 | Professional editing intelligence | Motion Graphics Placement Intelligence | Not individually audited |
+| 081 | Professional editing intelligence | Animation Style Matching | Not individually audited |
+| 082 | Professional editing intelligence | B-roll Selection and Placement | Not individually audited |
+| 083 | Professional editing intelligence | Dynamic Timeline Composition | Not individually audited |
+| 084 | Professional editing intelligence | Reference-based Editing Adaptation | Not individually audited |
+| 085 | Premiere Pro automation | Premiere Pro Automation Bridge | Not individually audited |
+| 086 | Premiere Pro automation | Premiere Project Manager | Not individually audited |
+| 087 | Premiere Pro automation | Premiere Media Import | Not individually audited |
+| 088 | Premiere Pro automation | Timeline Compiler | Not individually audited |
+| 089 | Premiere Pro automation | Timeline Execution Engine | Not individually audited |
+| 090 | Premiere Pro automation | Motion Graphics Integration | Not individually audited |
+| 091 | Premiere Pro automation | Effects and Transitions Executor | Not individually audited |
+| 092 | Premiere Pro automation | Premiere Export Controller | Not individually audited |
+| 093 | Premiere Pro automation | Premiere Automation Verification | Not individually audited |
+| 094 | Premiere Pro automation | Timeline Recovery System | Not individually audited |
+| 095 | Self-learning and free-resource discovery | GitHub Skill Researcher | Not individually audited |
+| 096 | Self-learning and free-resource discovery | Free Resource Researcher | Not individually audited |
+| 097 | Self-learning and free-resource discovery | License and Dependency Inspector | Not individually audited |
+| 098 | Self-learning and free-resource discovery | Editing Technique Extractor | Not individually audited |
+| 099 | Self-learning and free-resource discovery | Motion Graphics Skill Library | Not individually audited |
+| 100 | Self-learning and free-resource discovery | Editing Skill Integration | Not individually audited |
+| 101 | Self-learning and free-resource discovery | Skill Version Management | Not individually audited |
+| 102 | Self-learning and free-resource discovery | Continuous Editing Evaluation | Not individually audited |
+| 103 | Video quality and professional delivery | Original Quality Preservation | Not individually audited |
+| 104 | Video quality and professional delivery | Source Media Integrity | Not individually audited |
+| 105 | Video quality and professional delivery | Timeline Quality Inspection | Not individually audited |
+| 106 | Video quality and professional delivery | Audio-Video Synchronization | Not individually audited |
+| 107 | Video quality and professional delivery | Graphics and Caption Verification | Not individually audited |
+| 108 | Video quality and professional delivery | Export Quality Validation | Not individually audited |
+| 109 | Video quality and professional delivery | Final Project Verification | Not individually audited |
+
+### H. Reconciliation rules and immediate next actions
+
+- The 109 original and added modules above are the immutable product-scope baseline. New capabilities may be added as separately numbered extensions; do not replace baseline modules.
+- The 53 specialist skill directories are a separate implementation/instruction inventory. They are not a substitute for the 109 product modules.
+- The next audit pass must map each of the 109 rows to concrete repository paths, exact frontend controls, API endpoints, backend functions, workers, dependencies, tests and runtime evidence.
+- A module may map to multiple files and multiple skills. A single skill may support multiple modules. Record these as many-to-many relationships.
+- Where a module has no code, mark it **Absent**; where only a skill document exists, mark it **Instruction-only**; where code exists but integration is incomplete, mark it **Prototype** or **Integrated** as evidence supports.
+- Do not mark any module **Verified** based only on file existence, historical test output, a successful build, or a documentation claim. Require current acceptance tests and target-machine end-to-end evidence.
