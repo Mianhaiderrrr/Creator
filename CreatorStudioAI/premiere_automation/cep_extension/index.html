@@ -48,7 +48,11 @@
         <option value="">No approved jobs loaded</option>
       </select>
       <p id="planMessage" class="action-message">Connect Premiere and refresh after saving editing decisions in CreatorStudio AI.</p>
-      <button id="inspectRecoveryButton" class="secondary" disabled>Inspect Recovery</button>
+      <button id="inspectRecoveryButton" class="secondary" disabled>Run Timeline Quality Check</button>
+      <div class="quality-report-card">
+        <div class="section-label">TIMELINE QUALITY REPORT</div>
+        <pre id="timelineQualityReport" class="quality-report">Select an approved job, then run the timeline quality check.</pre>
+      </div>
       <button id="buildButton" class="primary build-button" disabled>Build Approved Timeline</button>
       <p class="safety-note">Build creates a separate sequence from approved keep-ranges. Existing sequences and original media are not removed.</p>
       <div class="section-label history-label">RECENT EXECUTION HISTORY</div>

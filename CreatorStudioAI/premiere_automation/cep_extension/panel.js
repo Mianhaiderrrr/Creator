@@ -19,6 +19,7 @@
   var importMessage = document.getElementById("importMessage");
   var planMessage = document.getElementById("planMessage");
   var historyMessage = document.getElementById("executionHistory");
+  var qualityReport = document.getElementById("timelineQualityReport");
 
   var premiereConnected = false;
   var projectIsAutoSave = false;
@@ -124,6 +125,7 @@
         ? "Select an approved job."
         : "No saved editing decisions found. Generate a plan, review every suggestion, and save the decisions in CreatorStudio AI.";
       loadExecutionHistory("");
+      if (qualityReport) qualityReport.textContent = "Select an approved job, then run the timeline quality check.";
       updateBuildState();
       return;
     }
@@ -140,6 +142,7 @@
         job.total_suggestions + " suggestions reviewed. Ready to build a new sequence.";
     }
     loadExecutionHistory(job.job_id);
+    if (qualityReport) qualityReport.textContent = "Run the timeline quality check to inspect the selected job in the active Premiere project.";
     updateBuildState();
   }
 
@@ -333,6 +336,7 @@
     updateBuildState();
     inspectRecoveryButton.textContent = "Inspecting…";
     planMessage.textContent = "Checking this job's existing Premiere sequence and generated Project panel items. No project changes will be made.";
+    if (qualityReport) qualityReport.textContent = "Inspecting sequence structure, clip count, ordering, gaps, durations, and exposed audio/video track timing…";
     fetch(API_BASE + "/premiere/jobs/" + encodeURIComponent(job.job_id) + "/manifest", {
       method: "GET", cache: "no-store", credentials: "omit"
     }).then(function (response) {
@@ -390,11 +394,30 @@
                 : disposition === "NO_PRIOR_BUILD"
                   ? "No matching sequence or generated subclips were found."
                   : "The matching sequence, generated subclip count, and exposed timeline track timing were verified. No recovery action is indicated.";
-          planMessage.textContent = "Recovery inspection: " + disposition +
+          planMessage.textContent = "Timeline quality inspection: " + disposition +
             ". Sequence: " + (sequenceExists ? sequenceName : "not found") +
             ". Generated subclips: " + foundCount + " (expected " + expectedCount + "). " +
             explanation + (names ? " Items: " + names : "") +
             (verificationDetails ? " Details: " + verificationDetails : "");
+          if (qualityReport) {
+            var reportLines = [
+              disposition === "CLEAN" ? "RESULT: PASS — structural checks completed" :
+                needsRecovery ? "RESULT: ATTENTION — manual inspection required" :
+                  disposition === "NO_PRIOR_BUILD" ? "RESULT: NOT BUILT — no matching sequence found" :
+                    "RESULT: REVIEW — " + disposition,
+              "Sequence: " + (sequenceExists ? sequenceName : "not found"),
+              "Generated project items: " + foundCount + " / " + expectedCount,
+              "Video track: " + (disposition === "CLEAN" ? "clip count, order, positions and durations verified" : "see disposition/details above"),
+              "Audio track: " + (manifest.has_audio ? (disposition === "CLEAN" ? "clip count, order, positions and durations verified" : "see disposition/details above") : "not expected for this source"),
+              "Gaps / overlaps: " + (disposition === "CLEAN" ? "none detected in checked track timing" : "not confirmed — review required"),
+              "Source file integrity: not independently hashed or verified by this check",
+              "Project save state: not independently re-verified by this read-only check",
+              "Recovery action: " + (needsRecovery ? "required; no project items were changed" : "none indicated")
+            ];
+            if (verificationDetails) reportLines.push("Details: " + verificationDetails);
+            if (names) reportLines.push("Generated items: " + names);
+            qualityReport.textContent = reportLines.join("\n");
+          }
           recordExecution(job, runId, needsRecovery ? "RECOVERY_REQUIRED" : "RECOVERY_INSPECTED", {
             sequence_name: sequenceExists ? sequenceName : "",
             created_segments: 0,
@@ -414,7 +437,8 @@
         }
       });
     }).catch(function (error) {
-      planMessage.textContent = "Recovery inspection failed: " + String(error.message || error);
+      planMessage.textContent = "Timeline quality inspection failed: " + String(error.message || error);
+      if (qualityReport) qualityReport.textContent = "RESULT: CHECK FAILED\n" + String(error.message || error);
       buildInProgress = false;
       inspectRecoveryButton.textContent = "Inspect Recovery";
       updateBuildState();
@@ -535,6 +559,7 @@
           planMessage.textContent = "Sequence created: " + parts[1] +
             ". Created " + parts[2] + " segments; track verification: " + (parts[3] || "not available") +
             ". Premiere save call returned without an error; confirm the project is saved in Premiere.";
+          if (qualityReport) qualityReport.textContent = "Build-time checks passed. Run the timeline quality check for a separate read-only inspection of the created sequence.";
           return;
         }
         if (raw && raw.indexOf("CREATED_SAVE_WARNING\n") === 0) {
