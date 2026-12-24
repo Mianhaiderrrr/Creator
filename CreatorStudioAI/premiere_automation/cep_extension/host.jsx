@@ -148,6 +148,54 @@ $._CreatorStudioAI._findProjectItem = function (bin, targetPath, depth) {
     return null;
 };
 
+/* Verifies that Premiere placed each generated clip at the expected
+   contiguous timeline position and preserved each kept-range duration. */
+$._CreatorStudioAI._verifyTrackTimeline = function (track, ranges, toleranceSeconds) {
+    if (!track || !track.clips || typeof track.clips.numItems !== "number") {
+        return { available: false, valid: false, reason: "Track clip collection is unavailable." };
+    }
+    if (track.clips.numItems !== ranges.length) {
+        return {
+            available: true,
+            valid: false,
+            reason: "Expected " + ranges.length + " clips but found " + track.clips.numItems + "."
+        };
+    }
+
+    var expectedStart = 0;
+    for (var i = 0; i < ranges.length; i++) {
+        var clip = null;
+        var actualStart = NaN;
+        var actualEnd = NaN;
+        try {
+            clip = track.clips[i];
+            actualStart = Number(clip.start.seconds);
+            actualEnd = Number(clip.end.seconds);
+        } catch (clipTimingError) {}
+        if (!isFinite(actualStart) || !isFinite(actualEnd)) {
+            return {
+                available: false,
+                valid: false,
+                reason: "Premiere did not expose timing for clip " + (i + 1) + "."
+            };
+        }
+
+        var expectedDuration =
+            (Number(ranges[i].endTicks) - Number(ranges[i].startTicks)) / 254016000000;
+        var expectedEnd = expectedStart + expectedDuration;
+        if (Math.abs(actualStart - expectedStart) > toleranceSeconds ||
+            Math.abs(actualEnd - expectedEnd) > toleranceSeconds) {
+            return {
+                available: true,
+                valid: false,
+                reason: "Clip " + (i + 1) + " is not at its expected timeline position or duration."
+            };
+        }
+        expectedStart = expectedEnd;
+    }
+    return { available: true, valid: true, durationSeconds: expectedStart };
+};
+
 /* Builds a NEW sequence from frame-aligned kept ranges in a saved,
    fully-reviewed CreatorStudio AI approval manifest.
    Payload format is URL-encoded fields joined by |:
@@ -307,6 +355,34 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
         } catch (activeSequenceError) {}
 
         var verificationProblems = [];
+        var frameToleranceSeconds = 0.05;
+        try {
+            var ticksPerFrame = Number(sequence.timebase);
+            if (isFinite(ticksPerFrame) && ticksPerFrame > 0) {
+                frameToleranceSeconds = (ticksPerFrame / 254016000000) * 0.75;
+            }
+        } catch (timebaseError) {}
+
+        var videoTimelineCheck = $._CreatorStudioAI._verifyTrackTimeline(
+            sequence.videoTracks && sequence.videoTracks[0],
+            ranges,
+            frameToleranceSeconds
+        );
+        if (!videoTimelineCheck.available || !videoTimelineCheck.valid) {
+            verificationProblems.push("Video timeline verification: " + videoTimelineCheck.reason);
+        }
+
+        if (hasAudio) {
+            var audioTimelineCheck = $._CreatorStudioAI._verifyTrackTimeline(
+                sequence.audioTracks && sequence.audioTracks[0],
+                ranges,
+                frameToleranceSeconds
+            );
+            if (!audioTimelineCheck.available || !audioTimelineCheck.valid) {
+                verificationProblems.push("Audio timeline verification: " + audioTimelineCheck.reason);
+            }
+        }
+
         if (!activeSequenceVerified) {
             verificationProblems.push("Premiere did not confirm that the new sequence is active.");
         }
