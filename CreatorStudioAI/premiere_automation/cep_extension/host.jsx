@@ -196,12 +196,26 @@ $._CreatorStudioAI._verifyTrackTimeline = function (track, ranges, toleranceSeco
     return { available: true, valid: true, durationSeconds: expectedStart };
 };
 
+/* Premiere Pro 23.x Project.sequences collection lookup for safe retries. */
+$._CreatorStudioAI._findSequenceByName = function (project, targetName) {
+    try {
+        var sequences = project.sequences;
+        var count = sequences ? Number(sequences.numSequences) : 0;
+        if (!isFinite(count) || count < 0) return null;
+        for (var i = 0; i < count; i++) {
+            var sequence = sequences[i];
+            if (sequence && $._CreatorStudioAI._safeText(sequence.name) === targetName) return sequence;
+        }
+    } catch (lookupError) {}
+    return null;
+};
+
 /* Builds a NEW sequence from frame-aligned kept ranges in a saved,
    fully-reviewed CreatorStudio AI approval manifest.
    Payload format is URL-encoded fields joined by |:
    job ID | source path | sequence name | has-audio flag | startTicks,endTicks;...
    It never modifies or removes existing timeline clips. */
-$._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
+$._CreatorStudioAI._buildApprovedSequenceInternal = function (encodedPayload) {
     var createdSubclips = [];
     try {
         if (typeof app === "undefined" || !app.project) {
@@ -231,6 +245,12 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
         }
         if (!sourcePath || !sequenceName) {
             return "ERROR\nSource path or sequence name is missing.";
+        }
+
+        var existingSequence = $._CreatorStudioAI._findSequenceByName(project, sequenceName);
+        if (existingSequence) {
+            return "EXISTING_SEQUENCE\n" + $._CreatorStudioAI._safeText(existingSequence.name) +
+                "\nA sequence with this job's deterministic name already exists. No duplicate was created.";
         }
 
         var sourceFile = new File(sourcePath);
@@ -294,7 +314,13 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
                 hasAudio ? 1 : 0
             );
             if (!subclip) {
-                return "ERROR\nPremiere could not create approved source segment " + (s + 1) + ". No new sequence was created.";
+                if (createdSubclips.length) {
+                    return "FAILED_PARTIAL\n" + createdSubclips.length +
+                        "\nPremiere stopped at source segment " + (s + 1) +
+                        ". Generated subclips may remain in the Project panel. They were not deleted; inspect the CSAI_" +
+                        jobId.substring(0, 8) + "_segment_ items before retrying.";
+                }
+                return "ERROR\nPremiere could not create approved source segment " + (s + 1) + ". No generated subclips were confirmed.";
             }
             createdSubclips.push(subclip);
         }
@@ -305,7 +331,9 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
             project.rootItem
         );
         if (!sequence) {
-            return "ERROR\nPremiere could not create a sequence from the approved source segments. The original sequence and source remain unchanged.";
+            return "FAILED_PARTIAL\n" + createdSubclips.length +
+                "\nPremiere created the approved subclips but did not return a sequence. They may remain in the Project panel; original sequences and source media were not changed. Inspect the CSAI_" +
+                jobId.substring(0, 8) + "_segment_ items before retrying.";
         }
 
         try {
@@ -409,5 +437,19 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
             "\nvideo=" + verifyVideoCount + ";audio=" + verifyAudioCount;
     } catch (error) {
         return "ERROR\n" + $._CreatorStudioAI._safeText(error);
+    }
+};
+
+/* Prevent overlapping/re-entrant timeline build requests in the host runtime. */
+$._CreatorStudioAI._timelineBuildInProgress = false;
+$._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
+    if ($._CreatorStudioAI._timelineBuildInProgress) {
+        return "BUILD_BUSY\\nA timeline build is already running in Premiere.";
+    }
+    $._CreatorStudioAI._timelineBuildInProgress = true;
+    try {
+        return $._CreatorStudioAI._buildApprovedSequenceInternal(encodedPayload);
+    } finally {
+        $._CreatorStudioAI._timelineBuildInProgress = false;
     }
 };
