@@ -49,9 +49,15 @@ function createHarness(options = {}) {
       }
     }]
   };
+  const sequenceCollection = { numSequences: options.preExistingSequence ? 1 : 0 };
+  if (options.preExistingSequence) sequenceCollection[0] = {
+    name: "CreatorStudio Test - CSAI-" + jobId.substring(0, 8),
+    sequenceID: "sequence-existing"
+  };
   const project = {
     path: options.autoSave ? "C:\\\\CreatorStudioAI\\\\Auto-Save\\\\test.prproj" :
       "C:\\\\CreatorStudioAI\\\\projects\\\\test.prproj",
+    sequences: sequenceCollection,
     rootItem,
     activeSequence: null,
     importFiles: () => true,
@@ -62,6 +68,8 @@ function createHarness(options = {}) {
       if (options.expectedClipCount !== undefined) {
         assert.equal(clips.length, options.expectedClipCount);
       }
+      sequenceCollection[sequenceCollection.numSequences] = sequence;
+      sequenceCollection.numSequences += 1;
       return sequence;
     },
     openSequence: () => {
@@ -188,8 +196,29 @@ const tooManyRanges = createHarness().host.buildApprovedSequence(
 assert.match(tooManyRanges, /^ERROR\n/);
 assert.match(tooManyRanges, /Invalid timeline segment count/);
 
+const existingHarness = createHarness({ preExistingSequence: true });
+const existingResult = existingHarness.host.buildApprovedSequence(payload());
+assert.match(existingResult, /^EXISTING_SEQUENCE\\n/);
+assert.equal(existingHarness.subclipCalls.length, 0);
+assert.equal(existingHarness.sequenceCreationCalls, 0);
+
+const retryHarness = createHarness({ expectedClipCount: 2 });
+assert.match(retryHarness.host.buildApprovedSequence(payload()), /^BUILT\\n/);
+assert.match(retryHarness.host.buildApprovedSequence(payload()), /^EXISTING_SEQUENCE\\n/);
+assert.equal(retryHarness.sequenceCreationCalls, 1);
+
+const partialSubclipHarness = createHarness({ subclipFailsAt: 2 });
+const partialSubclip = partialSubclipHarness.host.buildApprovedSequence(payload());
+assert.match(partialSubclip, /^FAILED_PARTIAL\\n1\\n/);
+assert.equal(partialSubclipHarness.sequenceCreationCalls, 0);
+
+const partialSequenceHarness = createHarness({ sequenceFails: true });
+const partialSequence = partialSequenceHarness.host.buildApprovedSequence(payload());
+assert.match(partialSequence, /^FAILED_PARTIAL\\n2\\n/);
+assert.equal(partialSequenceHarness.saveCalls, 0);
+
 process.stdout.write(
   "Premiere host tests passed: sequence success, tick/audio flags, active-sequence mismatch, " +
-  "video/audio count and timeline-position mismatch, invalid/overlapping ranges, malformed job, save failure, " +
+  "video/audio count and timeline-position mismatch, idempotent retry, partial failure recovery, invalid/overlapping ranges, malformed job, save failure, " +
   "subclip/sequence failure, missing source, Auto-Save guard, and segment limit.\n"
 );
