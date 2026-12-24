@@ -234,7 +234,7 @@
     var fields = raw.substring(3).split(/\r?\n/);
     projectIsAutoSave = fields[4] === "1";
     premiereConnected = true;
-    if (diagnosticExportButton) diagnosticExportButton.disabled = projectIsAutoSave;
+    if (diagnosticExportButton) diagnosticExportButton.disabled = projectIsAutoSave || !fields[1];
     if (diagnosticStatusButton) diagnosticStatusButton.disabled = false;
 
     dot.className = "dot ok";
