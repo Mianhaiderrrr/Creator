@@ -20,6 +20,11 @@ import {
   type ReferenceVideo,
   getLocalDiagnostics,
   type LocalDiagnostics,
+  listStudioProjects,
+  saveStudioProject,
+  getStudioProject,
+  deleteStudioProject,
+  type StudioProjectSummary,
 } from "./api";
 
 
@@ -67,6 +72,7 @@ const tools = [
   ["◉", "Color Studio", "Correction and grading"],
   ["⇧", "Export", "Render final videos"],
   ["▤", "Reference Library", "Manage and analyze editing references"],
+  ["▣", "Projects", "Open and manage saved projects"],
 ];
 
 function formatDuration(seconds: number) {
@@ -168,6 +174,9 @@ function App() {
   const [localDiagnostics, setLocalDiagnostics] = useState<LocalDiagnostics | null>(null);
   const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
   const [diagnosticsError, setDiagnosticsError] = useState("");
+  const [studioProjects, setStudioProjects] = useState<StudioProjectSummary[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(false);
+  const [projectsError, setProjectsError] = useState("");
   const [premiereSequenceFormat, setPremiereSequenceFormat] =
   useState<"source" | "vertical" | "landscape" | "square">("source");
 
@@ -211,7 +220,7 @@ function App() {
     setStatus("Editing preferences saved successfully");
   }
 
-  function saveProjectSnapshot() {
+  async function saveProjectSnapshot(saveToLibrary = false) {
     const snapshot = {
       format: "creatorstudio-project-snapshot",
       schema_version: 1,
@@ -258,6 +267,16 @@ function App() {
         "Reopening and restoring a snapshot is not yet implemented.",
       ],
     };
+    if (saveToLibrary) {
+      try {
+        await saveStudioProject(project.trim() || "Untitled Project", snapshot);
+        await refreshStudioProjects();
+        setStatus("Project saved to the local project library.");
+      } catch (error) {
+        setStatus(error instanceof Error ? `Project library save failed: ${error.message}` : "Project library save failed.");
+        return;
+      }
+    }
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
       type: "application/json",
     });
@@ -273,7 +292,39 @@ function App() {
     anchor.click();
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Project snapshot downloaded. Source media remains in your media folder.");
+    if (!saveToLibrary) setStatus("Project snapshot downloaded. Source media remains in your media folder.");
+  }
+
+  async function refreshStudioProjects() {
+    setProjectsLoading(true);
+    setProjectsError("");
+    try {
+      setStudioProjects(await listStudioProjects());
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not load saved projects.");
+    } finally {
+      setProjectsLoading(false);
+    }
+  }
+
+  async function openStudioProject(projectId: string) {
+    try {
+      const record = await getStudioProject(projectId);
+      const file = new File([JSON.stringify(record.snapshot)], `${record.name}.creatorstudio.json`, { type: "application/json" });
+      await restoreProjectSnapshot(file);
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not open project.");
+    }
+  }
+
+  async function removeStudioProject(projectId: string) {
+    try {
+      await deleteStudioProject(projectId);
+      await refreshStudioProjects();
+      setStatus("Saved project entry deleted. Source media was not deleted.");
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not delete project.");
+    }
   }
 
   async function restoreProjectSnapshot(file: File) {
@@ -748,6 +799,7 @@ if (renderingVideo || savingApprovedEdits) return;
       "Color Studio": "workspace-tools",
       "Export": "review-export",
       "Reference Library": "workspace-tools",
+      "Projects": "workspace-tools",
       "Premiere Pro": "workspace-tools",
     };
     const target = document.getElementById(destinations[name] || "media-library");
@@ -814,10 +866,17 @@ if (renderingVideo || savingApprovedEdits) return;
           <span className="online"><i /> LOCAL MODE</span>
           <button
             className="save-btn"
-            onClick={saveProjectSnapshot}
+            onClick={() => void saveProjectSnapshot()}
             title="Download project settings and AI Director configuration"
           >
-            Save Project Snapshot
+            Export Snapshot
+          </button>
+          <button
+            className="save-btn"
+            onClick={() => void saveProjectSnapshot(true)}
+            title="Save this project to the local project library"
+          >
+            Save Project
           </button>
           <label className="save-btn" style={{ cursor: "pointer" }} title="Restore project settings from a CreatorStudio snapshot">
             Restore Settings
@@ -2361,7 +2420,32 @@ if (renderingVideo || savingApprovedEdits) return;
     <span className="panel-menu">•••</span>
   </div>
 
-  {active === "Premiere Pro" ? (
+  {active === "Projects" ? (
+    <div className="property-content">
+      <div className="property-icon">▣</div>
+      <strong>Local Project Library</strong>
+      <p>Save and reopen CreatorStudio project settings on this computer. Source videos and full Premiere projects are not copied into these project records.</p>
+      <button type="button" onClick={() => void refreshStudioProjects()} disabled={projectsLoading}>
+        {projectsLoading ? "Refreshing..." : "Refresh Projects"}
+      </button>
+      {projectsError && <p role="alert">{projectsError}</p>}
+      {studioProjects.length === 0 && !projectsLoading && <p>No saved projects loaded. Select Refresh Projects to check the local library.</p>}
+      <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
+        {studioProjects.map(item => (
+          <div key={item.project_id} style={{ padding: 12, border: "1px solid #49415f", borderRadius: 8 }}>
+            <strong>{item.name}</strong>
+            <p style={{ margin: "6px 0" }}>Source: {item.source_name || "Not selected"}</p>
+            <small>{item.saved_at ? new Date(item.saved_at).toLocaleString() : "Saved time unavailable"}</small>
+            <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+              <button type="button" onClick={() => void openStudioProject(item.project_id)}>Open</button>
+              <button type="button" onClick={() => void removeStudioProject(item.project_id)}>Delete Entry</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <small>Opening restores supported settings. Re-import footage and regenerate transcription/editing plans. Deleting an entry never deletes source media.</small>
+    </div>
+  ) : active === "Premiere Pro" ? (
     <div className="property-content">
       <div className="property-icon">◉</div>
       <strong>Premiere Pro connection diagnostics</strong>
