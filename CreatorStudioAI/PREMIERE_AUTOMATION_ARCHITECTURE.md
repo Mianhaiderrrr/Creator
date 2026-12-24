@@ -57,3 +57,10 @@ Detect the installed Premiere executable and version, determine whether it is ru
 - Verify every timeline operation before proceeding.
 - Log operation ID, plan hash, source media identity, Premiere version, and result.
 - Stop safely if Premiere loses focus, a dialog blocks automation, or observed timeline state differs from expectation.
+
+## Implemented milestones — December 2026
+
+- The Premiere Pro 23.x CEP adapter can inspect the active project, import media, list saved jobs, validate that every suggestion has an explicit decision, and build a separate approved timeline from the persisted approval ledger. This is an editable timeline milestone; it is not a finished export.
+- The frontend creates a Premiere XML interchange handoff. The handoff must be imported into Premiere, or the user can use the CEP panel to build the native sequence. The frontend does not claim to remotely control Premiere through the XML export action.
+- A first Windows one-click launcher is available in `start_creatorstudio.ps1`, with `install_desktop_shortcut.ps1` creating a Desktop shortcut. Python and Node dependencies still require one-time setup; a packaged native desktop installer and coordinated shutdown are future work.
+- The local frontend origin `http://127.0.0.1:5173` is explicitly allowed by the loopback-only backend CORS configuration, alongside localhost and CEP's file origin.
