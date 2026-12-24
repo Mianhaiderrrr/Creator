@@ -387,6 +387,7 @@
           planMessage.textContent = "Save a normal working copy with File > Save As before inspecting recovery.";
         } else {
           planMessage.textContent = "Recovery inspection could not complete: " + String(raw || "No response from Premiere.");
+        }
         } finally {
           buildInProgress = false;
           inspectRecoveryButton.textContent = "Inspect Recovery";
