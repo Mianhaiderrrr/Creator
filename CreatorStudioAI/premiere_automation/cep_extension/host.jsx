@@ -700,11 +700,14 @@ $._CreatorStudioAI.startDiagnosticExport = function () {
         state.message = "Preparing Media Encoder.";
         state.updatedAt = (new Date()).toUTCString();
 
-        app.encoder.bind("onEncoderJobQueued", $._CreatorStudioAI._onDiagnosticQueued);
-        app.encoder.bind("onEncoderJobProgress", $._CreatorStudioAI._onDiagnosticProgress);
-        app.encoder.bind("onEncoderJobComplete", $._CreatorStudioAI._onDiagnosticComplete);
-        app.encoder.bind("onEncoderJobError", $._CreatorStudioAI._onDiagnosticError);
-        app.encoder.bind("onEncoderJobCanceled", $._CreatorStudioAI._onDiagnosticCancelled);
+        if (!$._CreatorStudioAI._diagnosticEventsBound) {
+            app.encoder.bind("onEncoderJobQueued", $._CreatorStudioAI._onDiagnosticQueued);
+            app.encoder.bind("onEncoderJobProgress", $._CreatorStudioAI._onDiagnosticProgress);
+            app.encoder.bind("onEncoderJobComplete", $._CreatorStudioAI._onDiagnosticComplete);
+            app.encoder.bind("onEncoderJobError", $._CreatorStudioAI._onDiagnosticError);
+            app.encoder.bind("onEncoderJobCanceled", $._CreatorStudioAI._onDiagnosticCancelled);
+            $._CreatorStudioAI._diagnosticEventsBound = true;
+        }
         var launchResult = app.encoder.launchEncoder();
         if (launchResult !== 0 && launchResult !== undefined) {
             state.state = "FAILED";
