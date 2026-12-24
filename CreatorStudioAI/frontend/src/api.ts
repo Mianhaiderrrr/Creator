@@ -116,6 +116,24 @@ export type EditingSuggestion = {
     | "needs_review"
     | "verified";
   visual_verification_reason?: string;
+  visual_context?: {
+    status: "context_only" | "unavailable";
+    matching_window_seconds: number;
+    frames: {
+      candidate_id?: number | string;
+      frame_label?: string;
+      timestamp_seconds: number;
+      distance_from_edit_seconds: number;
+      caption?: string;
+      primary_category?: string;
+      scene_tags?: string[];
+      classification_confidence?: string;
+      review_status?: string;
+      visually_verified?: boolean;
+    }[];
+    visually_verified: boolean;
+    note: string;
+  };
 };
 
 export type EditingPlan = {
@@ -135,7 +153,8 @@ export type EditingPlan = {
   }[];
   prompt_analysis?: {
     status: string;
-    detected_intents: { intent: string; matched_terms: string[] }[];
+    detected_intents: { intent: string; matched_terms: string[]; implementation_status: string }[];
+    not_supported_yet: string[];
     execution_status: string;
     recognized_count: number;
     note: string;
