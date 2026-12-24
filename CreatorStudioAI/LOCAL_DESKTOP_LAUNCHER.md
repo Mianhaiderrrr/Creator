@@ -23,6 +23,24 @@ This creates **CreatorStudio AI.lnk** on the current user's Desktop. Double-clic
 
 `http://127.0.0.1:5173`
 
+## Automatic startup for the Premiere panel
+
+To avoid opening PowerShell or starting the frontend/backend manually, run this one-time setup from the project folder:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\install_startup_supervisor.ps1
+```
+
+It registers a current-user Windows Task Scheduler task that starts the backend and Vite frontend in the background when you sign in. It does not open a browser. When the Premiere panel opens, it checks backend readiness, automatically attempts the Premiere connection, and loads approved jobs when both sides are ready. Use **Open Full Studio** in the panel only when you want the full browser workspace.
+
+Remove the automatic startup task with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\\uninstall_startup_supervisor.ps1
+```
+
+This is sign-in startup, not a CEP panel launching operating-system processes. If you stop the services after sign-in, the panel reports that the backend is unavailable; sign out/in or use the existing desktop launcher to recover. The one-time setup must be run by the Windows user who uses Premiere.
+
 ## Startup behavior
 
 - Reuses a backend only when the root endpoint identifies CreatorStudio AI.

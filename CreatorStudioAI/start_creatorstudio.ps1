@@ -1,5 +1,7 @@
 $ErrorActionPreference = "Stop"
 
+param([switch]$NoBrowser)
+
 $root = $PSScriptRoot
 $python = Join-Path $root ".venv\Scripts\python.exe"
 $frontend = Join-Path $root "frontend"
@@ -90,4 +92,6 @@ if (-not $frontendReady) {
     throw "Frontend did not become ready. Check the logs folder."
 }
 
-Start-Process $frontendUrl
+if (-not $NoBrowser) {
+    Start-Process $frontendUrl
+}

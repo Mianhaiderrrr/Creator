@@ -2,6 +2,9 @@
   "use strict";
 
   var API_BASE = "http://127.0.0.1:8000";
+  var backendReady = false;
+  var backendStatus = document.getElementById("backendStatus");
+  var openStudioButton = document.getElementById("openStudioButton");
   var connectButton = document.getElementById("connectButton");
   var importButton = document.getElementById("importButton");
   var refreshJobsButton = document.getElementById("refreshJobsButton");
@@ -100,6 +103,7 @@
   function updateBuildState() {
     var job = selectedJob();
     buildButton.disabled = !(
+      backendReady &&
       premiereConnected &&
       !projectIsAutoSave &&
       !buildInProgress &&
@@ -108,7 +112,7 @@
     );
     if (inspectRecoveryButton) {
       inspectRecoveryButton.disabled = !(
-        premiereConnected && !projectIsAutoSave && !buildInProgress && job && job.pending_count === 0
+        backendReady && premiereConnected && !projectIsAutoSave && !buildInProgress && job && job.pending_count === 0
       );
     }
   }
@@ -237,8 +241,8 @@
       importButton.disabled = true;
     } else {
       safetyNote.textContent = "Working project verified. Media can be imported, and only fully reviewed, saved AI decisions can be used to create a separate sequence.";
-      importButton.disabled = false;
-      refreshApprovedJobs();
+      importButton.disabled = !backendReady;
+      if (backendReady) refreshApprovedJobs();
     }
     updateBuildState();
   }
@@ -286,7 +290,7 @@
     var script = "(typeof $._CreatorStudioAI !== 'undefined' && typeof $._CreatorStudioAI.importMedia === 'function') ? $._CreatorStudioAI.importMedia() : 'IMPORT_SCRIPT_NOT_LOADED'";
     window.CreatorStudioCEP.evalScript(script, function (raw) {
       importButton.textContent = "Import Media to Project";
-      importButton.disabled = projectIsAutoSave || !premiereConnected;
+      importButton.disabled = projectIsAutoSave || !premiereConnected || !backendReady;
 
       if (raw === "CANCELLED") {
         importMessage.textContent = "Import cancelled. No media was added.";
@@ -589,12 +593,56 @@
     });
   }
 
+
+  function checkBackend(attempt) {
+    attempt = attempt || 0;
+    if (backendStatus) backendStatus.textContent = attempt === 0 ? "Local services: checking…" : "Local services: starting…";
+    fetch(API_BASE + "/", { method: "GET", cache: "no-store", credentials: "omit" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Backend returned " + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || data.app !== "Creator Studio AI") throw new Error("Unexpected local service response");
+        backendReady = true;
+        if (backendStatus) backendStatus.textContent = "Local backend: ready";
+        if (premiereConnected) {
+          importButton.disabled = projectIsAutoSave;
+          refreshApprovedJobs();
+        }
+        updateBuildState();
+      })
+      .catch(function () {
+        backendReady = false;
+        if (backendStatus) backendStatus.textContent = "Local backend: waiting for startup";
+        importButton.disabled = true;
+        updateBuildState();
+        if (attempt < 11) {
+          window.setTimeout(function () { checkBackend(attempt + 1); }, Math.min(5000, 1000 + attempt * 350));
+        } else if (backendStatus) {
+          backendStatus.textContent = "Local backend unavailable — run the one-time Windows startup setup";
+        }
+      });
+  }
+
+  function openFullStudio() {
+    var cep = window.cep;
+    if (cep && cep.util && typeof cep.util.openURLInDefaultBrowser === "function") {
+      cep.util.openURLInDefaultBrowser("http://127.0.0.1:5173");
+    } else {
+      if (backendStatus) backendStatus.textContent = "Open Full Studio is unavailable in this CEP runtime.";
+    }
+  }
+
   approvedJobSelect.addEventListener("change", renderSelectedJob);
   connectButton.addEventListener("click", connect);
   importButton.addEventListener("click", importMedia);
   refreshJobsButton.addEventListener("click", refreshApprovedJobs);
   buildButton.addEventListener("click", buildApprovedTimeline);
   if (inspectRecoveryButton) inspectRecoveryButton.addEventListener("click", inspectPremiereRecovery);
+  if (openStudioButton) openStudioButton.addEventListener("click", openFullStudio);
 
   updateBuildState();
+  checkBackend(0);
+  window.setTimeout(connect, 350);
 }());
