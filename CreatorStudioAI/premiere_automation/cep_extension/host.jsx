@@ -230,6 +230,51 @@ $._CreatorStudioAI._findGeneratedSubclips = function (bin, namePrefix, depth, fo
     return found;
 };
 
+/* Read-only recovery inspection for a selected, fully reviewed job.
+   This function never creates, moves, renames, or deletes Premiere project items. */
+$._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
+    try {
+        if (typeof app === "undefined" || !app.project) {
+            return "ERROR\\nNo active Premiere project is open.";
+        }
+        var project = app.project;
+        var projectPath = "";
+        try { projectPath = $._CreatorStudioAI._safeText(project.path); } catch (pathError) {}
+        if (!projectPath || projectPath.toLowerCase().indexOf("auto-save") !== -1) {
+            return "SAVE_COPY_FIRST";
+        }
+        var parts = String(encodedPayload || "").split("|");
+        if (parts.length !== 3) return "ERROR\\nInvalid recovery inspection payload.";
+        var jobId = decodeURIComponent(parts[0]);
+        var sequenceName = decodeURIComponent(parts[1]);
+        var expectedCount = Number(parts[2]);
+        if (!/^[0-9a-fA-F-]{36}$/.test(jobId) || !sequenceName ||
+            !isFinite(expectedCount) || expectedCount < 1 || expectedCount > 500 ||
+            Math.floor(expectedCount) !== expectedCount) {
+            return "ERROR\\nInvalid job, sequence name, or expected segment count.";
+        }
+        var sequence = $._CreatorStudioAI._findSequenceByName(project, sequenceName);
+        var prefix = "CSAI_" + jobId.substring(0, 8) + "_segment_";
+        var generated = $._CreatorStudioAI._findGeneratedSubclips(project.rootItem, prefix, 0, []);
+        var sequenceExists = sequence ? 1 : 0;
+        var disposition = "CLEAN";
+        if (sequenceExists && generated.length !== expectedCount) {
+            disposition = "SEQUENCE_ITEM_COUNT_MISMATCH";
+        } else if (!sequenceExists && generated.length > 0) {
+            disposition = "ORPHANED_SUBCLIPS";
+        } else if (!sequenceExists) {
+            disposition = "NO_PRIOR_BUILD";
+        }
+        var names = generated.slice(0, 20).join(", ");
+        return "RECOVERY_REPORT\\n" + disposition + "\\n" + sequenceExists +
+            "\\n" + generated.length + "\\n" + expectedCount + "\\n" +
+            $._CreatorStudioAI._safeText(sequence ? sequence.name : "") +
+            "\\n" + names;
+    } catch (error) {
+        return "ERROR\\n" + $._CreatorStudioAI._safeText(error);
+    }
+};
+
 /* Builds a NEW sequence from frame-aligned kept ranges in a saved,
    fully-reviewed CreatorStudio AI approval manifest.
    Payload format is URL-encoded fields joined by |:
