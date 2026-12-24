@@ -139,7 +139,7 @@ assert.equal(successHarness.saveCalls, 1);
 const numericTypeHarness = createHarness({ numericProjectItemType: true, expectedClipCount: 2 });
 assert.match(
   numericTypeHarness.host.buildApprovedSequence(payload()),
-  /^BUILT\\n/,
+  /^BUILT\n/,
   "project item lookup must work when Premiere exposes ProjectItem.type as a number"
 );
 
