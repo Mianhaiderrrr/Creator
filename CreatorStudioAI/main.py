@@ -4,7 +4,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from typing import Literal
+from typing import Literal, Any
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import os
@@ -153,6 +153,11 @@ def get_or_restore_job(job_id):
 
     except (OSError, json.JSONDecodeError, TypeError, ValueError):
         return None
+
+
+class StudioProjectSaveRequest(BaseModel):
+    name: str
+    snapshot: dict[str, Any]
 
 
 class TranscriptionRequest(BaseModel):
@@ -1881,6 +1886,105 @@ def get_transcript(job_id: str):
             status_code=500,
             detail="Could not read transcript files"
         )
+
+
+STUDIO_PROJECTS_DIR = os.path.join(PROJECTS_DIR, "studio_projects")
+os.makedirs(STUDIO_PROJECTS_DIR, exist_ok=True)
+studio_projects_lock = threading.Lock()
+
+
+def _studio_project_path(project_id: str) -> str:
+    try:
+        normalized = str(uuid.UUID(project_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid project ID")
+    if normalized != project_id:
+        raise HTTPException(status_code=400, detail="Invalid project ID")
+    return os.path.join(STUDIO_PROJECTS_DIR, f"{normalized}.json")
+
+
+@app.get("/projects")
+def list_studio_projects():
+    projects = []
+    with studio_projects_lock:
+        for filename in os.listdir(STUDIO_PROJECTS_DIR):
+            if not filename.endswith(".json"):
+                continue
+            project_id = filename[:-5]
+            try:
+                path = _studio_project_path(project_id)
+                with open(path, "r", encoding="utf-8") as handle:
+                    record = json.load(handle)
+                snapshot = record.get("snapshot", {})
+                projects.append({
+                    "project_id": project_id,
+                    "name": record.get("name", "Untitled Project"),
+                    "saved_at": record.get("saved_at"),
+                    "source_name": (snapshot.get("source_video") or {}).get("original_name"),
+                })
+            except (OSError, json.JSONDecodeError, HTTPException, AttributeError):
+                continue
+    projects.sort(key=lambda item: item.get("saved_at") or "", reverse=True)
+    return {"projects": projects}
+
+
+@app.post("/projects")
+def save_studio_project(request: StudioProjectSaveRequest):
+    name = request.name.strip()
+    if not name or len(name) > 120:
+        raise HTTPException(status_code=422, detail="Project name must be 1–120 characters")
+    snapshot = request.snapshot
+    if snapshot.get("format") != "creatorstudio-project-snapshot" or snapshot.get("schema_version") != 1:
+        raise HTTPException(status_code=422, detail="Unsupported CreatorStudio project snapshot")
+    project_id = str(uuid.uuid4())
+    record = {
+        "project_id": project_id,
+        "name": name,
+        "saved_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "snapshot": snapshot,
+    }
+    path = _studio_project_path(project_id)
+    temporary_path = path + ".tmp"
+    try:
+        with studio_projects_lock:
+            with open(temporary_path, "w", encoding="utf-8") as handle:
+                json.dump(record, handle, ensure_ascii=False, indent=2)
+            os.replace(temporary_path, path)
+    except OSError as error:
+        try:
+            if os.path.exists(temporary_path):
+                os.remove(temporary_path)
+        except OSError:
+            pass
+        raise HTTPException(status_code=500, detail=f"Could not save project: {error}")
+    return {"project_id": project_id, "name": name, "saved_at": record["saved_at"]}
+
+
+@app.get("/projects/{project_id}")
+def get_studio_project(project_id: str):
+    path = _studio_project_path(project_id)
+    try:
+        with studio_projects_lock:
+            with open(path, "r", encoding="utf-8") as handle:
+                record = json.load(handle)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Project not found")
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Saved project could not be read")
+    return record
+
+
+@app.delete("/projects/{project_id}")
+def delete_studio_project(project_id: str):
+    path = _studio_project_path(project_id)
+    try:
+        with studio_projects_lock:
+            os.remove(path)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Project not found")
+    except OSError as error:
+        raise HTTPException(status_code=500, detail=f"Could not delete project: {error}")
+    return {"deleted": True, "project_id": project_id}
 
 
 @app.get("/health")
