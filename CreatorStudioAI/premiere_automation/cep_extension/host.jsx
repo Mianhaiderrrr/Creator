@@ -294,10 +294,15 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
         var activeSequenceVerified = false;
         try {
             var activeSequence = project.activeSequence;
+            var activeSequenceId = activeSequence
+                ? $._CreatorStudioAI._safeText(activeSequence.sequenceID)
+                : "";
+            var createdSequenceId = $._CreatorStudioAI._safeText(sequence.sequenceID);
             activeSequenceVerified = !!(
                 activeSequence &&
-                $._CreatorStudioAI._safeText(activeSequence.sequenceID) ===
-                    $._CreatorStudioAI._safeText(sequence.sequenceID)
+                activeSequenceId &&
+                createdSequenceId &&
+                activeSequenceId === createdSequenceId
             );
         } catch (activeSequenceError) {}
 
