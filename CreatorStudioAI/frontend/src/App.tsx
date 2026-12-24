@@ -533,11 +533,23 @@ if (renderingVideo || savingApprovedEdits) return;
   setPremiereExportMessage("");
 
   try {
+    if (!editingPlan || !allSuggestionsReviewed) {
+      throw new Error("Review every suggestion as approved, rejected, or modified before creating the Premiere handoff.");
+    }
+
+    // The XML endpoint consumes the persisted approval ledger.
+    // Save the current UI decisions first so the export cannot use stale approvals.
+    await saveApprovedEdits(
+      transcriptionJobId,
+      approvedSuggestions,
+      buildEditingDecisions()
+    );
+
     const result = await exportPremiereXML(
-  transcriptionJobId,
-  premiereSequenceFormat,
-  premiereScaleMode
-);
+      transcriptionJobId,
+      premiereSequenceFormat,
+      premiereScaleMode
+    );
 
     setPremiereExportMessage(
       `XML created successfully: ${result.clip_count} clips, ${result.duration_seconds}s`
@@ -598,6 +610,17 @@ if (renderingVideo || savingApprovedEdits) return;
   const analyzedReferenceCount = references.filter(
     reference => reference.analysis_status === "completed"
   ).length;
+
+  const reviewedSuggestionCount = editingPlan
+    ? editingPlan.suggestions.filter(suggestion =>
+        approvedSuggestions.includes(suggestion.id) ||
+        rejectedSuggestions.includes(suggestion.id) ||
+        modifiedSuggestions.includes(suggestion.id)
+      ).length
+    : 0;
+  const allSuggestionsReviewed = Boolean(
+    editingPlan && reviewedSuggestionCount === editingPlan.suggestions.length
+  );
 
   const outputLabels: Record<OutputFormat, string> = {
     source: "Original",
@@ -1746,7 +1769,7 @@ if (renderingVideo || savingApprovedEdits) return;
 
     <button
   onClick={handlePremiereExport}
-  disabled={exportingPremiere || approvedSuggestions.length === 0}
+  disabled={exportingPremiere || !allSuggestionsReviewed || !transcriptionJobId}
   style={{
     padding: "10px 16px",
     borderRadius: 8,
@@ -1757,9 +1780,17 @@ if (renderingVideo || savingApprovedEdits) return;
     marginLeft: 10,
   }}
 >
-  {exportingPremiere ? "Creating XML..." : "Export to Premiere Pro"}
+  {exportingPremiere ? "Creating XML..." : "Create Premiere XML"}
 </button>
 
+    <p style={{ color: "#aaa5bd", fontSize: 11, marginTop: 9 }}>
+      Creates an XML interchange file from saved decisions. Import it into Premiere Pro, or use the CreatorStudio AI CEP panel to build an approved native timeline. This button does not remotely control Premiere.
+    </p>
+    {editingPlan && !allSuggestionsReviewed && (
+      <p style={{ color: "#e7c69f", fontSize: 11 }}>
+        Review progress: {reviewedSuggestionCount}/{editingPlan.suggestions.length}. Every suggestion needs an explicit decision before handoff.
+      </p>
+    )}
     {premiereExportMessage && (
   <p style={{ color: "#a995ed", fontSize: 13 }}>
     {premiereExportMessage}
@@ -2312,6 +2343,9 @@ if (renderingVideo || savingApprovedEdits) return;
               </div>
             </div>
 
+            <p style={{ color: "#aaa5bd", fontSize: 11, margin: "0 0 10px" }}>
+              Workspace preview only. Native clip placement and timeline execution happen in Premiere Pro after all suggestions are reviewed and saved.
+            </p>
             <div className="ruler">
               <span>00:00</span>
               <span>00:10</span>
