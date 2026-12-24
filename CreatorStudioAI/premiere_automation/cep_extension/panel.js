@@ -343,9 +343,19 @@
           typeof manifest.sequence_name !== "string" || !manifest.sequence_name) {
         throw new Error("The approved manifest is incomplete or belongs to another job.");
       }
+      var inspectionSequenceName = manifest.sequence_name + " - CSAI-" + job.job_id.substring(0, 8);
+      var inspectionRanges = manifest.kept_ranges.map(function (range) {
+        if (!range || !/^\\d+$/.test(String(range.start_ticks)) ||
+            !/^\\d+$/.test(String(range.end_ticks))) {
+          throw new Error("The approved manifest contains invalid Premiere tick ranges.");
+        }
+        return String(range.start_ticks) + "," + String(range.end_ticks);
+      }).join(";");
       var payload = [
         encodeURIComponent(job.job_id),
-        encodeURIComponent(manifest.sequence_name),
+        encodeURIComponent(inspectionSequenceName),
+        manifest.has_audio ? "1" : "0",
+        encodeURIComponent(inspectionRanges),
         String(manifest.kept_ranges.length)
       ].join("|");
       var script = "$._CreatorStudioAI.inspectRecovery(" + JSON.stringify(payload) + ")";
@@ -363,19 +373,24 @@
           var expectedCount = parseInt(parts[4], 10) || 0;
           var sequenceName = parts[5] || "";
           var names = parts[6] || "";
+          var verificationDetails = parts[7] || "";
           var needsRecovery = disposition === "ORPHANED_SUBCLIPS" ||
-            disposition === "SEQUENCE_ITEM_COUNT_MISMATCH";
+            disposition === "SEQUENCE_ITEM_COUNT_MISMATCH" ||
+            disposition === "SEQUENCE_TIMELINE_MISMATCH";
           var explanation = disposition === "ORPHANED_SUBCLIPS"
             ? "Generated subclips exist but the expected sequence was not found. Inspect the listed Project panel items manually; nothing was changed."
             : disposition === "SEQUENCE_ITEM_COUNT_MISMATCH"
               ? "A matching sequence exists, but generated subclip count differs from the manifest. Inspect manually; nothing was changed."
-              : disposition === "NO_PRIOR_BUILD"
-                ? "No matching sequence or generated subclips were found."
-                : "The matching sequence and generated subclip count were found. No recovery action is indicated.";
+              : disposition === "SEQUENCE_TIMELINE_MISMATCH"
+                ? "The sequence exists, but its video/audio track layout or timing does not match the approved manifest. Inspect it manually; nothing was changed."
+                : disposition === "NO_PRIOR_BUILD"
+                  ? "No matching sequence or generated subclips were found."
+                  : "The matching sequence, generated subclip count, and exposed timeline track timing were verified. No recovery action is indicated.";
           planMessage.textContent = "Recovery inspection: " + disposition +
             ". Sequence: " + (sequenceExists ? sequenceName : "not found") +
             ". Generated subclips: " + foundCount + " (expected " + expectedCount + "). " +
-            explanation + (names ? " Items: " + names : "");
+            explanation + (names ? " Items: " + names : "") +
+            (verificationDetails ? " Details: " + verificationDetails : "");
           recordExecution(job, runId, needsRecovery ? "RECOVERY_REQUIRED" : "RECOVERY_INSPECTED", {
             sequence_name: sequenceExists ? sequenceName : "",
             created_segments: 0,
