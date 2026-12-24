@@ -244,32 +244,70 @@ $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
             return "SAVE_COPY_FIRST";
         }
         var parts = String(encodedPayload || "").split("|");
-        if (parts.length !== 3) return "ERROR\nInvalid recovery inspection payload.";
+        if (parts.length !== 5) return "ERROR\nInvalid recovery inspection payload.";
         var jobId = decodeURIComponent(parts[0]);
         var sequenceName = decodeURIComponent(parts[1]);
-        var expectedCount = Number(parts[2]);
+        var hasAudio = parts[2] === "1";
+        var rangeText = decodeURIComponent(parts[3]);
+        var expectedCount = Number(parts[4]);
         if (!/^[0-9a-fA-F-]{36}$/.test(jobId) || !sequenceName ||
             !isFinite(expectedCount) || expectedCount < 1 || expectedCount > 500 ||
             Math.floor(expectedCount) !== expectedCount) {
             return "ERROR\nInvalid job, sequence name, or expected segment count.";
+        }
+        var rangeParts = rangeText.split(";");
+        if (rangeParts.length !== expectedCount) return "ERROR\nRecovery ranges do not match the expected segment count.";
+        var ranges = [];
+        var previousEnd = null;
+        for (var r = 0; r < rangeParts.length; r++) {
+            var pair = rangeParts[r].split(",");
+            if (pair.length !== 2 || !/^\\d+$/.test(pair[0]) || !/^\\d+$/.test(pair[1]) ||
+                Number(pair[1]) <= Number(pair[0]) ||
+                (previousEnd !== null && Number(pair[0]) < previousEnd)) {
+                return "ERROR\nRecovery manifest contains invalid or overlapping source ranges.";
+            }
+            ranges.push({ startTicks: pair[0], endTicks: pair[1] });
+            previousEnd = Number(pair[1]);
         }
         var sequence = $._CreatorStudioAI._findSequenceByName(project, sequenceName);
         var prefix = "CSAI_" + jobId.substring(0, 8) + "_segment_";
         var generated = $._CreatorStudioAI._findGeneratedSubclips(project.rootItem, prefix, 0, []);
         var sequenceExists = sequence ? 1 : 0;
         var disposition = "CLEAN";
+        var videoCheck = { available: false, valid: false, reason: "Video track verification unavailable." };
+        var audioCheck = { available: true, valid: true, reason: "" };
+        if (sequence) {
+            videoCheck = $._CreatorStudioAI._verifyTrackTimeline(
+                sequence.videoTracks && sequence.videoTracks[0], ranges, 0.05
+            );
+            if (hasAudio) {
+                audioCheck = $._CreatorStudioAI._verifyTrackTimeline(
+                    sequence.audioTracks && sequence.audioTracks[0], ranges, 0.05
+                );
+            }
+        }
         if (sequenceExists && generated.length !== expectedCount) {
             disposition = "SEQUENCE_ITEM_COUNT_MISMATCH";
+        } else if (sequenceExists && (!videoCheck.available || !videoCheck.valid ||
+            !audioCheck.available || !audioCheck.valid)) {
+            disposition = "SEQUENCE_TIMELINE_MISMATCH";
         } else if (!sequenceExists && generated.length > 0) {
             disposition = "ORPHANED_SUBCLIPS";
         } else if (!sequenceExists) {
             disposition = "NO_PRIOR_BUILD";
         }
+        var details = [];
+        if (sequenceExists && (!videoCheck.available || !videoCheck.valid)) {
+            details.push("Video: " + videoCheck.reason);
+        }
+        if (sequenceExists && hasAudio && (!audioCheck.available || !audioCheck.valid)) {
+            details.push("Audio: " + audioCheck.reason);
+        }
         var names = generated.slice(0, 20).join(", ");
         return "RECOVERY_REPORT\n" + disposition + "\n" + sequenceExists +
             "\n" + generated.length + "\n" + expectedCount + "\n" +
             $._CreatorStudioAI._safeText(sequence ? sequence.name : "") +
-            "\n" + names;
+            "\n" + names + "\n" + details.join(" | ");
     } catch (error) {
         return "ERROR\n" + $._CreatorStudioAI._safeText(error);
     }
