@@ -426,3 +426,55 @@ export async function getLocalDiagnostics(): Promise<LocalDiagnostics> {
   }
   return response.json();
 }
+
+
+export type StudioProjectSummary = {
+  project_id: string;
+  name: string;
+  saved_at: string | null;
+  source_name: string | null;
+};
+
+export async function listStudioProjects(): Promise<StudioProjectSummary[]> {
+  const response = await fetch(`${API_URL}/projects`);
+  if (!response.ok) throw new Error(`Could not load projects: ${response.status}`);
+  const result = await response.json();
+  return result.projects;
+}
+
+export async function saveStudioProject(
+  name: string,
+  snapshot: Record<string, unknown>
+): Promise<{ project_id: string; name: string; saved_at: string }> {
+  const response = await fetch(`${API_URL}/projects`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, snapshot }),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not save project");
+  }
+  return response.json();
+}
+
+export async function getStudioProject(
+  projectId: string
+): Promise<{ project_id: string; name: string; saved_at: string; snapshot: Record<string, unknown> }> {
+  const response = await fetch(`${API_URL}/projects/${encodeURIComponent(projectId)}`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not open project");
+  }
+  return response.json();
+}
+
+export async function deleteStudioProject(projectId: string): Promise<void> {
+  const response = await fetch(`${API_URL}/projects/${encodeURIComponent(projectId)}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not delete project");
+  }
+}
