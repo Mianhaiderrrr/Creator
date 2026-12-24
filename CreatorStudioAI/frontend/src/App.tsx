@@ -1184,20 +1184,29 @@ if (renderingVideo || savingApprovedEdits) return;
                       {editingPlan.prompt_analysis.detected_intents.length > 0 ? (
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
                           {editingPlan.prompt_analysis.detected_intents.map(item => (
-                            <span key={item.intent} style={{
-                              padding: "5px 8px",
+                            <span key={item.intent} title={item.matched_terms.join(", ")} style={{
+                              display: "inline-flex",
+                              flexDirection: "column",
+                              gap: 3,
+                              padding: "6px 8px",
                               borderRadius: 5,
-                              background: "#30294a",
-                              color: "#d8cdfd",
+                              background: item.implementation_status === "not_supported_yet" ? "#3a3028" : "#30294a",
+                              color: item.implementation_status === "not_supported_yet" ? "#e7c69f" : "#d8cdfd",
                               fontSize: 11,
                             }}>
-                              {item.intent.replaceAll("_", " ")}
+                              <strong>{item.intent.replaceAll("_", " ")}</strong>
+                              <small>{item.implementation_status.replaceAll("_", " ")}</small>
                             </span>
                           ))}
                         </div>
                       ) : (
                         <p style={{ color: "#e7c69f", fontSize: 11 }}>
                           The prompt is saved, but no topic tag was identified.
+                        </p>
+                      )}
+                      {editingPlan.prompt_analysis.not_supported_yet.length > 0 && (
+                        <p style={{ color: "#e7c69f", fontSize: 11, margin: "8px 0 0" }}>
+                          Not available yet: {editingPlan.prompt_analysis.not_supported_yet.map(value => value.replaceAll("_", " ")).join(", ")}.
                         </p>
                       )}
                       <p style={{ color: "#e7c69f", fontSize: 11, margin: "10px 0 0" }}>
@@ -1448,6 +1457,55 @@ if (renderingVideo || savingApprovedEdits) return;
               "No automated visual inspection has been performed yet."}
           </p>
         </div>
+
+        {suggestion.visual_context && (
+          <div style={{
+            marginTop: 10,
+            padding: 10,
+            background: "#211e32",
+            border: "1px solid #514574",
+            borderRadius: 6,
+          }}>
+            <strong style={{ color: "#b9a8f5", fontSize: 11 }}>
+              NEARBY VISUAL CONTEXT
+            </strong>
+            <p style={{ color: "#aaa5bd", fontSize: 10, margin: "5px 0" }}>
+              {suggestion.visual_context.note}
+            </p>
+            {suggestion.visual_context.frames.length > 0 ? (
+              suggestion.visual_context.frames.slice(0, 4).map((frame, index) => (
+                <div key={`${frame.candidate_id ?? "frame"}-${frame.timestamp_seconds}-${index}`} style={{
+                  marginTop: 7,
+                  paddingTop: 7,
+                  borderTop: "1px solid #514574",
+                }}>
+                  <strong style={{ color: "#d8cdfd", fontSize: 10 }}>
+                    {frame.timestamp_seconds.toFixed(2)}s
+                    {frame.primary_category && frame.primary_category !== "unknown"
+                      ? ` · ${frame.primary_category}` : ""}
+                  </strong>
+                  {frame.caption && (
+                    <p style={{ color: "#d1cce0", fontSize: 11, margin: "3px 0" }}>
+                      {frame.caption}
+                    </p>
+                  )}
+                  {Array.isArray(frame.scene_tags) && frame.scene_tags.length > 0 && (
+                    <p style={{ color: "#aaa5bd", fontSize: 10, margin: 0 }}>
+                      Tags: {frame.scene_tags.join(", ")}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <p style={{ color: "#aaa5bd", fontSize: 11, margin: "5px 0 0" }}>
+                No nearby visual observations were available.
+              </p>
+            )}
+            <p style={{ color: "#e7c69f", fontSize: 10, margin: "8px 0 0" }}>
+              Context only — not visual verification and not proof that the cut is safe.
+            </p>
+          </div>
+        )}
 
         {Array.isArray(suggestion.validation_warnings) &&
           suggestion.validation_warnings.length > 0 && (
