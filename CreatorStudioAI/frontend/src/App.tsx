@@ -560,6 +560,22 @@ if (renderingVideo || savingApprovedEdits) return;
     setStatus(`Output format selected: ${labels[format]}`);
   }
 
+  function navigateTo(name: string) {
+    setActive(name);
+    const destinations: Record<string, string> = {
+      "Media": "media-library",
+      "AI Director": "ai-director",
+      "Motion Graphics": "workspace-tools",
+      "Audio Studio": "workspace-tools",
+      "Subtitles": "workspace-tools",
+      "Color Studio": "workspace-tools",
+      "Export": "review-export",
+      "Reference Library": "workspace-tools",
+    };
+    const target = document.getElementById(destinations[name] || "media-library");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const detectedFormat = getVideoFormat(
     selectedVideo?.width ?? null,
     selectedVideo?.height ?? null
@@ -601,7 +617,7 @@ if (renderingVideo || savingApprovedEdits) return;
           </button>
           <button
             className="export-btn"
-            onClick={() => setActive("Export")}
+            onClick={() => navigateTo("Export")}
           >
             Export Video →
           </button>
@@ -617,7 +633,7 @@ if (renderingVideo || savingApprovedEdits) return;
               key={name}
               title={description}
               className={active === name ? "nav-item selected" : "nav-item"}
-              onClick={() => setActive(name)}
+              onClick={() => navigateTo(name)}
             >
               <span className="nav-icon">{icon}</span>
               {name}
@@ -672,7 +688,7 @@ if (renderingVideo || savingApprovedEdits) return;
           </div>
 
           <div className="work-grid">
-            <section className="panel monitor">
+            <section id="media-preview" className="panel monitor">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">01 / MONITOR</span>
@@ -926,7 +942,7 @@ if (renderingVideo || savingApprovedEdits) return;
               </div>
             </section>
 
-            <section className="panel director">
+            <section id="ai-director" className="panel director">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">02 / INTELLIGENCE</span>
@@ -1887,7 +1903,7 @@ if (renderingVideo || savingApprovedEdits) return;
           </div>
 
           <div className="lower-grid">
-            <section className="panel media">
+            <section id="media-library" className="panel media">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">03 / ASSETS</span>
@@ -1980,7 +1996,7 @@ if (renderingVideo || savingApprovedEdits) return;
             </section>
 
 
-<section className="panel properties">
+<section id="workspace-tools" className="panel properties">
   <div className="panel-header">
     <div>
       <span className="eyebrow">04 / WORKSPACE</span>
@@ -2119,7 +2135,7 @@ if (renderingVideo || savingApprovedEdits) return;
 </section>
           </div>
 
-          <section className="panel timeline">
+          <section id="review-export" className="panel timeline">
             <div className="panel-header">
               <div>
                 <span className="eyebrow">05 / SEQUENCER</span>
