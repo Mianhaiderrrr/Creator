@@ -11,10 +11,17 @@ const jobId = "12345678-1234-4234-8234-123456789abc";
 const sourcePath = "C:\\\\CreatorStudioAI\\\\media\\\\sample.mp4";
 
 function createHarness(options = {}) {
+  const subclipCalls = [];
+  let sequenceCreationCalls = 0;
+  let saveCalls = 0;
   const projectItem = {
     type: "CLIP",
     getMediaPath: () => sourcePath,
-    createSubClip: (name) => ({ name })
+    createSubClip: (...args) => {
+      subclipCalls.push(args);
+      if (options.subclipFailsAt === subclipCalls.length) return null;
+      return { name: args[0] };
+    }
   };
   const rootItem = { children: { numItems: 1, 0: projectItem } };
   const sequence = {
@@ -24,22 +31,32 @@ function createHarness(options = {}) {
     audioTracks: [{ clips: { numItems: options.audioCount ?? 2 } }]
   };
   const project = {
-    path: "C:\\\\CreatorStudioAI\\\\projects\\\\test.prproj",
+    path: options.autoSave ? "C:\\\\CreatorStudioAI\\\\Auto-Save\\\\test.prproj" :
+      "C:\\\\CreatorStudioAI\\\\projects\\\\test.prproj",
     rootItem,
     activeSequence: null,
     importFiles: () => true,
-    createNewSequenceFromClips: () => sequence,
+    createNewSequenceFromClips: (name, clips) => {
+      sequenceCreationCalls += 1;
+      assert.equal(name, "CreatorStudio Test");
+      if (options.sequenceFails) return null;
+      if (options.expectedClipCount !== undefined) {
+        assert.equal(clips.length, options.expectedClipCount);
+      }
+      return sequence;
+    },
     openSequence: () => {
       if (!options.activeSequenceMismatch) project.activeSequence = sequence;
     },
     save: () => {
+      saveCalls += 1;
       if (options.saveFails) throw new Error("save failed");
     }
   };
   class MockFile {
     constructor(filePath) {
       this.fsName = filePath;
-      this.exists = true;
+      this.exists = !options.sourceMissing;
       this.name = path.basename(filePath);
     }
   }
@@ -51,37 +68,97 @@ function createHarness(options = {}) {
     encodeURIComponent
   };
   vm.runInNewContext(hostSource, context, { filename: "host.jsx" });
-  return context.$._CreatorStudioAI;
+  return {
+    host: context.$._CreatorStudioAI,
+    subclipCalls,
+    get sequenceCreationCalls() { return sequenceCreationCalls; },
+    get saveCalls() { return saveCalls; }
+  };
 }
 
-function payload({ audio = true, ranges = "0,100;100,200" } = {}) {
-  return [jobId, sourcePath, "CreatorStudio Test", audio ? "1" : "0", ranges]
+function payload({ audio = true, ranges = "0,100;100,200", id = jobId } = {}) {
+  return [id, sourcePath, "CreatorStudio Test", audio ? "1" : "0", ranges]
     .map(encodeURIComponent)
     .join("|");
 }
 
-const success = createHarness().buildApprovedSequence(payload());
-assert.match(success, /^BUILT\n/);
+const successHarness = createHarness({ expectedClipCount: 2 });
+const success = successHarness.host.buildApprovedSequence(payload());
+assert.match(success, /^BUILT\\n/);
 assert.match(success, /video=2;audio=2/);
+assert.equal(successHarness.subclipCalls.length, 2);
+assert.deepEqual(successHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 1]);
+assert.equal(successHarness.sequenceCreationCalls, 1);
+assert.equal(successHarness.saveCalls, 1);
 
 const activeMismatch = createHarness({ activeSequenceMismatch: true })
-  .buildApprovedSequence(payload());
-assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\n/);
+  .host.buildApprovedSequence(payload());
+assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\\n/);
 assert.match(activeMismatch, /new sequence is active/);
 
 const audioMismatch = createHarness({ audioCount: 1 })
-  .buildApprovedSequence(payload());
-assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\n/);
+  .host.buildApprovedSequence(payload());
+assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\\n/);
 assert.match(audioMismatch, /Expected 2 audio clips/);
 
-const invalidRange = createHarness().buildApprovedSequence(
+const videoMismatch = createHarness({ videoCount: 1 })
+  .host.buildApprovedSequence(payload());
+assert.match(videoMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(videoMismatch, /Expected 2 video clips/);
+
+const silentHarness = createHarness({ expectedClipCount: 2 });
+const silent = silentHarness.host.buildApprovedSequence(payload({ audio: false }));
+assert.match(silent, /^BUILT\\n/);
+assert.match(silent, /video=2;audio=0/);
+assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 0]);
+
+const invalidRange = createHarness().host.buildApprovedSequence(
   payload({ ranges: "100,100" })
 );
-assert.match(invalidRange, /^ERROR\n/);
+assert.match(invalidRange, /^ERROR\\n/);
 assert.match(invalidRange, /zero or negative duration/);
 
-const saveFailure = createHarness({ saveFails: true })
-  .buildApprovedSequence(payload());
-assert.match(saveFailure, /^CREATED_SAVE_WARNING\n/);
+const overlappingRanges = createHarness().host.buildApprovedSequence(
+  payload({ ranges: "0,150;100,200" })
+);
+assert.match(overlappingRanges, /^ERROR\\n/);
+assert.match(overlappingRanges, /overlap or are not in chronological order/);
 
-process.stdout.write("Premiere host tests passed: success, active-sequence mismatch, audio mismatch, invalid range, save failure.\n");
+const malformedJob = createHarness().host.buildApprovedSequence(
+  payload({ id: "not-a-uuid" })
+);
+assert.match(malformedJob, /^ERROR\\n/);
+assert.match(malformedJob, /Invalid transcription job ID/);
+
+const saveFailure = createHarness({ saveFails: true }).host.buildApprovedSequence(payload());
+assert.match(saveFailure, /^CREATED_SAVE_WARNING\\n/);
+
+const subclipFailureHarness = createHarness({ subclipFailsAt: 2 });
+const subclipFailure = subclipFailureHarness.host.buildApprovedSequence(payload());
+assert.match(subclipFailure, /^ERROR\\n/);
+assert.equal(subclipFailureHarness.sequenceCreationCalls, 0);
+
+const sequenceFailureHarness = createHarness({ sequenceFails: true });
+const sequenceFailure = sequenceFailureHarness.host.buildApprovedSequence(payload());
+assert.match(sequenceFailure, /^ERROR\\n/);
+assert.equal(sequenceFailureHarness.saveCalls, 0);
+
+const missingSource = createHarness({ sourceMissing: true })
+  .host.buildApprovedSequence(payload());
+assert.match(missingSource, /^ERROR\\n/);
+assert.match(missingSource, /source-media file does not exist/);
+
+const autosave = createHarness({ autoSave: true }).host.buildApprovedSequence(payload());
+assert.equal(autosave, "SAVE_COPY_FIRST");
+
+const tooManyRanges = createHarness().host.buildApprovedSequence(
+  payload({ ranges: Array.from({ length: 501 }, (_, i) => (i * 2) + "," + ((i * 2) + 1)).join(";") })
+);
+assert.match(tooManyRanges, /^ERROR\\n/);
+assert.match(tooManyRanges, /Invalid timeline segment count/);
+
+process.stdout.write(
+  "Premiere host tests passed: sequence success, tick/audio flags, active-sequence mismatch, " +
+  "video/audio count mismatch, invalid/overlapping ranges, malformed job, save failure, " +
+  "subclip/sequence failure, missing source, Auto-Save guard, and segment limit.\\n"
+);
