@@ -1894,9 +1894,9 @@ def local_diagnostics():
     ffmpeg_path = shutil.which("ffmpeg")
     ffprobe_path = shutil.which("ffprobe")
     premiere_candidates = [
-        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2023", "Adobe Premiere Pro.exe"),
-        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2024", "Adobe Premiere Pro.exe"),
-        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2025", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2023", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2024", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2025", "Adobe Premiere Pro.exe"),
     ]
     premiere_path = next((candidate for candidate in premiere_candidates if os.path.isfile(candidate)), None)
     appdata = os.environ.get("APPDATA")
