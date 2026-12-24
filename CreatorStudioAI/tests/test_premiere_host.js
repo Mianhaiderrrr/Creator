@@ -14,16 +14,22 @@ function createHarness(options = {}) {
   const subclipCalls = [];
   let sequenceCreationCalls = 0;
   let saveCalls = 0;
+  const rootChildren = [];
+  const rootItem = { children: rootChildren };
+  Object.defineProperty(rootItem.children, "numItems", { get: () => rootChildren.length });
   const projectItem = {
     type: "CLIP",
+    name: "sample.mp4",
     getMediaPath: () => sourcePath,
     createSubClip: (...args) => {
       subclipCalls.push(args);
       if (options.subclipFailsAt === subclipCalls.length) return null;
-      return { name: args[0] };
+      const subclip = { name: args[0] };
+      rootChildren.push(subclip);
+      return subclip;
     }
   };
-  const rootItem = { children: { numItems: 1, 0: projectItem } };
+  rootChildren.push(projectItem);
   const sequence = {
     name: "CreatorStudio Test",
     sequenceID: "sequence-123",
@@ -211,11 +217,15 @@ const partialSubclipHarness = createHarness({ subclipFailsAt: 2 });
 const partialSubclip = partialSubclipHarness.host.buildApprovedSequence(payload());
 assert.match(partialSubclip, /^FAILED_PARTIAL\n1\n/);
 assert.equal(partialSubclipHarness.sequenceCreationCalls, 0);
+assert.match(partialSubclipHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\\n1\\n/);
+assert.equal(partialSubclipHarness.subclipCalls.length, 2, "retry must not create duplicate orphaned subclips");
 
 const partialSequenceHarness = createHarness({ sequenceFails: true });
 const partialSequence = partialSequenceHarness.host.buildApprovedSequence(payload());
 assert.match(partialSequence, /^FAILED_PARTIAL\n2\n/);
 assert.equal(partialSequenceHarness.saveCalls, 0);
+assert.match(partialSequenceHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\\n2\\n/);
+assert.equal(partialSequenceHarness.subclipCalls.length, 2, "retry must not duplicate subclips after sequence creation failure");
 
 process.stdout.write(
   "Premiere host tests passed: sequence success, tick/audio flags, active-sequence mismatch, " +
