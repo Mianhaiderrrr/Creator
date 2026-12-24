@@ -1,6 +1,6 @@
 """Read-only frame-by-frame analysis for a rendered Premiere diagnostic copy."""
 from __future__ import annotations
-import argparse, hashlib, json, shutil, subprocess, sys
+import argparse, hashlib, json, shutil, subprocess, sys, threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -138,6 +138,13 @@ def inspect_render(input_path: str | Path, *, ffmpeg: str = "ffmpeg",
                "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     assert process.stdout is not None
+    timed_out = threading.Event()
+    def stop_after_timeout() -> None:
+        timed_out.set()
+        process.kill()
+    timer = threading.Timer(timeout_seconds, stop_after_timeout)
+    timer.daemon = True
+    timer.start()
     frame_size = width * height
     def decoded_frames() -> Iterator[bytes]:
         while True:
@@ -152,13 +159,17 @@ def inspect_render(input_path: str | Path, *, ffmpeg: str = "ffmpeg",
                                      fps=fps, max_frames=max_frames)
         process.stdout.close()
         stderr = process.stderr.read().decode("utf-8", errors="replace") if process.stderr else ""
-        return_code = process.wait(timeout=timeout_seconds)
+        return_code = process.wait()
+        if timed_out.is_set():
+            raise FrameInspectionError(f"FFmpeg decode timed out after {timeout_seconds} seconds.")
         if return_code:
             raise FrameInspectionError(stderr[-3000:] or "FFmpeg decode failed.")
     except Exception:
         process.kill()
         process.wait()
         raise
+    finally:
+        timer.cancel()
     report.update({"schema_version": 1,
                    "engine": "CreatorStudio AI Sequence Composite Frame Inspector",
                    "generated_at": datetime.now(timezone.utc).isoformat(),
