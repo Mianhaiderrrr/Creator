@@ -112,27 +112,27 @@ assert.equal(successHarness.saveCalls, 1);
 
 const activeMismatch = createHarness({ activeSequenceMismatch: true })
   .host.buildApprovedSequence(payload());
-assert.ok(activeMismatch.startsWith("CREATED_VERIFY_WARNING\\n"));
+assert.ok(activeMismatch.startsWith("CREATED_VERIFY_WARNING\n"));
 assert.match(activeMismatch, /new sequence is active/);
 
 const audioMismatch = createHarness({ audioCount: 1 })
   .host.buildApprovedSequence(payload());
-assert.ok(audioMismatch.startsWith("CREATED_VERIFY_WARNING\\n"));
+assert.ok(audioMismatch.startsWith("CREATED_VERIFY_WARNING\n"));
 assert.match(audioMismatch, /Expected 2 audio clips/);
 
 const videoMismatch = createHarness({ videoCount: 1 })
   .host.buildApprovedSequence(payload());
-assert.ok(videoMismatch.startsWith("CREATED_VERIFY_WARNING\\n"));
+assert.ok(videoMismatch.startsWith("CREATED_VERIFY_WARNING\n"));
 assert.match(videoMismatch, /Expected 2 video clips/);
 
 const videoPositionMismatch = createHarness({ videoGap: true })
   .host.buildApprovedSequence(payload());
-assert.ok(videoPositionMismatch.startsWith("CREATED_VERIFY_WARNING\\n"));
+assert.ok(videoPositionMismatch.startsWith("CREATED_VERIFY_WARNING\n"));
 assert.match(videoPositionMismatch, /Video timeline verification: Clip 2 is not at its expected timeline position/);
 
 const audioPositionMismatch = createHarness({ audioGap: true })
   .host.buildApprovedSequence(payload());
-assert.ok(audioPositionMismatch.startsWith("CREATED_VERIFY_WARNING\\n"));
+assert.ok(audioPositionMismatch.startsWith("CREATED_VERIFY_WARNING\n"));
 assert.match(audioPositionMismatch, /Audio timeline verification: Clip 2 is not at its expected timeline position/);
 
 const silentHarness = createHarness({ expectedClipCount: 2 });
