@@ -273,6 +273,7 @@ function App() {
         await saveStudioProject(project.trim() || "Untitled Project", snapshot);
         await refreshStudioProjects();
         setStatus("Project saved to the local project library.");
+        return;
       } catch (error) {
         setStatus(error instanceof Error ? `Project library save failed: ${error.message}` : "Project library save failed.");
         return;
@@ -319,6 +320,7 @@ function App() {
   }
 
   async function removeStudioProject(projectId: string) {
+    if (!window.confirm("Delete this saved project entry? Source video files will not be deleted.")) return;
     try {
       await deleteStudioProject(projectId);
       await refreshStudioProjects();
