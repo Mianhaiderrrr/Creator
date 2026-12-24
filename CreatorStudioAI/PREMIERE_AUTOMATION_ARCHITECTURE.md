@@ -21,9 +21,9 @@ CreatorStudio AI is an approval-first AI editing director. It analyzes media, pr
 7. Editing planner: timeline decisions with source timecodes, rationale, confidence, evidence.
 8. Approval ledger: approve/reject/modify; immutable approval snapshot and plan hash.
 9. Timeline compiler: convert approved source-time decisions into deterministic timeline operations.
-10. Premiere automation bridge: scripting adapter where supported, Windows UI automation fallback, capability detection, operation queue, verification and recovery.
-11. Premiere project executor: open/create project, import media, create sequence, place/trim clips, save project, export.
-12. Quality control and delivery: verify timeline, sync, output metadata, decode, and project existence.
+10. Premiere automation bridge: CEP/ExtendScript adapter for supported Premiere versions, with capability checks and explicit diagnostics.
+11. Premiere project executor: import source media, create a separate sequence from approved ranges, open the sequence, save the project.
+12. Quality control and delivery: verify timeline structure, audio/video presence, synchronization, output metadata, decode, and project existence.
 
 ## Required state machine
 
@@ -31,36 +31,33 @@ IMPORT -> ANALYZE -> PLAN_READY -> AWAITING_APPROVAL -> APPROVED -> EXECUTING_IN
 
 No execution is allowed from PLAN_READY or AWAITING_APPROVAL. Failures must retain diagnostics and a safe resume point.
 
-## First implementation milestone
+## Implemented Premiere 23.x milestone
 
-Detect the installed Premiere executable and version, determine whether it is running, and inspect available Python automation dependencies. Do not automate keyboard shortcuts or timeline changes until the actual installed Premiere version and Windows environment are known.
+The current CEP 11 adapter targets Premiere Pro 23.x and provides:
+- A harmless ExtendScript runtime ping and active-project status inspection.
+- A native media picker that imports media into the Project panel without placing it on a timeline.
+- A loopback backend connection that lists completed jobs with persisted review decisions.
+- A server-generated manifest that requires every suggestion to have an explicit decision, validates source/workspace paths and timestamps, snaps ranges to source frames, and converts them to Premiere ticks.
+- A user confirmation before the CEP adapter creates a new sequence from kept source subclips.
+- Opening and saving the newly created sequence, with warnings when save or visible clip-count verification cannot be confirmed.
 
-## Existing source to preserve
-- FastAPI backend in main.py.
-- Existing editing-plan and approval endpoints.
-- Existing Premiere XML export as an interchange/fallback path.
-- Existing cut.py safeguards, protected ranges, and reviewed pause exceptions.
-- Existing React frontend and API.
-- Existing media, projects, models, and reference data.
+This is a native editable-sequence milestone, not a finished export and not proof of every Premiere operation on every workstation. The CEP host reports whether sequence clip-count verification was available. A real live Premiere test is still required after installing/updating the panel on the target PC.
 
-## Known integration gaps
-- Existing Premiere export generates an XML interchange file; it does not itself control Premiere.
-- Existing render endpoint uses FFmpeg; it is not Premiere timeline execution.
-- Frontend AI Director preferences are not all represented in the current API request.
-- The Premiere automation bridge and its verification/recovery layer are not yet implemented.
-- The installed Premiere version and scripting capabilities must be discovered on the target PC before choosing the primary adapter.
+## Known limitations and next verification work
+- The current bridge builds a new sequence from approved kept ranges; it does not yet place B-roll, titles, motion graphics, transitions, music, or advanced effects.
+- Timeline verification is currently limited to the visible video-track clip count when Premiere exposes it. Audio-track structure, exact source in/out points, sequence settings, sync, and final export quality need stronger verification.
+- A partial failure while creating source subclips may leave unused subclips in the Project bin; inspect the Project panel if the host reports a build error.
+- The bridge does not yet maintain a durable operation journal, plan hash, idempotent retry token, or automated recovery checkpoint.
+- The existing Premiere XML export remains an interchange/fallback path. The frontend XML handoff itself does not remotely control Premiere.
+- The current CEP manifest targets Premiere 23.x / CEP 11. Newer Premiere versions require an explicit compatibility test before expanding the supported host range.
+- The local one-click launcher starts the backend and frontend, but dependencies require one-time setup; it is not yet a packaged native desktop installer.
 
 ## Reliability invariants
 - Never execute unapproved edits.
 - Never overwrite source files or existing Premiere projects.
 - Use a new project/output path for automation tests.
-- Verify every timeline operation before proceeding.
-- Log operation ID, plan hash, source media identity, Premiere version, and result.
+- Validate every source range before invoking Premiere.
+- Verify every timeline operation before proceeding; report unavailable verification honestly.
+- Log operation ID, plan hash, source media identity, Premiere version, and result as the execution journal is implemented.
 - Stop safely if Premiere loses focus, a dialog blocks automation, or observed timeline state differs from expectation.
-
-## Implemented milestones — December 2026
-
-- The Premiere Pro 23.x CEP adapter can inspect the active project, import media, list saved jobs, validate that every suggestion has an explicit decision, and build a separate approved timeline from the persisted approval ledger. This is an editable timeline milestone; it is not a finished export.
-- The frontend creates a Premiere XML interchange handoff. The handoff must be imported into Premiere, or the user can use the CEP panel to build the native sequence. The frontend does not claim to remotely control Premiere through the XML export action.
-- A first Windows one-click launcher is available in `start_creatorstudio.ps1`, with `install_desktop_shortcut.ps1` creating a Desktop shortcut. Python and Node dependencies still require one-time setup; a packaged native desktop installer and coordinated shutdown are future work.
-- The local frontend origin `http://127.0.0.1:5173` is explicitly allowed by the loopback-only backend CORS configuration, alongside localhost and CEP's file origin.
+- A created sequence must be inspected in Premiere before final export.
