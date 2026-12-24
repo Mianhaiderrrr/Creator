@@ -200,16 +200,16 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
         var previousEndTicks = null;
         for (var r = 0; r < rangeParts.length; r++) {
             var pair = rangeParts[r].split(",");
-            if (pair.length !== 2 || !/^\\d+$/.test(pair[0]) || !/^\\d+$/.test(pair[1])) {
-                return "ERROR\\nInvalid frame-aligned source range.";
+            if (pair.length !== 2 || !/^\d+$/.test(pair[0]) || !/^\d+$/.test(pair[1])) {
+                return "ERROR\nInvalid frame-aligned source range.";
             }
             var startTicks = pair[0];
             var endTicks = pair[1];
             if (Number(endTicks) <= Number(startTicks)) {
-                return "ERROR\\nA kept source range has zero or negative duration.";
+                return "ERROR\nA kept source range has zero or negative duration.";
             }
             if (previousEndTicks !== null && Number(startTicks) < Number(previousEndTicks)) {
-                return "ERROR\\nKept source ranges overlap or are not in chronological order.";
+                return "ERROR\nKept source ranges overlap or are not in chronological order.";
             }
             previousEndTicks = endTicks;
             ranges.push({ startTicks: startTicks, endTicks: endTicks });
