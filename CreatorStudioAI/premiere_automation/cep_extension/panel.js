@@ -112,6 +112,7 @@
       planMessage.textContent = approvedJobs.length
         ? "Select an approved job."
         : "No saved editing decisions found. Generate a plan, review every suggestion, and save the decisions in CreatorStudio AI.";
+      loadExecutionHistory("");
       updateBuildState();
       return;
     }
