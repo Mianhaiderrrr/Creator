@@ -1165,7 +1165,49 @@ if (renderingVideo || savingApprovedEdits) return;
                     </span>
                   </div>
 
-                                    {editingPlan.reference_recommendations &&
+                                    {editingPlan.prompt_analysis && (
+                    <div style={{
+                      marginTop: 16,
+                      padding: 12,
+                      background: "#211e32",
+                      border: "1px solid #514574",
+                      borderRadius: 8,
+                    }}>
+                      <strong style={{ color: "#a995ed", fontSize: 13 }}>
+                        PROMPT UNDERSTANDING CHECK
+                      </strong>
+                      <p style={{ color: "#d1cce0", fontSize: 12, margin: "8px 0" }}>
+                        {editingPlan.prompt_analysis.recognized_count > 0
+                          ? `Detected ${editingPlan.prompt_analysis.recognized_count} topic indicator(s) in your instructions.`
+                          : "No supported topic indicators were detected in the prompt."}
+                      </p>
+                      {editingPlan.prompt_analysis.detected_intents.length > 0 ? (
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                          {editingPlan.prompt_analysis.detected_intents.map(item => (
+                            <span key={item.intent} style={{
+                              padding: "5px 8px",
+                              borderRadius: 5,
+                              background: "#30294a",
+                              color: "#d8cdfd",
+                              fontSize: 11,
+                            }}>
+                              {item.intent.replaceAll("_", " ")}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p style={{ color: "#e7c69f", fontSize: 11 }}>
+                          The prompt is saved, but no topic tag was identified.
+                        </p>
+                      )}
+                      <p style={{ color: "#e7c69f", fontSize: 11, margin: "10px 0 0" }}>
+                        Not executed: these are keyword-based indicators, not full natural-language understanding.
+                        They do not create timeline edits. Review and approve every actual editing suggestion.
+                      </p>
+                    </div>
+                  )}
+
+                  {editingPlan.reference_recommendations &&
                     editingPlan.reference_recommendations.length > 0 && (
                       <div style={{
                         marginTop: 16,
