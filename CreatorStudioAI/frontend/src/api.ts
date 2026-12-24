@@ -133,6 +133,13 @@ export type EditingPlan = {
     title: string;
     detail: string;
   }[];
+  creative_brief?: {
+    prompt: string;
+    director_preferences: Record<string, string | boolean>;
+    reference_ids: string[];
+    intensity: string;
+    remove_pauses: boolean;
+  };
   message: string;
 };
 
@@ -143,7 +150,9 @@ export async function createEditingPlan(
   jobId: string,
   removePauses: boolean = true,
   intensity: "Light" | "Balanced" | "Aggressive" = "Balanced",
-  referenceIds: string[] = []
+  referenceIds: string[] = [],
+  prompt: string = "",
+  directorPreferences: Record<string, string | boolean> = {}
 ): Promise<EditingPlan> {
   const response = await fetch(
     `${API_URL}/jobs/${jobId}/editing-plan`,
@@ -156,6 +165,8 @@ export async function createEditingPlan(
         remove_pauses: removePauses,
         intensity,
         reference_ids: referenceIds,
+        prompt,
+        director_preferences: directorPreferences,
       }),
     }
   );
