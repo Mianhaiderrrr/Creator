@@ -235,7 +235,7 @@ $._CreatorStudioAI._findGeneratedSubclips = function (bin, namePrefix, depth, fo
 $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
     try {
         if (typeof app === "undefined" || !app.project) {
-            return "ERROR\\nNo active Premiere project is open.";
+            return "ERROR\nNo active Premiere project is open.";
         }
         var project = app.project;
         var projectPath = "";
@@ -244,14 +244,14 @@ $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
             return "SAVE_COPY_FIRST";
         }
         var parts = String(encodedPayload || "").split("|");
-        if (parts.length !== 3) return "ERROR\\nInvalid recovery inspection payload.";
+        if (parts.length !== 3) return "ERROR\nInvalid recovery inspection payload.";
         var jobId = decodeURIComponent(parts[0]);
         var sequenceName = decodeURIComponent(parts[1]);
         var expectedCount = Number(parts[2]);
         if (!/^[0-9a-fA-F-]{36}$/.test(jobId) || !sequenceName ||
             !isFinite(expectedCount) || expectedCount < 1 || expectedCount > 500 ||
             Math.floor(expectedCount) !== expectedCount) {
-            return "ERROR\\nInvalid job, sequence name, or expected segment count.";
+            return "ERROR\nInvalid job, sequence name, or expected segment count.";
         }
         var sequence = $._CreatorStudioAI._findSequenceByName(project, sequenceName);
         var prefix = "CSAI_" + jobId.substring(0, 8) + "_segment_";
@@ -266,12 +266,12 @@ $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
             disposition = "NO_PRIOR_BUILD";
         }
         var names = generated.slice(0, 20).join(", ");
-        return "RECOVERY_REPORT\\n" + disposition + "\\n" + sequenceExists +
-            "\\n" + generated.length + "\\n" + expectedCount + "\\n" +
+        return "RECOVERY_REPORT\n" + disposition + "\n" + sequenceExists +
+            "\n" + generated.length + "\n" + expectedCount + "\n" +
             $._CreatorStudioAI._safeText(sequence ? sequence.name : "") +
-            "\\n" + names;
+            "\n" + names;
     } catch (error) {
-        return "ERROR\\n" + $._CreatorStudioAI._safeText(error);
+        return "ERROR\n" + $._CreatorStudioAI._safeText(error);
     }
 };
 
