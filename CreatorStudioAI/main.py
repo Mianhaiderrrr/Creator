@@ -2584,17 +2584,17 @@ def analyze_scene_boundaries(
 def analyze_prompt_intent(prompt: str) -> dict:
     """Identify explicit editing topics without claiming to execute them."""
     rules = [
-        ("pause_removal", r"\\b(pause|pauses|silence|silent gaps)\\b"),
-        ("mistake_cleanup", r"\\b(mistake|mistakes|retake|retakes|stutter|repetition|repeated words)\\b"),
-        ("captions", r"\\b(caption|captions|subtitles)\\b"),
-        ("short_clips", r"\\b(shorts|short clips|reels|tiktok clips)\\b"),
-        ("b_roll", r"\\b(b.?roll|cutaway|cutaways)\\b"),
-        ("motion_graphics", r"\\b(motion graphics|animation|animated text|lower thirds)\\b"),
-        ("transitions", r"\\b(transition|transitions)\\b"),
-        ("audio", r"\\b(audio|voice|music|sound effects|volume)\\b"),
-        ("color", r"\\b(color grade|colour grade|color correction|colour correction|grading)\\b"),
-        ("reframing", r"\\b(vertical|9:16|reframe|reframing|crop)\\b"),
-        ("pacing", r"\\b(pacing|faster|slower|dynamic|rhythm)\\b"),
+        ("pause_removal", r"\b(pause|pauses|silence|silent gaps)\b"),
+        ("mistake_cleanup", r"\b(mistake|mistakes|retake|retakes|stutter|repetition|repeated words)\b"),
+        ("captions", r"\b(caption|captions|subtitles)\b"),
+        ("short_clips", r"\b(shorts|short clips|reels|tiktok clips)\b"),
+        ("b_roll", r"\b(b.?roll|cutaway|cutaways)\b"),
+        ("motion_graphics", r"\b(motion graphics|animation|animated text|lower thirds)\b"),
+        ("transitions", r"\b(transition|transitions)\b"),
+        ("audio", r"\b(audio|voice|music|sound effects|volume)\b"),
+        ("color", r"\b(color grade|colour grade|color correction|colour correction|grading)\b"),
+        ("reframing", r"\b(vertical|9:16|reframe|reframing|crop)\b"),
+        ("pacing", r"\b(pacing|faster|slower|dynamic|rhythm)\b"),
     ]
     lowered = prompt.casefold()
     detected = [
