@@ -408,3 +408,21 @@ export async function renderApprovedVideo(
 
   return response.json();
 }
+
+
+export type LocalDiagnostics = {
+  backend: { available: boolean; detail: string };
+  ffmpeg: { available: boolean; path: string | null };
+  ffprobe: { available: boolean; path: string | null };
+  premiere_pro: { available: boolean; path: string | null };
+  cep_panel: { available: boolean; path: string | null };
+  note: string;
+};
+
+export async function getLocalDiagnostics(): Promise<LocalDiagnostics> {
+  const response = await fetch(`${API_URL}/diagnostics`);
+  if (!response.ok) {
+    throw new Error(`Local diagnostics failed: ${response.status}`);
+  }
+  return response.json();
+}
