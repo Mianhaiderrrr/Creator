@@ -628,7 +628,7 @@
         return response.json();
       })
       .then(function (data) {
-        if (!data || data.app !== "Creator Studio AI") throw new Error("Unexpected local service response");
+        var appName = data && typeof data.app === "string" ? data.app.replace(/\s+/g, "").toLowerCase() : "";\n        if (appName !== "creatorstudioai") throw new Error("Unexpected local service response");
         backendReady = true;
         if (backendStatus) backendStatus.textContent = "Local backend: ready";
         if (premiereConnected) {
