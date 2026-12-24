@@ -271,8 +271,24 @@ function App() {
     setIsPlaying(false);
     setPlayerError("");
     setTranscript("");
+    setTranscriptionJobId(null);
+    setTranscribing(false);
+    setEditingPlan(null);
+    setPlanError("");
+    setPlanLoading(false);
+    setApprovedSuggestions([]);
+    setRejectedSuggestions([]);
+    setModifiedSuggestions([]);
+    setModifiedRanges({});
+    setSavingApprovedEdits(false);
+    setSaveApprovedMessage("");
+    setSaveApprovedError("");
+    setRenderingVideo(false);
+    setRenderedVideo(null);
+    setRenderError("");
+    setPremiereExportMessage("");
     setEditingBriefSaved(false);
-    setStatus(`Detected: ${getVideoFormat(asset.width, asset.height)}`);
+    setStatus(`Selected new source: ${asset.original_name}. Previous transcript and review decisions were cleared.`);
   }
 
 
@@ -1333,7 +1349,8 @@ if (renderingVideo || savingApprovedEdits) return;
       Number.isFinite(currentRange.from_s) &&
       Number.isFinite(currentRange.to_s) &&
       currentRange.from_s >= 0 &&
-      currentRange.to_s > currentRange.from_s;
+      currentRange.to_s > currentRange.from_s &&
+      (!selectedVideo || currentRange.to_s <= selectedVideo.duration);
 
     return (
       <div
@@ -1404,11 +1421,14 @@ if (renderingVideo || savingApprovedEdits) return;
 
           <div>
             <strong style={{ color: "#a995ed", fontSize: 10 }}>
-              REVIEW STATUS
+              YOUR DECISION
             </strong>
-            <p style={{ color: "white", fontSize: 11, margin: "4px 0" }}>
-              {(suggestion.review_status || "pending").toUpperCase()}
+            <p style={{ color: approved ? "#72d6a8" : rejected ? "#ff9b9b" : modified ? "#f0c878" : "#e5c477", fontSize: 11, margin: "4px 0", fontWeight: 700 }}>
+              {approved ? "APPROVED" : rejected ? "REJECTED" : modified ? "MODIFIED — REVIEW RANGE" : "PENDING YOUR REVIEW"}
             </p>
+            <span style={{ color: "#aaa5bd", fontSize: 10 }}>
+              Planner status: {(suggestion.review_status || "pending").toUpperCase()}
+            </span>
           </div>
         </div>
 
@@ -1449,6 +1469,16 @@ if (renderingVideo || savingApprovedEdits) return;
             }}>
               Type: {suggestion.evidence.type}
             </p>
+            {suggestion.evidence.reason && (
+              <p style={{ color: "#d1cce0", fontSize: 11, margin: "5px 0" }}>
+                Evidence note: {suggestion.evidence.reason}
+              </p>
+            )}
+            {suggestion.evidence.transcript_text && (
+              <p style={{ color: "#d1cce0", fontSize: 11, margin: "5px 0" }}>
+                Nearby transcript: “{suggestion.evidence.transcript_text}”
+              </p>
+            )}
           </div>
         )}
 
@@ -1575,7 +1605,7 @@ if (renderingVideo || savingApprovedEdits) return;
 
         {modified && !validModifiedRange && (
           <p style={{ color: "#ffb4a8", fontSize: 11, margin: "8px 0" }}>
-            Invalid modified range. The end time must be greater than the start time, and both values must be valid.
+            Invalid modified range. Start and end must be valid, end must be after start, and the range must stay within the selected source video's duration.
           </p>
         )}
 
