@@ -2579,6 +2579,43 @@ def analyze_scene_boundaries(
     return result_data
 
 
+
+
+def analyze_prompt_intent(prompt: str) -> dict:
+    """Identify explicit editing topics without claiming to execute them."""
+    rules = [
+        ("pause_removal", r"\\b(pause|pauses|silence|silent gaps)\\b"),
+        ("mistake_cleanup", r"\\b(mistake|mistakes|retake|retakes|stutter|repetition|repeated words)\\b"),
+        ("captions", r"\\b(caption|captions|subtitles)\\b"),
+        ("short_clips", r"\\b(shorts|short clips|reels|tiktok clips)\\b"),
+        ("b_roll", r"\\b(b.?roll|cutaway|cutaways)\\b"),
+        ("motion_graphics", r"\\b(motion graphics|animation|animated text|lower thirds)\\b"),
+        ("transitions", r"\\b(transition|transitions)\\b"),
+        ("audio", r"\\b(audio|voice|music|sound effects|volume)\\b"),
+        ("color", r"\\b(color grade|colour grade|color correction|colour correction|grading)\\b"),
+        ("reframing", r"\\b(vertical|9:16|reframe|reframing|crop)\\b"),
+        ("pacing", r"\\b(pacing|faster|slower|dynamic|rhythm)\\b"),
+    ]
+    lowered = prompt.casefold()
+    detected = [
+        {"intent": name, "matched_terms": sorted(set(
+            match.group(0) for match in re.finditer(pattern, lowered)
+        ))}
+        for name, pattern in rules
+        if re.search(pattern, lowered)
+    ]
+    return {
+        "status": "intent_tags_only" if detected else ("empty" if not prompt else "unclassified"),
+        "detected_intents": detected,
+        "execution_status": "not_executed",
+        "recognized_count": len(detected),
+        "note": (
+            "These are keyword-based topic indicators only. They do not interpret "
+            "full meaning, select timestamps, create edits, or execute instructions."
+        ),
+    }
+
+
 @app.post("/jobs/{job_id}/editing-plan")
 def create_editing_plan(job_id: str, request: EditingPlanRequest):
 
@@ -3047,6 +3084,8 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
             ),
         }
 
+    prompt_analysis = analyze_prompt_intent(prompt)
+
     reference_recommendations = []
 
     for reference in selected_references:
@@ -3110,6 +3149,7 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
         "scene_classification": scene_classification_summary,
         "reference_recommendations": reference_recommendations,
         "creative_brief": creative_brief,
+        "prompt_analysis": prompt_analysis,
         "message": (
             "Preview plan created. The creative brief and selected references "
             "were saved with this project. Suggested cuts remain review-only; "
