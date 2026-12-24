@@ -242,8 +242,8 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
                 ranges[s].startTicks,
                 ranges[s].endTicks,
                 1,
-                1,
-                hasAudio ? 1 : 0
+                hasAudio ? 1 : 0,
+                1
             );
             if (!subclip) {
                 return "ERROR\nPremiere could not create approved source segment " + (s + 1) + ". No new sequence was created.";
