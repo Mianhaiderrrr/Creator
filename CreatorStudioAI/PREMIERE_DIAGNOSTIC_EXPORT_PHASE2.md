@@ -75,6 +75,18 @@ References:
 - Validate with a known short Premiere sequence containing a deliberate seven-frame gap and a dark-but-valid shot.
 - Confirm that the original sequence/project hash and timeline state are unchanged before and after the diagnostic run.
 
-## Explicitly not implemented by this contract
+## Phase 2A implementation status (initial increment)
 
-This commit is a design/acceptance contract only. It does not add the CEP button, host queue implementation, backend job endpoints, persistent job tracking, or visual evidence UI. Those changes must follow in tested, separately reviewable increments.
+The current branch now includes an initial CEP-only implementation:
+- A panel action captures the currently active sequence and requires a saved, non-Auto-Save project.
+- The user selects an existing .epr preset and a parent diagnostics folder; output is placed in a dedicated child folder with a unique name and is never intentionally overwritten.
+- The host queues the captured sequence with Media Encoder and binds queued, progress, completion, error, and cancellation callbacks.
+- The panel can manually refresh the host's in-memory queue state.
+- A mocked ExtendScript host test covers queue acceptance, sequence identity, event correlation, completion state, cancellation, invalid prerequisites, and no project save.
+
+This is **not yet a verified end-to-end diagnostic workflow**. The job state is currently in-memory and is lost if Premiere/CEP restarts. The panel's completion event is not yet proof that the output file is complete, stable, readable, or fully decoded. No backend verification, persistent job history, automated inspection launch, or adjacent-frame visual evidence UI is included yet. The actual Premiere Pro 23.2.0.69 + installed Media Encoder pair must pass the manual acceptance test before this feature can be called operational.
+
+### Remaining work
+- Phase 2B: durable backend job record, strict output-root validation, stable-file verification, FFprobe metadata checks, full decode, and frame inspector invocation.
+- Phase 2C: persistent history, visual evidence/contact sheets, exact frame timestamps, and real Premiere/AME acceptance tests.
+
