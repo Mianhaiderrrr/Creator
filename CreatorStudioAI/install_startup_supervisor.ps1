@@ -3,7 +3,7 @@ $root = $PSScriptRoot
 $launcher = Join-Path $root "start_creatorstudio.ps1"
 if (-not (Test-Path $launcher)) { throw "CreatorStudio AI launcher not found: $launcher" }
 $taskName = "CreatorStudio AI Local Services"
-$powerShell = Join-Path $env:SystemRoot "System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+$powerShell = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
 $userId = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$launcher`" -NoBrowser"
 $action = New-ScheduledTaskAction -Execute $powerShell -Argument $arguments -WorkingDirectory $root

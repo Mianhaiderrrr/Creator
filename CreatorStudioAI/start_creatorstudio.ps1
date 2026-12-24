@@ -1,6 +1,6 @@
-$ErrorActionPreference = "Stop"
-
 param([switch]$NoBrowser)
+
+$ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
 $python = Join-Path $root ".venv\Scripts\python.exe"
