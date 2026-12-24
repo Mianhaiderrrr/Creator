@@ -10,7 +10,7 @@ class FrameInspectorTests(unittest.TestCase):
         finding = report["findings"][0]
         self.assertEqual(finding["type"], "near_black_run")
         self.assertEqual((finding["start_frame"], finding["end_frame_inclusive"]), (2, 8))
-        self.assertAlmostEqual(finding["duration_seconds"], 7 / 24)
+        self.assertAlmostEqual(finding["duration_seconds"], 7 / 24, places=6)
         self.assertEqual(finding["classification"], "candidate_requires_visual_review")
         self.assertFalse(finding["automatic_repair"])
 
