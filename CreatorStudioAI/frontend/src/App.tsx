@@ -1289,9 +1289,12 @@ if (renderingVideo || savingApprovedEdits) return;
       to_s: suggestion.to_s,
     };
 
-    const duration =
-      suggestion.duration_seconds ??
-      (suggestion.to_s - suggestion.from_s);
+    const duration = Math.max(0, currentRange.to_s - currentRange.from_s);
+    const validModifiedRange =
+      Number.isFinite(currentRange.from_s) &&
+      Number.isFinite(currentRange.to_s) &&
+      currentRange.from_s >= 0 &&
+      currentRange.to_s > currentRange.from_s;
 
     return (
       <div
@@ -1331,7 +1334,7 @@ if (renderingVideo || savingApprovedEdits) return;
           fontSize: 12,
           margin: "10px 0",
         }}>
-          {suggestion.from_s.toFixed(2)}s - {suggestion.to_s.toFixed(2)}s
+          {currentRange.from_s.toFixed(2)}s - {currentRange.to_s.toFixed(2)}s
           {" | "}
           Duration: {duration.toFixed(2)}s
         </p>
@@ -1530,6 +1533,12 @@ if (renderingVideo || savingApprovedEdits) return;
               ))}
             </div>
           )}
+
+        {modified && !validModifiedRange && (
+          <p style={{ color: "#ffb4a8", fontSize: 11, margin: "8px 0" }}>
+            Invalid modified range. The end time must be greater than the start time, and both values must be valid.
+          </p>
+        )}
 
         {modified && (
           <div style={{
