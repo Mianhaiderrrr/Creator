@@ -444,7 +444,7 @@ $._CreatorStudioAI._buildApprovedSequenceInternal = function (encodedPayload) {
 $._CreatorStudioAI._timelineBuildInProgress = false;
 $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
     if ($._CreatorStudioAI._timelineBuildInProgress) {
-        return "BUILD_BUSY\\nA timeline build is already running in Premiere.";
+        return "BUILD_BUSY\nA timeline build is already running in Premiere.";
     }
     $._CreatorStudioAI._timelineBuildInProgress = true;
     try {
