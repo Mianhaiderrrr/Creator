@@ -25,13 +25,18 @@ This creates **CreatorStudio AI.lnk** on the current user's Desktop. Double-clic
 
 ## Startup behavior
 
-- Reuses a backend that already responds at `127.0.0.1:8000/health`.
+- Reuses a backend only when the root endpoint identifies CreatorStudio AI.
 - Otherwise starts Uvicorn bound only to loopback.
-- Reuses an already responding frontend at `127.0.0.1:5173`.
+- Checks that the project's Python environment can import FastAPI and Uvicorn before startup.
+- Reuses a frontend only when its page title identifies CreatorStudio AI.
 - Otherwise starts Vite in strict-port mode.
 - Waits for both services before opening the browser.
 - Writes service output to the project's `logs` folder.
 - Stops with an actionable error if prerequisites are missing or a service fails to start.
+
+## Project library behavior
+
+CreatorStudio AI can save project snapshots into the local `projects/studio_projects` folder and list, open, or delete those records. Snapshots store project configuration and review metadata, not source video bytes or a native Premiere `.prproj` file. Reopening restores supported settings; source media and transcription/editing sessions must be loaded or regenerated. Review decisions are retained in the saved record but are not automatically reattached to a newly generated plan.
 
 ## Current limitation
 
