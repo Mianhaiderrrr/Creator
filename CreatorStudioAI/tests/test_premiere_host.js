@@ -230,8 +230,8 @@ const mismatchedTimelineInspection = mismatchedTimelineHarness.host.inspectRecov
   encodeURIComponent("CreatorStudio Test") + "|1|" +
   encodeURIComponent("0,254016000000;254016000000,508032000000") + "|2"
 );
-assert.ok(mismatchedTimelineInspection.startsWith("RECOVERY_REPORT\\nSEQUENCE_TIMELINE_MISMATCH\\n"));
-assert.match(mismatchedTimelineInspection, /Video: Clip 2 is not at its expected timeline position/);
+assert.ok(mismatchedTimelineInspection.startsWith(["RECOVERY_REPORT", "SEQUENCE_TIMELINE_MISMATCH", ""].join("\n")));
+assert.ok(mismatchedTimelineInspection.indexOf("Video: Clip 2 is not at its expected timeline position") >= 0);
 assert.equal(mismatchedTimelineHarness.sequenceCreationCalls, 1, "inspection must not create another sequence");
 
 const completedInspectionHarness = createHarness({ expectedClipCount: 2 });
