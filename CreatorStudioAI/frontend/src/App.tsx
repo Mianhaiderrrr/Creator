@@ -18,6 +18,8 @@ import {
   analyzeReference,
   type ReferenceCategory,
   type ReferenceVideo,
+  getLocalDiagnostics,
+  type LocalDiagnostics,
 } from "./api";
 
 
@@ -163,6 +165,9 @@ function App() {
   const [renderError, setRenderError] = useState("");
   const [exportingPremiere, setExportingPremiere] = useState(false);
   const [premiereExportMessage, setPremiereExportMessage] = useState("");
+  const [localDiagnostics, setLocalDiagnostics] = useState<LocalDiagnostics | null>(null);
+  const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
+  const [diagnosticsError, setDiagnosticsError] = useState("");
   const [premiereSequenceFormat, setPremiereSequenceFormat] =
   useState<"source" | "vertical" | "landscape" | "square">("source");
 
@@ -329,6 +334,20 @@ function App() {
       setStatus("Project settings restored. Re-import the source video and run transcription/planning to rebuild its working session.");
     } catch (error) {
       setStatus(error instanceof Error ? `Snapshot restore failed: ${error.message}` : "Snapshot restore failed.");
+    }
+  }
+
+  async function runLocalDiagnostics() {
+    setDiagnosticsLoading(true);
+    setDiagnosticsError("");
+    try {
+      const result = await getLocalDiagnostics();
+      setLocalDiagnostics(result);
+      setStatus("Local prerequisite checks completed. Review each result below.");
+    } catch (error) {
+      setDiagnosticsError(error instanceof Error ? error.message : "Could not check local prerequisites.");
+    } finally {
+      setDiagnosticsLoading(false);
     }
   }
 
@@ -729,6 +748,7 @@ if (renderingVideo || savingApprovedEdits) return;
       "Color Studio": "workspace-tools",
       "Export": "review-export",
       "Reference Library": "workspace-tools",
+      "Premiere Pro": "workspace-tools",
     };
     const target = document.getElementById(destinations[name] || "media-library");
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -839,7 +859,7 @@ if (renderingVideo || savingApprovedEdits) return;
 
           <div className="side-label integration-label">INTEGRATIONS</div>
 
-          <button className="nav-item" onClick={() => setStatus("Premiere Pro integration: setup pending")}>
+          <button className={active === "Premiere Pro" ? "nav-item selected" : "nav-item"} onClick={() => navigateTo("Premiere Pro")}>
             ◉ Premiere Pro
           </button>
 
@@ -2341,7 +2361,71 @@ if (renderingVideo || savingApprovedEdits) return;
     <span className="panel-menu">•••</span>
   </div>
 
-  {active === "Reference Library" ? (
+  {active === "Premiere Pro" ? (
+    <div className="property-content">
+      <div className="property-icon">◉</div>
+      <strong>Premiere Pro connection diagnostics</strong>
+      <p>Check whether the local backend can see the required media tools, Premiere installation and CreatorStudio CEP panel.</p>
+      <button type="button" onClick={() => void runLocalDiagnostics()} disabled={diagnosticsLoading}>
+        {diagnosticsLoading ? "Checking local setup..." : "Run Diagnostics"}
+      </button>
+      {diagnosticsError && <p role="alert">{diagnosticsError}</p>}
+      {localDiagnostics && (
+        <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
+          {([
+            ["Backend", localDiagnostics.backend],
+            ["FFmpeg", localDiagnostics.ffmpeg],
+            ["FFprobe", localDiagnostics.ffprobe],
+            ["Premiere Pro", localDiagnostics.premiere_pro],
+            ["CEP Panel", localDiagnostics.cep_panel],
+          ] as const).map(([label, item]) => (
+            <div key={label} style={{ padding: 10, border: "1px solid #49415f", borderRadius: 8 }}>
+              <strong>{label}: {item.available ? "Detected" : "Not detected"}</strong>
+              {"detail" in item && <p>{item.detail}</p>}
+              {"path" in item && item.path && <small style={{ overflowWrap: "anywhere" }}>{item.path}</small>}
+            </div>
+          ))}
+          <small>{localDiagnostics.note}</small>
+        </div>
+      )}
+    </div>
+  ) : active === "Subtitles" ? (
+    <div className="property-content">
+      <div className="property-icon">CC</div>
+      <strong>Transcript and subtitle workspace</strong>
+      <p>{transcript ? "Transcript loaded for the current transcription job." : "Import footage and run transcription in AI Director to make transcript text available here."}</p>
+      {transcript ? (
+        <pre style={{ whiteSpace: "pre-wrap", maxHeight: 360, overflow: "auto" }}>{transcript}</pre>
+      ) : (
+        <button type="button" onClick={() => navigateTo("AI Director")}>Open AI Director</button>
+      )}
+      <small>Subtitle styling, timing edits and SRT export are not connected yet.</small>
+    </div>
+  ) : active === "Motion Graphics" ? (
+    <div className="property-content">
+      <div className="property-icon">◈</div>
+      <strong>Motion graphics workspace</strong>
+      <p>Reference analysis can identify motion-graphics styles. Automatic title, animation and Premiere graphics placement are not yet enabled.</p>
+      <p>Analyzed motion-graphics references: {references.filter(item => item.category === "Motion_Graphics" && item.analysis_status === "completed").length}</p>
+      <button type="button" onClick={() => navigateTo("Reference Library")}>Manage Motion Graphics References</button>
+    </div>
+  ) : active === "Audio Studio" ? (
+    <div className="property-content">
+      <div className="property-icon">♫</div>
+      <strong>Audio workspace</strong>
+      <p>Audio analysis currently supports reference profiling and transcription preparation. Music placement, mixing and audio-effect execution are not connected yet.</p>
+      <p>{transcript ? "A transcript is available for the selected source." : "No transcript is loaded for the current source."}</p>
+      <button type="button" onClick={() => navigateTo("AI Director")}>Open source analysis</button>
+    </div>
+  ) : active === "Color Studio" ? (
+    <div className="property-content">
+      <div className="property-icon">◉</div>
+      <strong>Color workspace</strong>
+      <p>Color grading controls are not connected yet. Source media remains unchanged; no color effects are applied by this panel.</p>
+      <p>Selected source: {selectedVideo?.original_name || "None"}</p>
+      <p>Resolution: {selectedVideo?.width && selectedVideo?.height ? `${selectedVideo.width} × ${selectedVideo.height}` : "Not available"}</p>
+    </div>
+  ) : active === "Reference Library" ? (
     <div className="property-content">
       <div className="property-icon">▤</div>
       <strong>Reference Video Library</strong>
