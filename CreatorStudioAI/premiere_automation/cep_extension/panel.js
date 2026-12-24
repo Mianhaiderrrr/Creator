@@ -378,8 +378,8 @@
             explanation + (names ? " Items: " + names : "");
           recordExecution(job, runId, needsRecovery ? "RECOVERY_REQUIRED" : "RECOVERY_INSPECTED", {
             sequence_name: sequenceExists ? sequenceName : "",
-            created_segments: foundCount,
-            message: (disposition + ": " + explanation + (names ? " Items: " + names : "")).substring(0, 1800)
+            created_segments: 0,
+            message: (disposition + ": found " + foundCount + " of " + expectedCount + " expected generated subclips. " + explanation + (names ? " Items: " + names : "")).substring(0, 1800)
           });
           return;
         }
