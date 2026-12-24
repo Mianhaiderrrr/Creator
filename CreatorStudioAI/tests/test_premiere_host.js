@@ -110,9 +110,9 @@ const silentHarness = createHarness({ expectedClipCount: 2 });
 const silent = silentHarness.host.buildApprovedSequence(payload({ audio: false }));
 assert.match(silent, /^BUILT\n/);
 assert.match(silent, /video=2;audio=0/);
-assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "100", 1, 0, 1]);
-assert.equal(silentHarness.subclipCalls[0][4], 0, "video-only sources must disable subclip audio");
-assert.equal(silentHarness.subclipCalls[0][5], 1, "video-only sources must retain subclip video");
+assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 0]);
+assert.equal(silentHarness.subclipCalls[0][4], 1, "video-only sources must retain subclip video");
+assert.equal(silentHarness.subclipCalls[0][5], 0, "video-only sources must disable subclip audio");
 
 const invalidRange = createHarness().host.buildApprovedSequence(
   payload({ ranges: "100,100" })
