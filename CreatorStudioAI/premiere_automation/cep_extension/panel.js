@@ -14,6 +14,7 @@
   var safetyNote = document.getElementById("projectSafety");
   var importMessage = document.getElementById("importMessage");
   var planMessage = document.getElementById("planMessage");
+  var historyMessage = document.getElementById("executionHistory");
 
   var premiereConnected = false;
   var projectIsAutoSave = false;
@@ -36,6 +37,62 @@
       if (approvedJobs[i].job_id === id) return approvedJobs[i];
     }
     return null;
+  }
+
+  function recordExecution(job, runId, status, fields) {
+    if (!job || !runId) return;
+    fields = fields || {};
+    fetch(API_BASE + "/premiere/execution-history", {
+      method: "POST", cache: "no-store", credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        job_id: job.job_id, run_id: runId, status: status,
+        sequence_name: fields.sequence_name || "",
+        created_segments: fields.created_segments || 0,
+        track_summary: fields.track_summary || "",
+        message: fields.message || ""
+      })
+    }).then(function (response) {
+      if (!response.ok) throw new Error("History write returned " + response.status);
+      loadExecutionHistory(job.job_id);
+    }).catch(function (error) {
+      if (historyMessage) historyMessage.textContent =
+        "Could not save execution history: " + String(error.message || error);
+    });
+  }
+
+  function loadExecutionHistory(jobId) {
+    if (!historyMessage) return;
+    if (!jobId) {
+      historyMessage.textContent = "Select an approved job to view its Premiere execution history.";
+      return;
+    }
+    fetch(API_BASE + "/premiere/execution-history/" + encodeURIComponent(jobId), {
+      method: "GET", cache: "no-store", credentials: "omit"
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data.detail || ("Backend returned " + response.status));
+        return data;
+      });
+    }).then(function (data) {
+      var events = Array.isArray(data.events) ? data.events.slice().reverse() : [];
+      historyMessage.textContent = events.length ? events.slice(0, 8).map(function (event) {
+        return (event.recorded_at ? new Date(event.recorded_at).toLocaleString() : "Time unavailable") +
+          " — " + event.status + (event.sequence_name ? " — " + event.sequence_name : "") +
+          (event.message ? " — " + event.message : "");
+      }).join("\n") : "No Premiere execution attempts have been recorded for this job.";
+    }).catch(function (error) {
+      historyMessage.textContent = "Execution history unavailable: " + String(error.message || error);
+    });
+  }
+
+  function classifyExecution(raw) {
+    if (raw && raw.indexOf("BUILT\n") === 0) return "SUCCESS_TRACKS_VERIFIED";
+    if (raw && (raw.indexOf("CREATED_VERIFY_WARNING\n") === 0 || raw.indexOf("CREATED_SAVE_WARNING\n") === 0)) return "CREATED_VERIFY_WARNING";
+    if (raw && raw.indexOf("EXISTING_SEQUENCE\n") === 0) return "EXISTING_SEQUENCE";
+    if (raw && raw.indexOf("FAILED_PARTIAL\n") === 0) return "FAILED_PARTIAL";
+    if (raw && (raw.indexOf("BUILD_BUSY\n") === 0 || raw.indexOf("ERROR\n") === 0)) return "FAILED";
+    return "UNEXPECTED";
   }
 
   function updateBuildState() {
@@ -70,6 +127,7 @@
         job.approved_count + " approved cuts; all " +
         job.total_suggestions + " suggestions reviewed. Ready to build a new sequence.";
     }
+    loadExecutionHistory(job.job_id);
     updateBuildState();
   }
 
@@ -260,6 +318,11 @@
       return;
     }
 
+    var executionRunId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+    recordExecution(job, executionRunId, "BUILD_STARTED", { message: "Approved timeline build requested." });
     buildInProgress = true;
     buildButton.disabled = true;
     buildButton.textContent = "Preparing approved edit…";
@@ -317,6 +380,7 @@
         "Existing sequences and source media will not be removed. Premiere will add subclips and save the project.";
       if (!window.confirm(summary)) {
         buildInProgress = false;
+        recordExecution(job, executionRunId, "CANCELLED", { message: "User cancelled before Premiere execution." });
         planMessage.textContent = "Timeline build cancelled. No sequence was created.";
         buildButton.textContent = "Build Approved Timeline";
         updateBuildState();
@@ -342,6 +406,15 @@
 
       planMessage.textContent = "Premiere is creating the new sequence from the approved source ranges. Please do not close Premiere.";
       window.CreatorStudioCEP.evalScript(script, function (raw) {
+        var responseParts = String(raw || "").split(/\r?\n/);
+        var executionStatus = classifyExecution(raw);
+        recordExecution(job, executionRunId, executionStatus, {
+          sequence_name: executionStatus === "FAILED_PARTIAL" ? "" : (responseParts[1] || ""),
+          created_segments: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (parseInt(responseParts[2], 10) || 0) :
+            executionStatus === "FAILED_PARTIAL" ? (parseInt(responseParts[1], 10) || 0) : 0,
+          track_summary: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (responseParts[3] || "") : "",
+          message: responseParts.slice(executionStatus === "FAILED_PARTIAL" ? 2 : 3).join(" ").substring(0, 1800)
+        });
         buildInProgress = false;
         buildButton.textContent = "Build Approved Timeline";
         updateBuildState();
@@ -393,6 +466,7 @@
         planMessage.textContent = "Premiere returned an unexpected response: " + String(raw);
       });
     }).catch(function (error) {
+      recordExecution(job, executionRunId, "MANIFEST_FAILED", { message: String(error && error.message ? error.message : error).substring(0, 1800) });
       buildInProgress = false;
       planMessage.textContent = "Could not prepare the approved edit: " +
         (error && error.message ? error.message : String(error));
