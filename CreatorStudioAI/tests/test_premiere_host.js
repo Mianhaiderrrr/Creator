@@ -198,23 +198,23 @@ assert.match(tooManyRanges, /Invalid timeline segment count/);
 
 const existingHarness = createHarness({ preExistingSequence: true });
 const existingResult = existingHarness.host.buildApprovedSequence(payload());
-assert.match(existingResult, /^EXISTING_SEQUENCE\\n/);
+assert.match(existingResult, /^EXISTING_SEQUENCE\n/);
 assert.equal(existingHarness.subclipCalls.length, 0);
 assert.equal(existingHarness.sequenceCreationCalls, 0);
 
 const retryHarness = createHarness({ expectedClipCount: 2 });
-assert.match(retryHarness.host.buildApprovedSequence(payload()), /^BUILT\\n/);
-assert.match(retryHarness.host.buildApprovedSequence(payload()), /^EXISTING_SEQUENCE\\n/);
+assert.match(retryHarness.host.buildApprovedSequence(payload()), /^BUILT\n/);
+assert.match(retryHarness.host.buildApprovedSequence(payload()), /^EXISTING_SEQUENCE\n/);
 assert.equal(retryHarness.sequenceCreationCalls, 1);
 
 const partialSubclipHarness = createHarness({ subclipFailsAt: 2 });
 const partialSubclip = partialSubclipHarness.host.buildApprovedSequence(payload());
-assert.match(partialSubclip, /^FAILED_PARTIAL\\n1\\n/);
+assert.match(partialSubclip, /^FAILED_PARTIAL\n1\n/);
 assert.equal(partialSubclipHarness.sequenceCreationCalls, 0);
 
 const partialSequenceHarness = createHarness({ sequenceFails: true });
 const partialSequence = partialSequenceHarness.host.buildApprovedSequence(payload());
-assert.match(partialSequence, /^FAILED_PARTIAL\\n2\\n/);
+assert.match(partialSequence, /^FAILED_PARTIAL\n2\n/);
 assert.equal(partialSequenceHarness.saveCalls, 0);
 
 process.stdout.write(
