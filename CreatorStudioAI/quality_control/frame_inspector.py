@@ -133,19 +133,26 @@ def inspect_render(input_path: str | Path, *, ffmpeg: str = "ffmpeg",
         fps = numerator / denominator
     except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError) as exc:
         raise FrameInspectionError("Could not read video dimensions and frame rate.") from exc
+
     command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(path),
-               "-map", "0:v:0", "-an", "-sn", "-dn", "-vsync", "0",
+               "-map", "0:v:0", "-an", "-sn", "-dn", "-fps_mode", "passthrough",
                "-f", "rawvideo", "-pix_fmt", "gray", "pipe:1"]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    assert process.stdout is not None
+    assert process.stdout is not None and process.stderr is not None
     timed_out = threading.Event()
+
     def stop_after_timeout() -> None:
         timed_out.set()
-        process.kill()
+        try:
+            process.kill()
+        except OSError:
+            pass
+
     timer = threading.Timer(timeout_seconds, stop_after_timeout)
     timer.daemon = True
     timer.start()
     frame_size = width * height
+
     def decoded_frames() -> Iterator[bytes]:
         while True:
             frame = _read_exact(process.stdout, frame_size)
@@ -154,22 +161,53 @@ def inspect_render(input_path: str | Path, *, ffmpeg: str = "ffmpeg",
             if len(frame) != frame_size:
                 raise FrameInspectionError("FFmpeg produced a truncated raw video frame.")
             yield frame
+
     try:
-        report = inspect_gray_frames(decoded_frames(), width=width, height=height,
-                                     fps=fps, max_frames=max_frames)
+        try:
+            report = inspect_gray_frames(decoded_frames(), width=width, height=height,
+                                         fps=fps, max_frames=max_frames)
+        except FrameInspectionError as exc:
+            # Wait for FFmpeg to exit before reading stderr so the actual decoder
+            # diagnostic is preserved instead of masking it with "no frames".
+            try:
+                return_code = process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                return_code = process.wait()
+            stderr = process.stderr.read().decode("utf-8", errors="replace")
+            if timed_out.is_set():
+                raise FrameInspectionError(
+                    f"FFmpeg decode timed out after {timeout_seconds} seconds."
+                ) from exc
+            if return_code:
+                detail = stderr.strip()[-3000:] or "No FFmpeg stderr was produced."
+                raise FrameInspectionError(
+                    f"FFmpeg decode failed with exit code {return_code}: {detail}"
+                ) from exc
+            raise
         process.stdout.close()
-        stderr = process.stderr.read().decode("utf-8", errors="replace") if process.stderr else ""
-        return_code = process.wait()
+        try:
+            return_code = process.wait(timeout=5)
+        except subprocess.TimeoutExpired as exc:
+            process.kill()
+            process.wait()
+            raise FrameInspectionError("FFmpeg did not exit after closing its output stream.") from exc
+        stderr = process.stderr.read().decode("utf-8", errors="replace")
         if timed_out.is_set():
             raise FrameInspectionError(f"FFmpeg decode timed out after {timeout_seconds} seconds.")
         if return_code:
-            raise FrameInspectionError(stderr[-3000:] or "FFmpeg decode failed.")
+            raise FrameInspectionError(stderr.strip()[-3000:] or "FFmpeg decode failed.")
     except Exception:
-        process.kill()
-        process.wait()
+        if process.poll() is None:
+            process.kill()
+            process.wait()
         raise
     finally:
         timer.cancel()
+        for stream_handle in (process.stdout, process.stderr):
+            if stream_handle and not stream_handle.closed:
+                stream_handle.close()
+
     report.update({"schema_version": 1,
                    "engine": "CreatorStudio AI Sequence Composite Frame Inspector",
                    "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -177,7 +215,6 @@ def inspect_render(input_path: str | Path, *, ffmpeg: str = "ffmpeg",
                    "decode": {"full_video_decode_completed": True, "ffmpeg_exit_code": 0},
                    "source_modified": False, "premiere_project_modified": False})
     return report
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Inspect every decoded frame of a diagnostic render.")
