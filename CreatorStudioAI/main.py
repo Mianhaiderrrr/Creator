@@ -183,6 +183,18 @@ class EditingDecision(BaseModel):
 class ApprovedEditsRequest(BaseModel):
     approved_ids: list[int] = []
     decisions: list[EditingDecision] = []
+class PremiereExecutionHistoryRequest(BaseModel):
+    job_id: str
+    run_id: str
+    status: Literal["BUILD_STARTED", "SUCCESS_TRACKS_VERIFIED", "CREATED_VERIFY_WARNING",
+                    "EXISTING_SEQUENCE", "FAILED_PARTIAL", "FAILED", "UNEXPECTED",
+                    "CANCELLED", "MANIFEST_FAILED"]
+    sequence_name: str = ""
+    created_segments: int = 0
+    track_summary: str = ""
+    message: str = ""
+
+
 class PremiereExportRequest(BaseModel):
     sequence_format: Literal[
         "source",
@@ -1890,6 +1902,9 @@ def get_transcript(job_id: str):
 
 
 STUDIO_PROJECTS_DIR = os.path.join(PROJECTS_DIR, "studio_projects")
+PREMIERE_HISTORY_DIR = os.path.join(PROJECTS_DIR, "premiere_execution_history")
+os.makedirs(PREMIERE_HISTORY_DIR, exist_ok=True)
+premiere_history_lock = threading.Lock()
 os.makedirs(STUDIO_PROJECTS_DIR, exist_ok=True)
 studio_projects_lock = threading.Lock()
 
@@ -3648,6 +3663,69 @@ def list_premiere_approved_jobs():
 
     results.sort(key=lambda item: item["saved_at"], reverse=True)
     return {"jobs": results}
+
+
+@app.post("/premiere/execution-history")
+def append_premiere_execution_history(request: PremiereExecutionHistoryRequest):
+    """Append a bounded local audit event for a Premiere timeline build attempt."""
+    try:
+        job_id = str(uuid.UUID(request.job_id))
+        run_id = str(uuid.UUID(request.run_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid job or execution run identifier")
+    if job_id != request.job_id or run_id != request.run_id:
+        raise HTTPException(status_code=400, detail="Identifiers must be canonical UUIDs")
+    if request.created_segments < 0 or request.created_segments > 500:
+        raise HTTPException(status_code=400, detail="Created segment count is outside the supported range")
+    event = {
+        "job_id": job_id, "run_id": run_id, "status": request.status,
+        "sequence_name": request.sequence_name[:240],
+        "created_segments": request.created_segments,
+        "track_summary": request.track_summary[:500],
+        "message": request.message[:2000],
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = os.path.join(PREMIERE_HISTORY_DIR, job_id + ".json")
+    with premiere_history_lock:
+        try:
+            if os.path.isfile(path):
+                with open(path, "r", encoding="utf-8") as handle:
+                    events = json.load(handle)
+                if not isinstance(events, list):
+                    events = []
+            else:
+                events = []
+            events = (events + [event])[-200:]
+            temporary = path + "." + str(uuid.uuid4()) + ".tmp"
+            with open(temporary, "w", encoding="utf-8") as handle:
+                json.dump(events, handle, ensure_ascii=False, indent=2)
+            os.replace(temporary, path)
+        except (OSError, json.JSONDecodeError, TypeError) as error:
+            raise HTTPException(status_code=500, detail="Could not persist Premiere execution history") from error
+    return {"saved": True, "event": event}
+
+
+@app.get("/premiere/execution-history/{job_id}")
+def get_premiere_execution_history(job_id: str):
+    """Return recent execution events for one validated editing job."""
+    try:
+        normalized = str(uuid.UUID(job_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid job identifier")
+    if normalized != job_id:
+        raise HTTPException(status_code=400, detail="Job identifier must be canonical")
+    path = os.path.join(PREMIERE_HISTORY_DIR, job_id + ".json")
+    with premiere_history_lock:
+        if not os.path.isfile(path):
+            return {"job_id": job_id, "events": []}
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                events = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            raise HTTPException(status_code=500, detail="Could not read Premiere execution history")
+    if not isinstance(events, list):
+        raise HTTPException(status_code=500, detail="Execution history has an invalid format")
+    return {"job_id": job_id, "events": events[-200:]}
 
 
 @app.get("/premiere/jobs/{job_id}/manifest")
