@@ -60,7 +60,7 @@ if (-not $backendReady) {
 
 $frontendReady = $false
 try {
-    $response = Invoke-WebRequest $frontendUrl -TimeoutSec 2
+    $response = Invoke-WebRequest $frontendUrl -TimeoutSec 2 -UseBasicParsing
     if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 400 -and $response.Content -match "<title>CreatorStudio AI</title>") {
         $frontendReady = $true
     }
@@ -77,7 +77,7 @@ if (-not $frontendReady) {
 $frontendReady = $false
 for ($attempt = 0; $attempt -lt 45; $attempt++) {
     try {
-        $response = Invoke-WebRequest $frontendUrl -TimeoutSec 2
+        $response = Invoke-WebRequest $frontendUrl -TimeoutSec 2 -UseBasicParsing
         if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 400 -and $response.Content -match "<title>CreatorStudio AI</title>") {
             $frontendReady = $true
             break
