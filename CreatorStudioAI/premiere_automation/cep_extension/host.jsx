@@ -210,6 +210,26 @@ $._CreatorStudioAI._findSequenceByName = function (project, targetName) {
     return null;
 };
 
+/* Finds generated subclips for this job without touching unrelated project items.
+   Premiere 23.x exposes ProjectItem.children collections; this is read-only recovery inspection. */
+$._CreatorStudioAI._findGeneratedSubclips = function (bin, namePrefix, depth, found) {
+    if (!bin || depth > 20) return found;
+    try {
+        var itemName = $._CreatorStudioAI._safeText(bin.name);
+        if (itemName.indexOf(namePrefix) === 0) found.push(itemName);
+    } catch (nameError) {}
+    try {
+        var children = bin.children;
+        var count = children ? Number(children.numItems) : 0;
+        if (isFinite(count) && count > 0) {
+            for (var i = 0; i < count; i++) {
+                $._CreatorStudioAI._findGeneratedSubclips(children[i], namePrefix, depth + 1, found);
+            }
+        }
+    } catch (childrenError) {}
+    return found;
+};
+
 /* Builds a NEW sequence from frame-aligned kept ranges in a saved,
    fully-reviewed CreatorStudio AI approval manifest.
    Payload format is URL-encoded fields joined by |:
@@ -251,6 +271,17 @@ $._CreatorStudioAI._buildApprovedSequenceInternal = function (encodedPayload) {
         if (existingSequence) {
             return "EXISTING_SEQUENCE\n" + $._CreatorStudioAI._safeText(existingSequence.name) +
                 "\nA sequence with this job's deterministic name already exists. No duplicate was created.";
+        }
+
+        var generatedPrefix = "CSAI_" + jobId.substring(0, 8) + "_segment_";
+        var orphanedSubclips = $._CreatorStudioAI._findGeneratedSubclips(
+            project.rootItem, generatedPrefix, 0, []
+        );
+        if (orphanedSubclips.length) {
+            return "RECOVERY_REQUIRED\n" + orphanedSubclips.length +
+                "\nGenerated subclips from an earlier incomplete attempt already exist. No new items were created. " +
+                "Inspect the Project panel items beginning " + generatedPrefix +
+                ", remove only confirmed unwanted duplicates manually, then retry.";
         }
 
         var sourceFile = new File(sourcePath);
