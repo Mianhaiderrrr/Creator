@@ -17,7 +17,7 @@ function harness(options = {}) {
     getExportFileExtension: () => "mp4"
   };
   const project = {
-    path: options.projectPath || "C:\\CreatorStudioAI\\projects\\working.prproj",
+    path: Object.prototype.hasOwnProperty.call(options, "projectPath") ? options.projectPath : "C:\\CreatorStudioAI\\projects\\working.prproj",
     activeSequence: options.noSequence ? null : sequence,
     save: () => { calls.save += 1; }
   };
