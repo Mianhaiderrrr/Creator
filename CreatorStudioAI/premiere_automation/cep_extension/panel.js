@@ -272,7 +272,40 @@
         return data;
       });
     }).then(function (manifest) {
-      var segmentCount = manifest.kept_ranges ? manifest.kept_ranges.length : 0;
+      if (!manifest || manifest.job_id !== job.job_id) {
+        throw new Error("The backend returned a manifest for a different editing job.");
+      }
+      if (manifest.pending_count !== 0 ||
+          manifest.reviewed_count !== manifest.total_suggestions ||
+          manifest.total_suggestions !== job.total_suggestions ||
+          manifest.approved_count !== job.approved_count) {
+        throw new Error("The saved approval manifest no longer matches the fully reviewed job. Refresh the approved plans and review the job again.");
+      }
+      if (typeof manifest.source_path !== "string" || !manifest.source_path ||
+          !Array.isArray(manifest.kept_ranges) ||
+          manifest.kept_ranges.length < 1 || manifest.kept_ranges.length > 500 ||
+          !isFinite(Number(manifest.kept_duration_seconds)) ||
+          Number(manifest.kept_duration_seconds) <= 0) {
+        throw new Error("The backend manifest is missing a valid source path, timeline range list, or expected duration.");
+      }
+
+      var previousEnd = null;
+      manifest.kept_ranges.forEach(function (range, index) {
+        if (!range || !/^\\d+$/.test(String(range.start_ticks)) ||
+            !/^\\d+$/.test(String(range.end_ticks))) {
+          throw new Error("Timeline segment " + (index + 1) + " has invalid Premiere tick values.");
+        }
+        var startTicks = Number(range.start_ticks);
+        var endTicks = Number(range.end_ticks);
+        if (!isFinite(startTicks) || !isFinite(endTicks) ||
+            endTicks <= startTicks ||
+            (previousEnd !== null && startTicks < previousEnd)) {
+          throw new Error("Timeline segments are invalid, overlapping, or out of source order.");
+        }
+        previousEnd = endTicks;
+      });
+
+      var segmentCount = manifest.kept_ranges.length;
       var summary = "Create a NEW Premiere sequence from the saved, approved edit?\n\n" +
         "Source: " + manifest.source_filename + "\n" +
         "Approved cuts: " + manifest.approved_count + "\n" +
