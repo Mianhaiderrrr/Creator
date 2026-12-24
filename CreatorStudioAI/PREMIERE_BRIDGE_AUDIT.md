@@ -118,3 +118,26 @@ The test file is a mocked host harness. It cannot prove Premiere Pro's real `cre
 | Automatic safe repair | Not implemented; no repair performed by this audit |
 
 **Conclusion:** preserve the current bridge and extend it. The next high-value capability is sequence-composite frame inspection, because it addresses the user's actual black-frame issue while closing the largest gap between structural timeline checks and genuine video quality assurance.
+
+
+## 8. Sequence-composite diagnostic render — supported implementation direction
+
+The Premiere scripting reference documents two local render paths:
+
+- `Sequence.exportAsMediaDirect(outputPath, presetPath, workAreaType)` renders the sequence directly from Premiere. It is synchronous/blocking while the render completes. The work-area argument supports entire sequence, in/out, or work area. See the [Sequence scripting reference](https://ppro-scripting.docsforadobe.dev/sequence/sequence/).
+- `app.encoder.encodeSequence(sequence, outputPath, presetPath, workArea, removeUponCompletion)` queues a sequence render through Adobe Media Encoder and returns a job ID; `app.encoder.launchEncoder()` and `app.encoder.startBatch()` control the local encoder queue. See the [Encoder scripting reference](https://ppro-scripting.docsforadobe.dev/general/encoder/).
+
+**Preferred design:** use the Media Encoder queue for a non-destructive, separately named diagnostic render, because it avoids blocking Premiere for the full duration. The host should return a job ID and output path; the local backend should wait for a completed/stable file, then run FFprobe, full FFmpeg decode and frame-level QC. The direct export method can be a controlled fallback if the queue path is unavailable, with a clear warning that Premiere may be blocked during rendering.
+
+The render must:
+1. Target the exact approved sequence by sequence ID/name, not whichever sequence happens to become active later.
+2. Use a user-selected or already-verified local `.epr` preset; never guess a preset path or silently change sequence settings.
+3. Write only to a dedicated diagnostic output folder, never overwrite the source or final delivery.
+4. Preserve the project timeline unchanged; do not set work-area, in/out, mute, track visibility or effect state as a side effect.
+5. Report queued, rendering, completed, failed and cancelled states separately. A returned job ID is not proof that rendering completed.
+6. Validate file existence, stable size, metadata, complete decode, expected duration/frame count and audio stream before trusting frame analysis.
+7. Analyze every decoded frame for black/freeze/duplicate/corruption candidates, but use temporal and visual context to avoid classifying valid dark footage as black.
+8. Link every finding to exact sequence timecode/frame number and retain evidence frames and measured values.
+9. Never auto-repair based only on a QC flag. Create a reversible repair proposal or separate repaired sequence, then render and inspect again.
+
+**Compatibility note:** the current project uses Premiere Pro 23.2.0.69, which is within the manifest's declared 23.x host range. The scripting guide documents the Encoder APIs and notes an old Mac-only compatibility issue fixed in Premiere 22+. Nevertheless, the actual 23.2 Windows installation must be tested before enabling this path in the product. The API documentation is a capability reference, not proof that this particular machine has a working Media Encoder installation, a suitable preset, or successful export.
