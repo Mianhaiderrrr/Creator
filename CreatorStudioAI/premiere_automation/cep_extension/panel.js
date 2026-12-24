@@ -342,7 +342,7 @@
         if (raw && raw.indexOf("BUILT\n") === 0) {
           var parts = raw.split(/\r?\n/);
           planMessage.textContent = "Sequence created and project saved: " + parts[1] +
-            ". Premiere reports " + parts[2] + " timeline segments.";
+            ". Created " + parts[2] + " segments; track verification: " + (parts[3] || "not available") + ".";
           return;
         }
         if (raw && raw.indexOf("CREATED_SAVE_WARNING\n") === 0) {
