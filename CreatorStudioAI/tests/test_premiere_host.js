@@ -84,7 +84,7 @@ function payload({ audio = true, ranges = "0,100;100,200", id = jobId } = {}) {
 
 const successHarness = createHarness({ expectedClipCount: 2 });
 const success = successHarness.host.buildApprovedSequence(payload());
-assert.match(success, /^BUILT\\n/);
+assert.match(success, /^BUILT\n/);
 assert.match(success, /video=2;audio=2/);
 assert.equal(successHarness.subclipCalls.length, 2);
 assert.deepEqual(successHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 1]);
@@ -93,59 +93,59 @@ assert.equal(successHarness.saveCalls, 1);
 
 const activeMismatch = createHarness({ activeSequenceMismatch: true })
   .host.buildApprovedSequence(payload());
-assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(activeMismatch, /new sequence is active/);
 
 const audioMismatch = createHarness({ audioCount: 1 })
   .host.buildApprovedSequence(payload());
-assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(audioMismatch, /Expected 2 audio clips/);
 
 const videoMismatch = createHarness({ videoCount: 1 })
   .host.buildApprovedSequence(payload());
-assert.match(videoMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(videoMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(videoMismatch, /Expected 2 video clips/);
 
 const silentHarness = createHarness({ expectedClipCount: 2 });
 const silent = silentHarness.host.buildApprovedSequence(payload({ audio: false }));
-assert.match(silent, /^BUILT\\n/);
+assert.match(silent, /^BUILT\n/);
 assert.match(silent, /video=2;audio=0/);
 assert.deepEqual(silentHarness.subclipCalls[0].slice(1), ["0", "100", 1, 1, 0]);
 
 const invalidRange = createHarness().host.buildApprovedSequence(
   payload({ ranges: "100,100" })
 );
-assert.match(invalidRange, /^ERROR\\n/);
+assert.match(invalidRange, /^ERROR\n/);
 assert.match(invalidRange, /zero or negative duration/);
 
 const overlappingRanges = createHarness().host.buildApprovedSequence(
   payload({ ranges: "0,150;100,200" })
 );
-assert.match(overlappingRanges, /^ERROR\\n/);
+assert.match(overlappingRanges, /^ERROR\n/);
 assert.match(overlappingRanges, /overlap or are not in chronological order/);
 
 const malformedJob = createHarness().host.buildApprovedSequence(
   payload({ id: "not-a-uuid" })
 );
-assert.match(malformedJob, /^ERROR\\n/);
+assert.match(malformedJob, /^ERROR\n/);
 assert.match(malformedJob, /Invalid transcription job ID/);
 
 const saveFailure = createHarness({ saveFails: true }).host.buildApprovedSequence(payload());
-assert.match(saveFailure, /^CREATED_SAVE_WARNING\\n/);
+assert.match(saveFailure, /^CREATED_SAVE_WARNING\n/);
 
 const subclipFailureHarness = createHarness({ subclipFailsAt: 2 });
 const subclipFailure = subclipFailureHarness.host.buildApprovedSequence(payload());
-assert.match(subclipFailure, /^ERROR\\n/);
+assert.match(subclipFailure, /^ERROR\n/);
 assert.equal(subclipFailureHarness.sequenceCreationCalls, 0);
 
 const sequenceFailureHarness = createHarness({ sequenceFails: true });
 const sequenceFailure = sequenceFailureHarness.host.buildApprovedSequence(payload());
-assert.match(sequenceFailure, /^ERROR\\n/);
+assert.match(sequenceFailure, /^ERROR\n/);
 assert.equal(sequenceFailureHarness.saveCalls, 0);
 
 const missingSource = createHarness({ sourceMissing: true })
   .host.buildApprovedSequence(payload());
-assert.match(missingSource, /^ERROR\\n/);
+assert.match(missingSource, /^ERROR\n/);
 assert.match(missingSource, /source-media file does not exist/);
 
 const autosave = createHarness({ autoSave: true }).host.buildApprovedSequence(payload());
@@ -154,11 +154,11 @@ assert.equal(autosave, "SAVE_COPY_FIRST");
 const tooManyRanges = createHarness().host.buildApprovedSequence(
   payload({ ranges: Array.from({ length: 501 }, (_, i) => (i * 2) + "," + ((i * 2) + 1)).join(";") })
 );
-assert.match(tooManyRanges, /^ERROR\\n/);
+assert.match(tooManyRanges, /^ERROR\n/);
 assert.match(tooManyRanges, /Invalid timeline segment count/);
 
 process.stdout.write(
   "Premiere host tests passed: sequence success, tick/audio flags, active-sequence mismatch, " +
   "video/audio count mismatch, invalid/overlapping ranges, malformed job, save failure, " +
-  "subclip/sequence failure, missing source, Auto-Save guard, and segment limit.\\n"
+  "subclip/sequence failure, missing source, Auto-Save guard, and segment limit.\n"
 );
