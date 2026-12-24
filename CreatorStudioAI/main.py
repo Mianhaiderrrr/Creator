@@ -1888,6 +1888,29 @@ def health():
     return {"status": "healthy"}
 
 
+@app.get("/diagnostics")
+def local_diagnostics():
+    """Report local prerequisites without launching or modifying external applications."""
+    ffmpeg_path = shutil.which("ffmpeg")
+    ffprobe_path = shutil.which("ffprobe")
+    premiere_candidates = [
+        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2023", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2024", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\\Program Files"), "Adobe", "Adobe Premiere Pro 2025", "Adobe Premiere Pro.exe"),
+    ]
+    premiere_path = next((candidate for candidate in premiere_candidates if os.path.isfile(candidate)), None)
+    appdata = os.environ.get("APPDATA")
+    cep_path = os.path.join(appdata, "Adobe", "CEP", "extensions", "CreatorStudioAI") if appdata else None
+    return {
+        "backend": {"available": True, "detail": "CreatorStudio AI backend is responding."},
+        "ffmpeg": {"available": bool(ffmpeg_path), "path": ffmpeg_path},
+        "ffprobe": {"available": bool(ffprobe_path), "path": ffprobe_path},
+        "premiere_pro": {"available": bool(premiere_path), "path": premiere_path},
+        "cep_panel": {"available": bool(cep_path and os.path.isdir(cep_path)), "path": cep_path if cep_path and os.path.isdir(cep_path) else None},
+        "note": "Presence checks only. This does not verify Premiere connectivity, active project state, or timeline execution.",
+    }
+
+
 @app.get("/media/{filename}")
 def get_media(filename: str):
 
