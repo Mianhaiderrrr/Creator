@@ -601,3 +601,132 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
         $._CreatorStudioAI._timelineBuildInProgress = false;
     }
 };
+
+
+/* Phase 2A: non-destructive diagnostic sequence export through Media Encoder.
+   This host adapter queues one exact captured sequence and records terminal events.
+   It never changes sequence in/out points, tracks, clips, or project save state. */
+$._CreatorStudioAI._diagnosticExport = {
+    jobId: "",
+    state: "IDLE",
+    sequenceId: "",
+    sequenceName: "",
+    projectPath: "",
+    presetPath: "",
+    outputPath: "",
+    message: "",
+    updatedAt: ""
+};
+
+$._CreatorStudioAI._diagnosticEvent = function (eventName, jobId, detail) {
+    var state = $._CreatorStudioAI._diagnosticExport;
+    if (!state.jobId || String(jobId) !== String(state.jobId)) return;
+    state.state = eventName;
+    state.message = $._CreatorStudioAI._safeText(detail || eventName);
+    state.updatedAt = (new Date()).toUTCString();
+};
+
+$._CreatorStudioAI._onDiagnosticQueued = function (jobId) {
+    $._CreatorStudioAI._diagnosticEvent("QUEUED", jobId, "Media Encoder accepted the diagnostic job.");
+};
+$._CreatorStudioAI._onDiagnosticProgress = function (jobId, progress) {
+    $._CreatorStudioAI._diagnosticEvent("IN_PROGRESS", jobId, "Media Encoder progress: " + $._CreatorStudioAI._safeText(progress));
+};
+$._CreatorStudioAI._onDiagnosticComplete = function (jobId, outputPath) {
+    $._CreatorStudioAI._diagnosticEvent("COMPLETED_EVENT", jobId,
+        "Media Encoder reported completion. Output must still be independently verified.");
+    if (outputPath) $._CreatorStudioAI._diagnosticExport.outputPath = $._CreatorStudioAI._safeText(outputPath);
+};
+$._CreatorStudioAI._onDiagnosticError = function (jobId, errorMessage) {
+    $._CreatorStudioAI._diagnosticEvent("FAILED", jobId, errorMessage || "Media Encoder reported an error.");
+};
+$._CreatorStudioAI._onDiagnosticCancelled = function (jobId) {
+    $._CreatorStudioAI._diagnosticEvent("CANCELLED", jobId, "Media Encoder cancelled the diagnostic job.");
+};
+
+$._CreatorStudioAI.getDiagnosticExportStatus = function () {
+    var s = $._CreatorStudioAI._diagnosticExport;
+    return [
+        "DIAGNOSTIC_STATUS", s.state, s.jobId, s.sequenceId, s.sequenceName,
+        s.projectPath, s.presetPath, s.outputPath, s.updatedAt, s.message
+    ].join("\n");
+};
+
+$._CreatorStudioAI.startDiagnosticExport = function () {
+    try {
+        if (typeof app === "undefined" || !app.project) return "ERROR\nNo active Premiere project is open.";
+        var project = app.project;
+        var projectPath = "";
+        try { projectPath = $._CreatorStudioAI._safeText(project.path); } catch (pathError) {}
+        if (!projectPath || projectPath.toLowerCase().indexOf("auto-save") !== -1) {
+            return "SAVE_COPY_FIRST";
+        }
+        var sequence = project.activeSequence;
+        if (!sequence) return "ERROR\nActivate the exact sequence you want to inspect, then try again.";
+        if (!app.encoder || typeof app.encoder.encodeSequence !== "function" ||
+            typeof app.encoder.bind !== "function" || typeof app.encoder.startBatch !== "function") {
+            return "ERROR\nThis Premiere installation does not expose the required Media Encoder API.";
+        }
+        var preset = File.openDialog("Select an existing Adobe Media Encoder preset (.epr)", "*.epr", false);
+        if (!preset) return "CANCELLED";
+        preset = new File(preset.fsName);
+        if (!preset.exists || !/\.epr$/i.test(preset.name)) return "ERROR\nThe selected preset is not a readable .epr file.";
+        var parent = Folder.selectDialog("Choose a parent folder for diagnostic output");
+        if (!parent) return "CANCELLED";
+        var diagnostics = new Folder(parent.fsName + "/CreatorStudioAI_Diagnostics");
+        if (!diagnostics.exists && !diagnostics.create()) return "ERROR\nCould not create the diagnostics folder.";
+        var extension = "";
+        try { extension = sequence.getExportFileExtension(preset.fsName); } catch (extensionError) {}
+        extension = $._CreatorStudioAI._safeText(extension).replace(/^\./, "");
+        if (!extension || !/^[a-z0-9]{2,8}$/i.test(extension)) {
+            return "ERROR\nPremiere could not determine the output extension from this preset.";
+        }
+        var runId = (new Date().getTime()) + "_" + Math.floor(Math.random() * 1000000);
+        var safeName = $._CreatorStudioAI._safeText(sequence.name).replace(/[^a-z0-9_-]+/gi, "_").substring(0, 48);
+        var output = new File(diagnostics.fsName + "/" + (safeName || "sequence") + "_" + runId + "." + extension);
+        if (output.exists) return "ERROR\nRefusing to overwrite an existing diagnostic output.";
+        var sequenceId = "";
+        try { sequenceId = $._CreatorStudioAI._safeText(sequence.sequenceID); } catch (idError) {}
+        if (!sequenceId) return "ERROR\nPremiere did not expose a stable sequence ID; export was not queued.";
+
+        var state = $._CreatorStudioAI._diagnosticExport;
+        state.jobId = "";
+        state.state = "PREPARING";
+        state.sequenceId = sequenceId;
+        state.sequenceName = $._CreatorStudioAI._safeText(sequence.name);
+        state.projectPath = projectPath;
+        state.presetPath = preset.fsName;
+        state.outputPath = output.fsName;
+        state.message = "Preparing Media Encoder.";
+        state.updatedAt = (new Date()).toUTCString();
+
+        app.encoder.bind("onEncoderJobQueued", $._CreatorStudioAI._onDiagnosticQueued);
+        app.encoder.bind("onEncoderJobProgress", $._CreatorStudioAI._onDiagnosticProgress);
+        app.encoder.bind("onEncoderJobComplete", $._CreatorStudioAI._onDiagnosticComplete);
+        app.encoder.bind("onEncoderJobError", $._CreatorStudioAI._onDiagnosticError);
+        app.encoder.bind("onEncoderJobCanceled", $._CreatorStudioAI._onDiagnosticCancelled);
+        var launchResult = app.encoder.launchEncoder();
+        if (launchResult !== 0 && launchResult !== undefined) {
+            state.state = "FAILED";
+            state.message = "Media Encoder could not be launched (code " + launchResult + ").";
+            return "ERROR\n" + state.message;
+        }
+        var queueId = app.encoder.encodeSequence(
+            sequence, output.fsName, preset.fsName, app.encoder.ENCODE_ENTIRE, 0
+        );
+        if (!queueId || String(queueId) === "0") {
+            state.state = "FAILED";
+            state.message = "Media Encoder did not accept the diagnostic job.";
+            return "ERROR\n" + state.message;
+        }
+        state.jobId = String(queueId);
+        state.state = "QUEUED";
+        state.message = "Job queued. Completion will be reported separately.";
+        state.updatedAt = (new Date()).toUTCString();
+        app.encoder.startBatch();
+        return "DIAGNOSTIC_QUEUED\n" + state.jobId + "\n" + state.sequenceId +
+            "\n" + state.sequenceName + "\n" + state.outputPath;
+    } catch (error) {
+        return "ERROR\n" + $._CreatorStudioAI._safeText(error);
+    }
+};
