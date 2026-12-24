@@ -162,6 +162,10 @@ class EditingPlanRequest(BaseModel):
     remove_pauses: bool = True
     intensity: Literal["Light", "Balanced", "Aggressive"] = "Balanced"
     reference_ids: list[str] = []
+    # The brief is persisted with the project for review and future execution.
+    # Existing clients remain compatible because both fields are optional.
+    prompt: str = ""
+    director_preferences: dict[str, str | bool] = {}
 
 class EditingDecision(BaseModel):
     id: int
@@ -2628,6 +2632,45 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
             "style_profile": reference["style_profile"],
         })
 
+    prompt = (request.prompt or "").strip()
+    if len(prompt) > 4000:
+        raise HTTPException(
+            status_code=422,
+            detail="Creative instructions must be 4,000 characters or fewer"
+        )
+
+    allowed_preference_keys = {
+        "videoType", "platform", "style", "intensity",
+        "removePauses", "removeMistakes", "captions",
+        "createClips", "targetDuration"
+    }
+    director_preferences = {
+        key: value
+        for key, value in request.director_preferences.items()
+        if key in allowed_preference_keys
+        and isinstance(value, (str, bool))
+    }
+
+    # Persist the exact user brief alongside the generated plan. This makes
+    # the request auditable without pretending the current heuristic cut
+    # planner understands or executes every natural-language instruction.
+    creative_brief = {
+        "prompt": prompt,
+        "director_preferences": director_preferences,
+        "reference_ids": request.reference_ids,
+        "intensity": request.intensity,
+        "remove_pauses": request.remove_pauses,
+    }
+    brief_path = os.path.join(work_path, "director_brief.json")
+    try:
+        with open(brief_path, "w", encoding="utf-8") as file:
+            json.dump(creative_brief, file, indent=2, ensure_ascii=False)
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not save the creative editing brief"
+        )
+
     reference_guidance_path = os.path.join(
         work_path,
         "reference_guidance.json"
@@ -3066,7 +3109,13 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
         "visual_analysis": visual_analysis_summary,
         "scene_classification": scene_classification_summary,
         "reference_recommendations": reference_recommendations,
-        "message": "Preview plan created. No video was rendered.",
+        "creative_brief": creative_brief,
+        "message": (
+            "Preview plan created. The creative brief and selected references "
+            "were saved with this project. Suggested cuts remain review-only; "
+            "natural-language instructions are recorded but are not yet "
+            "automatically translated into timeline operations. No video was rendered."
+        ),
     }
 
 
