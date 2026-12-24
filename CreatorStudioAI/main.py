@@ -187,7 +187,7 @@ class PremiereExecutionHistoryRequest(BaseModel):
     job_id: str
     run_id: str
     status: Literal["BUILD_STARTED", "SUCCESS_TRACKS_VERIFIED", "CREATED_VERIFY_WARNING",
-                    "EXISTING_SEQUENCE", "FAILED_PARTIAL", "FAILED", "UNEXPECTED",
+                    "EXISTING_SEQUENCE", "RECOVERY_REQUIRED", "FAILED_PARTIAL", "FAILED", "UNEXPECTED",
                     "CANCELLED", "MANIFEST_FAILED"]
     sequence_name: str = ""
     created_segments: int = 0
