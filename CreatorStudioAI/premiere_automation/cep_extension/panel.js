@@ -341,8 +341,9 @@
 
         if (raw && raw.indexOf("BUILT\n") === 0) {
           var parts = raw.split(/\r?\n/);
-          planMessage.textContent = "Sequence created and project saved: " + parts[1] +
-            ". Created " + parts[2] + " segments; track verification: " + (parts[3] || "not available") + ".";
+          planMessage.textContent = "Sequence created: " + parts[1] +
+            ". Created " + parts[2] + " segments; track verification: " + (parts[3] || "not available") +
+            ". Premiere save call returned without an error; confirm the project is saved in Premiere.";
           return;
         }
         if (raw && raw.indexOf("CREATED_SAVE_WARNING\n") === 0) {
