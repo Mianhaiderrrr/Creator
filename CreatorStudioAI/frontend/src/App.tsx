@@ -206,6 +206,71 @@ function App() {
     setStatus("Editing preferences saved successfully");
   }
 
+  function saveProjectSnapshot() {
+    const snapshot = {
+      format: "creatorstudio-project-snapshot",
+      schema_version: 1,
+      saved_at: new Date().toISOString(),
+      project_name: project.trim() || "Untitled Project",
+      source_video: selectedVideo ? {
+        original_name: selectedVideo.original_name,
+        filename: selectedVideo.filename,
+        duration_seconds: selectedVideo.duration,
+        size_bytes: selectedVideo.size_bytes,
+        width: selectedVideo.width,
+        height: selectedVideo.height,
+      } : null,
+      creative_brief: {
+        prompt,
+        director_preferences: directorPreferences,
+        output_format: outputFormat,
+        transcription_language: language,
+        selected_reference_ids: selectedReferenceIds,
+      },
+      transcription: {
+        job_id: transcriptionJobId,
+        transcript_available: Boolean(transcript),
+      },
+      editing_review: editingPlan ? {
+        job_id: editingPlan.job_id,
+        summary: editingPlan.summary,
+        decisions: editingPlan.suggestions.map(item => ({
+          id: item.id,
+          status: approvedSuggestions.includes(item.id)
+            ? "approved"
+            : rejectedSuggestions.includes(item.id)
+              ? "rejected"
+              : modifiedSuggestions.includes(item.id)
+                ? "modified"
+                : "pending",
+          from_s: modifiedRanges[item.id]?.from_s ?? item.from_s,
+          to_s: modifiedRanges[item.id]?.to_s ?? item.to_s,
+        })),
+      } : null,
+      limitations: [
+        "This snapshot stores project settings and review decisions, not source media.",
+        "It is not a complete editable Premiere Pro project.",
+        "Reopening and restoring a snapshot is not yet implemented.",
+      ],
+    };
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    const safeName = (project.trim() || "creatorstudio-project")
+      .replace(/[^a-z0-9_-]+/gi, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase() || "creatorstudio-project";
+    anchor.href = url;
+    anchor.download = `${safeName}.creatorstudio.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus("Project snapshot downloaded. Source media remains in your media folder.");
+  }
+
   async function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
@@ -668,9 +733,10 @@ if (renderingVideo || savingApprovedEdits) return;
           <span className="online"><i /> LOCAL MODE</span>
           <button
             className="save-btn"
-            onClick={() => setStatus("Project save feature coming next")}
+            onClick={saveProjectSnapshot}
+            title="Download project settings, source metadata and editing review decisions"
           >
-            Save Project
+            Save Project Snapshot
           </button>
           <button
             className="export-btn"
