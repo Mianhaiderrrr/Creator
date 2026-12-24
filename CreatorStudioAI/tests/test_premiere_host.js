@@ -115,6 +115,18 @@ function payload({ audio = true, ranges = "0,254016000000;254016000000,508032000
     .join("|");
 }
 
+const toleranceHarness = createHarness();
+assert.equal(
+  toleranceHarness.host._getFrameToleranceSeconds({ timebase: "8467200000" }),
+  0.025,
+  "30fps verification tolerance should be 0.75 frame"
+);
+assert.equal(
+  toleranceHarness.host._getFrameToleranceSeconds({}),
+  0.05,
+  "unknown sequence timebase should use conservative fallback"
+);
+
 const successHarness = createHarness({ expectedClipCount: 2 });
 const success = successHarness.host.buildApprovedSequence(payload());
 assert.match(success, /^BUILT\n/);
