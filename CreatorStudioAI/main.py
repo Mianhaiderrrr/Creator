@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import Literal, Any
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import os
@@ -1940,7 +1941,7 @@ def save_studio_project(request: StudioProjectSaveRequest):
     record = {
         "project_id": project_id,
         "name": name,
-        "saved_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "saved_at": datetime.now(timezone.utc).isoformat(),
         "snapshot": snapshot,
     }
     path = _studio_project_path(project_id)
