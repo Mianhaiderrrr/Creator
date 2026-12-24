@@ -365,20 +365,20 @@
             verifyParts[1] + ". " + verifyParts.slice(3).join(" ");
           return;
         }
-        if (raw && raw.indexOf("EXISTING_SEQUENCE\\n") === 0) {
-          var existingParts = raw.split(/\\r?\\n/);
+        if (raw && raw.indexOf("EXISTING_SEQUENCE\n") === 0) {
+          var existingParts = raw.split(/\r?\n/);
           planMessage.textContent = "No duplicate created. A sequence for this job already exists: " +
             existingParts[1] + ". Inspect it in Premiere before starting another edit.";
           return;
         }
-        if (raw && raw.indexOf("FAILED_PARTIAL\\n") === 0) {
-          var partialParts = raw.split(/\\r?\\n/);
+        if (raw && raw.indexOf("FAILED_PARTIAL\n") === 0) {
+          var partialParts = raw.split(/\r?\n/);
           planMessage.textContent = "Premiere stopped after creating " + partialParts[1] +
             " subclip(s). " + partialParts.slice(2).join(" ") +
             " Inspect the Project panel and remove only the identified generated subclips manually before retrying.";
           return;
         }
-        if (raw && raw.indexOf("BUILD_BUSY\\n") === 0) {
+        if (raw && raw.indexOf("BUILD_BUSY\n") === 0) {
           planMessage.textContent = "A timeline build is already running in Premiere. Wait for it to finish.";
           return;
         }
