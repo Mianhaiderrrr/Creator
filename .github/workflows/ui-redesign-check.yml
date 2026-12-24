@@ -31,5 +31,6 @@ jobs:
           node --check ../premiere_automation/cep_extension/panel.js
           node --check ../premiere_automation/cep_extension/cep_bridge.js
           node --check < ../premiere_automation/cep_extension/host.jsx
+          node ../tests/test_premiere_host.js
       - name: Type-check and build
         run: npm run build
