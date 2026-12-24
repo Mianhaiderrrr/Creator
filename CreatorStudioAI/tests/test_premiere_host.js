@@ -217,14 +217,14 @@ const partialSubclipHarness = createHarness({ subclipFailsAt: 2 });
 const partialSubclip = partialSubclipHarness.host.buildApprovedSequence(payload());
 assert.match(partialSubclip, /^FAILED_PARTIAL\n1\n/);
 assert.equal(partialSubclipHarness.sequenceCreationCalls, 0);
-assert.match(partialSubclipHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\\n1\\n/);
+assert.match(partialSubclipHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\n1\n/);
 assert.equal(partialSubclipHarness.subclipCalls.length, 2, "retry must not create duplicate orphaned subclips");
 
 const partialSequenceHarness = createHarness({ sequenceFails: true });
 const partialSequence = partialSequenceHarness.host.buildApprovedSequence(payload());
 assert.match(partialSequence, /^FAILED_PARTIAL\n2\n/);
 assert.equal(partialSequenceHarness.saveCalls, 0);
-assert.match(partialSequenceHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\\n2\\n/);
+assert.match(partialSequenceHarness.host.buildApprovedSequence(payload()), /^RECOVERY_REQUIRED\n2\n/);
 assert.equal(partialSequenceHarness.subclipCalls.length, 2, "retry must not duplicate subclips after sequence creation failure");
 
 process.stdout.write(
