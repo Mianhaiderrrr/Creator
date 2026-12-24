@@ -119,6 +119,8 @@ function App() {
   useState<ReferenceCategory>("Gaming");
   const [referenceLoading, setReferenceLoading] = useState(false);
   const [referenceMessage, setReferenceMessage] = useState("");
+  const [referenceSearch, setReferenceSearch] = useState("");
+  const [referenceStatusFilter, setReferenceStatusFilter] = useState<"all" | "completed" | "pending" | "processing" | "failed">("all");
   const videoRef = useRef<HTMLVideoElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
@@ -582,6 +584,20 @@ if (renderingVideo || savingApprovedEdits) return;
     selectedVideo?.width ?? null,
     selectedVideo?.height ?? null
   );
+
+  const filteredReferences = references.filter(reference => {
+    const query = referenceSearch.trim().toLocaleLowerCase();
+    const matchesQuery = !query ||
+      reference.original_name.toLocaleLowerCase().includes(query) ||
+      reference.category.toLocaleLowerCase().includes(query);
+    const matchesStatus = referenceStatusFilter === "all" ||
+      reference.analysis_status === referenceStatusFilter;
+    return matchesQuery && matchesStatus;
+  });
+
+  const analyzedReferenceCount = references.filter(
+    reference => reference.analysis_status === "completed"
+  ).length;
 
   const outputLabels: Record<OutputFormat, string> = {
     source: "Original",
@@ -2177,16 +2193,43 @@ if (renderingVideo || savingApprovedEdits) return;
         <p>{referenceMessage}</p>
       )}
 
-      <div style={{ marginTop: "20px" }}>
-        <strong>Saved References ({references.length})</strong>
+      <div style={{ marginTop: "20px", width: "100%", textAlign: "left" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <strong>Saved References ({references.length})</strong>
+          <small style={{ color: "#aaa5bd" }}>{analyzedReferenceCount} analyzed · {selectedReferenceIds.length} selected</small>
+        </div>
+
+        <input
+          type="search"
+          aria-label="Search reference videos"
+          placeholder="Search by name or category..."
+          value={referenceSearch}
+          onChange={event => setReferenceSearch(event.target.value)}
+          style={{ width: "100%", boxSizing: "border-box", marginTop: 10, padding: 9, borderRadius: 6 }}
+        />
+        <select
+          aria-label="Filter reference analysis status"
+          value={referenceStatusFilter}
+          onChange={event => setReferenceStatusFilter(event.target.value as typeof referenceStatusFilter)}
+          style={{ width: "100%", marginTop: 8, padding: 9, borderRadius: 6 }}
+        >
+          <option value="all">All analysis statuses</option>
+          <option value="completed">Analyzed and ready</option>
+          <option value="pending">Pending analysis</option>
+          <option value="processing">Analysis in progress</option>
+          <option value="failed">Analysis failed</option>
+        </select>
 
         {referenceLoading && <p>Working...</p>}
 
         {references.length === 0 && (
           <p>No reference videos uploaded yet.</p>
         )}
+        {references.length > 0 && filteredReferences.length === 0 && (
+          <p>No references match this search and status filter.</p>
+        )}
 
-        {references.map((reference) => (
+        {filteredReferences.map((reference) => (
           <div
             key={reference.reference_id}
             style={{
