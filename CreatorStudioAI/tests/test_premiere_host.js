@@ -207,7 +207,7 @@ const cleanInspection = cleanInspectionHarness.host.inspectRecovery(
   encodeURIComponent("12345678-1234-4234-8234-123456789abc") + "|" +
   encodeURIComponent("CreatorStudio Test") + "|2"
 );
-assert.match(cleanInspection, /^RECOVERY_REPORT\\nNO_PRIOR_BUILD\\n0\\n0\\n2\\n/);
+assert.match(cleanInspection, /^RECOVERY_REPORT\nNO_PRIOR_BUILD\n0\n0\n2\n/);
 assert.equal(cleanInspectionHarness.subclipCalls.length, 0);
 assert.equal(cleanInspectionHarness.sequenceCreationCalls, 0);
 
@@ -217,7 +217,7 @@ const orphanInspection = orphanInspectionHarness.host.inspectRecovery(
   encodeURIComponent("12345678-1234-4234-8234-123456789abc") + "|" +
   encodeURIComponent("CreatorStudio Test") + "|2"
 );
-assert.match(orphanInspection, /^RECOVERY_REPORT\\nORPHANED_SUBCLIPS\\n0\\n1\\n2\\n/);
+assert.match(orphanInspection, /^RECOVERY_REPORT\nORPHANED_SUBCLIPS\n0\n1\n2\n/);
 assert.equal(orphanInspectionHarness.subclipCalls.length, 2, "inspection must not create more subclips");
 assert.equal(orphanInspectionHarness.sequenceCreationCalls, 0, "inspection must not create a sequence");
 
@@ -227,7 +227,7 @@ const completedInspection = completedInspectionHarness.host.inspectRecovery(
   encodeURIComponent("12345678-1234-4234-8234-123456789abc") + "|" +
   encodeURIComponent("CreatorStudio Test") + "|2"
 );
-assert.match(completedInspection, /^RECOVERY_REPORT\\nCLEAN\\n1\\n2\\n2\\n/);
+assert.match(completedInspection, /^RECOVERY_REPORT\nCLEAN\n1\n2\n2\n/);
 assert.equal(completedInspectionHarness.sequenceCreationCalls, 1, "inspection must not create a duplicate sequence");
 assert.equal(completedInspectionHarness.subclipCalls.length, 2, "inspection must not create duplicate subclips");
 
