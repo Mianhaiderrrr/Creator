@@ -148,6 +148,18 @@ $._CreatorStudioAI._findProjectItem = function (bin, targetPath, depth) {
     return null;
 };
 
+/* Uses Premiere's sequence timebase for a sub-frame verification tolerance. */
+$._CreatorStudioAI._getFrameToleranceSeconds = function (sequence) {
+    var tolerance = 0.05;
+    try {
+        var ticksPerFrame = Number(sequence && sequence.timebase);
+        if (isFinite(ticksPerFrame) && ticksPerFrame > 0) {
+            tolerance = (ticksPerFrame / 254016000000) * 0.75;
+        }
+    } catch (timebaseError) {}
+    return tolerance;
+};
+
 /* Verifies that Premiere placed each generated clip at the expected
    contiguous timeline position and preserved each kept-range duration. */
 $._CreatorStudioAI._verifyTrackTimeline = function (track, ranges, toleranceSeconds) {
@@ -277,12 +289,13 @@ $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
         var videoCheck = { available: false, valid: false, reason: "Video track verification unavailable." };
         var audioCheck = { available: true, valid: true, reason: "" };
         if (sequence) {
+            var recoveryTolerance = $._CreatorStudioAI._getFrameToleranceSeconds(sequence);
             videoCheck = $._CreatorStudioAI._verifyTrackTimeline(
-                sequence.videoTracks && sequence.videoTracks[0], ranges, 0.05
+                sequence.videoTracks && sequence.videoTracks[0], ranges, recoveryTolerance
             );
             if (hasAudio) {
                 audioCheck = $._CreatorStudioAI._verifyTrackTimeline(
-                    sequence.audioTracks && sequence.audioTracks[0], ranges, 0.05
+                    sequence.audioTracks && sequence.audioTracks[0], ranges, recoveryTolerance
                 );
             }
         }
@@ -497,13 +510,7 @@ $._CreatorStudioAI._buildApprovedSequenceInternal = function (encodedPayload) {
         } catch (activeSequenceError) {}
 
         var verificationProblems = [];
-        var frameToleranceSeconds = 0.05;
-        try {
-            var ticksPerFrame = Number(sequence.timebase);
-            if (isFinite(ticksPerFrame) && ticksPerFrame > 0) {
-                frameToleranceSeconds = (ticksPerFrame / 254016000000) * 0.75;
-            }
-        } catch (timebaseError) {}
+        var frameToleranceSeconds = $._CreatorStudioAI._getFrameToleranceSeconds(sequence);
 
         var videoTimelineCheck = $._CreatorStudioAI._verifyTrackTimeline(
             sequence.videoTracks && sequence.videoTracks[0],
