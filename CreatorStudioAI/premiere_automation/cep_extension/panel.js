@@ -445,6 +445,13 @@
             existingParts[1] + ". Inspect it in Premiere before starting another edit.";
           return;
         }
+        if (raw && raw.indexOf("RECOVERY_REQUIRED\n") === 0) {
+          var recoveryParts = raw.split(/\\r?\\n/);
+          planMessage.textContent = "Recovery required: Premiere already contains " + recoveryParts[1] +
+            " generated subclip(s) from an earlier incomplete attempt. No duplicates were created. " +
+            recoveryParts.slice(2).join(" ");
+          return;
+        }
         if (raw && raw.indexOf("FAILED_PARTIAL\n") === 0) {
           var partialParts = raw.split(/\r?\n/);
           planMessage.textContent = "Premiere stopped after creating " + partialParts[1] +
