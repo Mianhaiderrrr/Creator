@@ -1,0 +1,40 @@
+name: CreatorStudio AI UI Redesign Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - premiere-hybrid-foundation
+  workflow_dispatch:
+
+# A feature-branch commit already updates its open PR. Running both push and
+# pull_request checks produced duplicate CI runs and duplicate notifications.
+concurrency:
+  group: creatorstudio-ui-redesign-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CreatorStudioAI/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: CreatorStudioAI/frontend/package-lock.json
+      - name: Check backend Python syntax
+        run: python -m py_compile ../main.py
+      - name: Install dependencies
+        run: npm ci
+      - name: Check Premiere CEP JavaScript syntax
+        run: |
+          node --check ../premiere_automation/cep_extension/panel.js
+          node --check ../premiere_automation/cep_extension/cep_bridge.js
+          node --check < ../premiere_automation/cep_extension/host.jsx
+          node ../tests/test_premiere_host.js
+      - name: Type-check and build
+        run: npm run build

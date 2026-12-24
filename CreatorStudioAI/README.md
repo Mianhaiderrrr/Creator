@@ -1,5 +1,16 @@
 # CreatorStudio AI Free Skill Library
 
+## Start the local application
+
+The project now includes a first one-click Windows startup path:
+
+1. Prepare the existing Python environment and install frontend dependencies once.
+2. Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\\install_desktop_shortcut.ps1`.
+3. Open **CreatorStudio AI** from the Desktop shortcut.
+
+The launcher starts/reuses the local backend and frontend, waits for readiness, and opens the browser. See [LOCAL_DESKTOP_LAUNCHER.md](LOCAL_DESKTOP_LAUNCHER.md) for prerequisites and limitations. This is a startup shortcut, not yet a packaged native desktop installer.
+
+
 This archive contains 51 specialist workflow skills and project instructions. It is a planning/agent-instruction library, **not a completed editor** and does not install FFmpeg, Python packages, AI models, Premiere Pro, CapCut, or OBS.
 
 ## Install

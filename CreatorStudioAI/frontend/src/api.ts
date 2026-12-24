@@ -116,6 +116,24 @@ export type EditingSuggestion = {
     | "needs_review"
     | "verified";
   visual_verification_reason?: string;
+  visual_context?: {
+    status: "context_only" | "unavailable";
+    matching_window_seconds: number;
+    frames: {
+      candidate_id?: number | string;
+      frame_label?: string;
+      timestamp_seconds: number;
+      distance_from_edit_seconds: number;
+      caption?: string;
+      primary_category?: string;
+      scene_tags?: string[];
+      classification_confidence?: string;
+      review_status?: string;
+      visually_verified?: boolean;
+    }[];
+    visually_verified: boolean;
+    note: string;
+  };
 };
 
 export type EditingPlan = {
@@ -133,6 +151,21 @@ export type EditingPlan = {
     title: string;
     detail: string;
   }[];
+  prompt_analysis?: {
+    status: string;
+    detected_intents: { intent: string; matched_terms: string[]; implementation_status: string }[];
+    not_supported_yet: string[];
+    execution_status: string;
+    recognized_count: number;
+    note: string;
+  };
+  creative_brief?: {
+    prompt: string;
+    director_preferences: Record<string, string | boolean>;
+    reference_ids: string[];
+    intensity: string;
+    remove_pauses: boolean;
+  };
   message: string;
 };
 
@@ -143,7 +176,9 @@ export async function createEditingPlan(
   jobId: string,
   removePauses: boolean = true,
   intensity: "Light" | "Balanced" | "Aggressive" = "Balanced",
-  referenceIds: string[] = []
+  referenceIds: string[] = [],
+  prompt: string = "",
+  directorPreferences: Record<string, string | boolean> = {}
 ): Promise<EditingPlan> {
   const response = await fetch(
     `${API_URL}/jobs/${jobId}/editing-plan`,
@@ -156,6 +191,8 @@ export async function createEditingPlan(
         remove_pauses: removePauses,
         intensity,
         reference_ids: referenceIds,
+        prompt,
+        director_preferences: directorPreferences,
       }),
     }
   );
@@ -370,4 +407,74 @@ export async function renderApprovedVideo(
   }
 
   return response.json();
+}
+
+
+export type LocalDiagnostics = {
+  backend: { available: boolean; detail: string };
+  ffmpeg: { available: boolean; path: string | null };
+  ffprobe: { available: boolean; path: string | null };
+  premiere_pro: { available: boolean; path: string | null };
+  cep_panel: { available: boolean; path: string | null };
+  note: string;
+};
+
+export async function getLocalDiagnostics(): Promise<LocalDiagnostics> {
+  const response = await fetch(`${API_URL}/diagnostics`);
+  if (!response.ok) {
+    throw new Error(`Local diagnostics failed: ${response.status}`);
+  }
+  return response.json();
+}
+
+
+export type StudioProjectSummary = {
+  project_id: string;
+  name: string;
+  saved_at: string | null;
+  source_name: string | null;
+};
+
+export async function listStudioProjects(): Promise<StudioProjectSummary[]> {
+  const response = await fetch(`${API_URL}/projects`);
+  if (!response.ok) throw new Error(`Could not load projects: ${response.status}`);
+  const result = await response.json();
+  return result.projects;
+}
+
+export async function saveStudioProject(
+  name: string,
+  snapshot: Record<string, unknown>
+): Promise<{ project_id: string; name: string; saved_at: string }> {
+  const response = await fetch(`${API_URL}/projects`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, snapshot }),
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not save project");
+  }
+  return response.json();
+}
+
+export async function getStudioProject(
+  projectId: string
+): Promise<{ project_id: string; name: string; saved_at: string; snapshot: Record<string, unknown> }> {
+  const response = await fetch(`${API_URL}/projects/${encodeURIComponent(projectId)}`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not open project");
+  }
+  return response.json();
+}
+
+export async function deleteStudioProject(projectId: string): Promise<void> {
+  const response = await fetch(`${API_URL}/projects/${encodeURIComponent(projectId)}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.detail || "Could not delete project");
+  }
 }

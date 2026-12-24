@@ -18,6 +18,13 @@ import {
   analyzeReference,
   type ReferenceCategory,
   type ReferenceVideo,
+  getLocalDiagnostics,
+  type LocalDiagnostics,
+  listStudioProjects,
+  saveStudioProject,
+  getStudioProject,
+  deleteStudioProject,
+  type StudioProjectSummary,
 } from "./api";
 
 
@@ -65,6 +72,7 @@ const tools = [
   ["◉", "Color Studio", "Correction and grading"],
   ["⇧", "Export", "Render final videos"],
   ["▤", "Reference Library", "Manage and analyze editing references"],
+  ["▣", "Projects", "Open and manage saved projects"],
 ];
 
 function formatDuration(seconds: number) {
@@ -119,6 +127,8 @@ function App() {
   useState<ReferenceCategory>("Gaming");
   const [referenceLoading, setReferenceLoading] = useState(false);
   const [referenceMessage, setReferenceMessage] = useState("");
+  const [referenceSearch, setReferenceSearch] = useState("");
+  const [referenceStatusFilter, setReferenceStatusFilter] = useState<"all" | "completed" | "pending" | "processing" | "failed">("all");
   const videoRef = useRef<HTMLVideoElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
@@ -161,6 +171,12 @@ function App() {
   const [renderError, setRenderError] = useState("");
   const [exportingPremiere, setExportingPremiere] = useState(false);
   const [premiereExportMessage, setPremiereExportMessage] = useState("");
+  const [localDiagnostics, setLocalDiagnostics] = useState<LocalDiagnostics | null>(null);
+  const [diagnosticsLoading, setDiagnosticsLoading] = useState(false);
+  const [diagnosticsError, setDiagnosticsError] = useState("");
+  const [studioProjects, setStudioProjects] = useState<StudioProjectSummary[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(false);
+  const [projectsError, setProjectsError] = useState("");
   const [premiereSequenceFormat, setPremiereSequenceFormat] =
   useState<"source" | "vertical" | "landscape" | "square">("source");
 
@@ -202,6 +218,191 @@ function App() {
     setShowQuestionnaire(false);
     setEditingBriefSaved(true);
     setStatus("Editing preferences saved successfully");
+  }
+
+  async function saveProjectSnapshot(saveToLibrary = false) {
+    const snapshot = {
+      format: "creatorstudio-project-snapshot",
+      schema_version: 1,
+      saved_at: new Date().toISOString(),
+      project_name: project.trim() || "Untitled Project",
+      source_video: selectedVideo ? {
+        original_name: selectedVideo.original_name,
+        filename: selectedVideo.filename,
+        duration_seconds: selectedVideo.duration,
+        size_bytes: selectedVideo.size_bytes,
+        width: selectedVideo.width,
+        height: selectedVideo.height,
+      } : null,
+      creative_brief: {
+        prompt,
+        director_preferences: directorPreferences,
+        output_format: outputFormat,
+        transcription_language: language,
+        selected_reference_ids: selectedReferenceIds,
+      },
+      transcription: {
+        job_id: transcriptionJobId,
+        transcript_available: Boolean(transcript),
+      },
+      editing_review: editingPlan ? {
+        job_id: editingPlan.job_id,
+        summary: editingPlan.summary,
+        decisions: editingPlan.suggestions.map(item => ({
+          id: item.id,
+          status: approvedSuggestions.includes(item.id)
+            ? "approved"
+            : rejectedSuggestions.includes(item.id)
+              ? "rejected"
+              : modifiedSuggestions.includes(item.id)
+                ? "modified"
+                : "pending",
+          from_s: modifiedRanges[item.id]?.from_s ?? item.from_s,
+          to_s: modifiedRanges[item.id]?.to_s ?? item.to_s,
+        })),
+      } : null,
+      limitations: [
+        "This snapshot stores project settings and review decisions, not source media.",
+        "It is not a complete editable Premiere Pro project.",
+        "Restoration rebuilds supported settings only; source media and transcription sessions must be reloaded.",
+        "Editing decisions are retained in the snapshot record for reference but are not reattached to a regenerated editing plan.",
+      ],
+    };
+    if (saveToLibrary) {
+      try {
+        await saveStudioProject(project.trim() || "Untitled Project", snapshot);
+        await refreshStudioProjects();
+        setStatus("Project saved to the local project library.");
+        return;
+      } catch (error) {
+        setStatus(error instanceof Error ? `Project library save failed: ${error.message}` : "Project library save failed.");
+        return;
+      }
+    }
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    const safeName = (project.trim() || "creatorstudio-project")
+      .replace(/[^a-z0-9_-]+/gi, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase() || "creatorstudio-project";
+    anchor.href = url;
+    anchor.download = `${safeName}.creatorstudio.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (!saveToLibrary) setStatus("Project snapshot downloaded. Source media remains in your media folder.");
+  }
+
+  async function refreshStudioProjects() {
+    setProjectsLoading(true);
+    setProjectsError("");
+    try {
+      setStudioProjects(await listStudioProjects());
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not load saved projects.");
+    } finally {
+      setProjectsLoading(false);
+    }
+  }
+
+  async function openStudioProject(projectId: string) {
+    try {
+      const record = await getStudioProject(projectId);
+      const file = new File([JSON.stringify(record.snapshot)], `${record.name}.creatorstudio.json`, { type: "application/json" });
+      await restoreProjectSnapshot(file);
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not open project.");
+    }
+  }
+
+  async function removeStudioProject(projectId: string) {
+    if (!window.confirm("Delete this saved project entry? Source video files will not be deleted.")) return;
+    try {
+      await deleteStudioProject(projectId);
+      await refreshStudioProjects();
+      setStatus("Saved project entry deleted. Source media was not deleted.");
+    } catch (error) {
+      setProjectsError(error instanceof Error ? error.message : "Could not delete project.");
+    }
+  }
+
+  async function restoreProjectSnapshot(file: File) {
+    try {
+      if (file.size > 2 * 1024 * 1024) {
+        throw new Error("Snapshot file is unexpectedly large.");
+      }
+      const snapshot = JSON.parse(await file.text()) as Record<string, unknown>;
+      if (
+        snapshot.format !== "creatorstudio-project-snapshot" ||
+        snapshot.schema_version !== 1 ||
+        typeof snapshot.project_name !== "string" ||
+        !snapshot.creative_brief ||
+        typeof snapshot.creative_brief !== "object"
+      ) {
+        throw new Error("This is not a supported CreatorStudio AI snapshot.");
+      }
+      const brief = snapshot.creative_brief as Record<string, unknown>;
+      const preferences = brief.director_preferences;
+      const allowedFormats: OutputFormat[] = ["source", "9:16", "16:9", "1:1"];
+      const allowedLanguages: TranscriptionLanguage[] = ["en", "hi"];
+      if (
+        !preferences || typeof preferences !== "object" ||
+        typeof brief.prompt !== "string" || brief.prompt.length > 4000
+      ) {
+        throw new Error("Snapshot creative brief is invalid.");
+      }
+      const candidate = preferences as Record<string, unknown>;
+      const restoredPreferences: DirectorPreferences = {
+        videoType: typeof candidate.videoType === "string" ? candidate.videoType : initialPreferences.videoType,
+        platform: typeof candidate.platform === "string" ? candidate.platform : initialPreferences.platform,
+        style: typeof candidate.style === "string" ? candidate.style : initialPreferences.style,
+        intensity: typeof candidate.intensity === "string" ? candidate.intensity : initialPreferences.intensity,
+        removePauses: typeof candidate.removePauses === "boolean" ? candidate.removePauses : initialPreferences.removePauses,
+        removeMistakes: typeof candidate.removeMistakes === "boolean" ? candidate.removeMistakes : initialPreferences.removeMistakes,
+        captions: typeof candidate.captions === "string" ? candidate.captions : initialPreferences.captions,
+        createClips: typeof candidate.createClips === "boolean" ? candidate.createClips : initialPreferences.createClips,
+        targetDuration: typeof candidate.targetDuration === "string" ? candidate.targetDuration : initialPreferences.targetDuration,
+      };
+      setProject(snapshot.project_name.slice(0, 120));
+      setPrompt(brief.prompt);
+      setDirectorPreferences(restoredPreferences);
+      setOutputFormat(allowedFormats.includes(brief.output_format as OutputFormat) ? brief.output_format as OutputFormat : "source");
+      setLanguage(allowedLanguages.includes(brief.transcription_language as TranscriptionLanguage) ? brief.transcription_language as TranscriptionLanguage : "en");
+      const restoredIds = Array.isArray(brief.selected_reference_ids)
+        ? brief.selected_reference_ids.filter((id): id is string => typeof id === "string")
+        : [];
+      setSelectedReferenceIds(restoredIds.filter(id => references.some(reference => reference.reference_id === id)));
+      setEditingBriefSaved(false);
+      setEditingPlan(null);
+      setTranscriptionJobId(null);
+      setTranscript("");
+      setApprovedSuggestions([]);
+      setRejectedSuggestions([]);
+      setModifiedSuggestions([]);
+      setModifiedRanges({});
+      setRenderedVideo(null);
+      setStatus("Project settings restored. Re-import the source video and run transcription/planning to rebuild its working session.");
+    } catch (error) {
+      setStatus(error instanceof Error ? `Snapshot restore failed: ${error.message}` : "Snapshot restore failed.");
+    }
+  }
+
+  async function runLocalDiagnostics() {
+    setDiagnosticsLoading(true);
+    setDiagnosticsError("");
+    try {
+      const result = await getLocalDiagnostics();
+      setLocalDiagnostics(result);
+      setStatus("Local prerequisite checks completed. Review each result below.");
+    } catch (error) {
+      setDiagnosticsError(error instanceof Error ? error.message : "Could not check local prerequisites.");
+    } finally {
+      setDiagnosticsLoading(false);
+    }
   }
 
   async function togglePlayback() {
@@ -269,8 +470,24 @@ function App() {
     setIsPlaying(false);
     setPlayerError("");
     setTranscript("");
+    setTranscriptionJobId(null);
+    setTranscribing(false);
+    setEditingPlan(null);
+    setPlanError("");
+    setPlanLoading(false);
+    setApprovedSuggestions([]);
+    setRejectedSuggestions([]);
+    setModifiedSuggestions([]);
+    setModifiedRanges({});
+    setSavingApprovedEdits(false);
+    setSaveApprovedMessage("");
+    setSaveApprovedError("");
+    setRenderingVideo(false);
+    setRenderedVideo(null);
+    setRenderError("");
+    setPremiereExportMessage("");
     setEditingBriefSaved(false);
-    setStatus(`Detected: ${getVideoFormat(asset.width, asset.height)}`);
+    setStatus(`Selected new source: ${asset.original_name}. Previous transcript and review decisions were cleared.`);
   }
 
 
@@ -422,7 +639,9 @@ setPlanError("");
       transcriptionJobId,
       directorPreferences.removePauses,
       directorPreferences.intensity as "Light" | "Balanced" | "Aggressive",
-      selectedReferenceIds
+      selectedReferenceIds,
+      prompt,
+      directorPreferences
     );
 
     setEditingPlan(plan);
@@ -529,11 +748,23 @@ if (renderingVideo || savingApprovedEdits) return;
   setPremiereExportMessage("");
 
   try {
+    if (!editingPlan || !allSuggestionsReviewed) {
+      throw new Error("Review every suggestion as approved, rejected, or modified before creating the Premiere handoff.");
+    }
+
+    // The XML endpoint consumes the persisted approval ledger.
+    // Save the current UI decisions first so the export cannot use stale approvals.
+    await saveApprovedEdits(
+      transcriptionJobId,
+      approvedSuggestions,
+      buildEditingDecisions()
+    );
+
     const result = await exportPremiereXML(
-  transcriptionJobId,
-  premiereSequenceFormat,
-  premiereScaleMode
-);
+      transcriptionJobId,
+      premiereSequenceFormat,
+      premiereScaleMode
+    );
 
     setPremiereExportMessage(
       `XML created successfully: ${result.clip_count} clips, ${result.duration_seconds}s`
@@ -560,9 +791,53 @@ if (renderingVideo || savingApprovedEdits) return;
     setStatus(`Output format selected: ${labels[format]}`);
   }
 
+  function navigateTo(name: string) {
+    setActive(name);
+    const destinations: Record<string, string> = {
+      "Media": "media-library",
+      "AI Director": "ai-director",
+      "Motion Graphics": "workspace-tools",
+      "Audio Studio": "workspace-tools",
+      "Subtitles": "workspace-tools",
+      "Color Studio": "workspace-tools",
+      "Export": "review-export",
+      "Reference Library": "workspace-tools",
+      "Projects": "workspace-tools",
+      "Premiere Pro": "workspace-tools",
+    };
+    if (name === "Projects") void refreshStudioProjects();
+    const target = document.getElementById(destinations[name] || "media-library");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const detectedFormat = getVideoFormat(
     selectedVideo?.width ?? null,
     selectedVideo?.height ?? null
+  );
+
+  const filteredReferences = references.filter(reference => {
+    const query = referenceSearch.trim().toLocaleLowerCase();
+    const matchesQuery = !query ||
+      reference.original_name.toLocaleLowerCase().includes(query) ||
+      reference.category.toLocaleLowerCase().includes(query);
+    const matchesStatus = referenceStatusFilter === "all" ||
+      reference.analysis_status === referenceStatusFilter;
+    return matchesQuery && matchesStatus;
+  });
+
+  const analyzedReferenceCount = references.filter(
+    reference => reference.analysis_status === "completed"
+  ).length;
+
+  const reviewedSuggestionCount = editingPlan
+    ? editingPlan.suggestions.filter(suggestion =>
+        approvedSuggestions.includes(suggestion.id) ||
+        rejectedSuggestions.includes(suggestion.id) ||
+        modifiedSuggestions.includes(suggestion.id)
+      ).length
+    : 0;
+  const allSuggestionsReviewed = Boolean(
+    editingPlan && reviewedSuggestionCount === editingPlan.suggestions.length
   );
 
   const outputLabels: Record<OutputFormat, string> = {
@@ -595,13 +870,34 @@ if (renderingVideo || savingApprovedEdits) return;
           <span className="online"><i /> LOCAL MODE</span>
           <button
             className="save-btn"
-            onClick={() => setStatus("Project save feature coming next")}
+            onClick={() => void saveProjectSnapshot()}
+            title="Download project settings and AI Director configuration"
+          >
+            Export Snapshot
+          </button>
+          <button
+            className="save-btn"
+            onClick={() => void saveProjectSnapshot(true)}
+            title="Save this project to the local project library"
           >
             Save Project
           </button>
+          <label className="save-btn" style={{ cursor: "pointer" }} title="Restore project settings from a CreatorStudio snapshot">
+            Restore Settings
+            <input
+              type="file"
+              accept=".json,.creatorstudio.json,application/json"
+              hidden
+              onChange={event => {
+                const file = event.target.files?.[0];
+                if (file) void restoreProjectSnapshot(file);
+                event.target.value = "";
+              }}
+            />
+          </label>
           <button
             className="export-btn"
-            onClick={() => setActive("Export")}
+            onClick={() => navigateTo("Export")}
           >
             Export Video →
           </button>
@@ -617,7 +913,7 @@ if (renderingVideo || savingApprovedEdits) return;
               key={name}
               title={description}
               className={active === name ? "nav-item selected" : "nav-item"}
-              onClick={() => setActive(name)}
+              onClick={() => navigateTo(name)}
             >
               <span className="nav-icon">{icon}</span>
               {name}
@@ -626,7 +922,7 @@ if (renderingVideo || savingApprovedEdits) return;
 
           <div className="side-label integration-label">INTEGRATIONS</div>
 
-          <button className="nav-item" onClick={() => setStatus("Premiere Pro integration: setup pending")}>
+          <button className={active === "Premiere Pro" ? "nav-item selected" : "nav-item"} onClick={() => navigateTo("Premiere Pro")}>
             ◉ Premiere Pro
           </button>
 
@@ -672,7 +968,7 @@ if (renderingVideo || savingApprovedEdits) return;
           </div>
 
           <div className="work-grid">
-            <section className="panel monitor">
+            <section id="media-preview" className="panel monitor">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">01 / MONITOR</span>
@@ -926,7 +1222,7 @@ if (renderingVideo || savingApprovedEdits) return;
               </div>
             </section>
 
-            <section className="panel director">
+            <section id="ai-director" className="panel director">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">02 / INTELLIGENCE</span>
@@ -947,9 +1243,17 @@ if (renderingVideo || savingApprovedEdits) return;
 
               <textarea
                 value={prompt}
-                onChange={e => setPrompt(e.target.value)}
-                placeholder="Describe your editing vision. Example: Make my gaming video exciting with clean cuts and captions..."
+                onChange={e => {
+                  setPrompt(e.target.value.slice(0, 4000));
+                  setEditingBriefSaved(false);
+                }}
+                maxLength={4000}
+                placeholder="Describe your editing vision. Example: Keep the story intact, tighten long pauses, use clean animated captions, and create a strong opening..."
               />
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, color: "#aaa5bd", fontSize: 11, marginTop: 5 }}>
+                <span>Saved with the editing plan for review.</span>
+                <span>{prompt.length}/4000</span>
+              </div>
 
               <button
                 onClick={startNewEdit}
@@ -1139,7 +1443,58 @@ if (renderingVideo || savingApprovedEdits) return;
                     </span>
                   </div>
 
-                                    {editingPlan.reference_recommendations &&
+                                    {editingPlan.prompt_analysis && (
+                    <div style={{
+                      marginTop: 16,
+                      padding: 12,
+                      background: "#211e32",
+                      border: "1px solid #514574",
+                      borderRadius: 8,
+                    }}>
+                      <strong style={{ color: "#a995ed", fontSize: 13 }}>
+                        PROMPT UNDERSTANDING CHECK
+                      </strong>
+                      <p style={{ color: "#d1cce0", fontSize: 12, margin: "8px 0" }}>
+                        {editingPlan.prompt_analysis.recognized_count > 0
+                          ? `Detected ${editingPlan.prompt_analysis.recognized_count} topic indicator(s) in your instructions.`
+                          : "No supported topic indicators were detected in the prompt."}
+                      </p>
+                      {editingPlan.prompt_analysis.detected_intents.length > 0 ? (
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                          {editingPlan.prompt_analysis.detected_intents.map(item => (
+                            <span key={item.intent} title={item.matched_terms.join(", ")} style={{
+                              display: "inline-flex",
+                              flexDirection: "column",
+                              gap: 3,
+                              padding: "6px 8px",
+                              borderRadius: 5,
+                              background: item.implementation_status === "not_supported_yet" ? "#3a3028" : "#30294a",
+                              color: item.implementation_status === "not_supported_yet" ? "#e7c69f" : "#d8cdfd",
+                              fontSize: 11,
+                            }}>
+                              <strong>{item.intent.replaceAll("_", " ")}</strong>
+                              <small>{item.implementation_status.replaceAll("_", " ")}</small>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p style={{ color: "#e7c69f", fontSize: 11 }}>
+                          The prompt is saved, but no topic tag was identified.
+                        </p>
+                      )}
+                      {editingPlan.prompt_analysis.not_supported_yet.length > 0 && (
+                        <p style={{ color: "#e7c69f", fontSize: 11, margin: "8px 0 0" }}>
+                          Not available yet: {editingPlan.prompt_analysis.not_supported_yet.map(value => value.replaceAll("_", " ")).join(", ")}.
+                        </p>
+                      )}
+                      <p style={{ color: "#e7c69f", fontSize: 11, margin: "10px 0 0" }}>
+                        Not executed: these are keyword-based indicators, not full natural-language understanding.
+                        They do not create timeline edits. Review and approve every actual editing suggestion.
+                      </p>
+                    </div>
+                  )}
+
+                  {editingPlan.reference_recommendations &&
                     editingPlan.reference_recommendations.length > 0 && (
                       <div style={{
                         marginTop: 16,
@@ -1212,9 +1567,13 @@ if (renderingVideo || savingApprovedEdits) return;
       to_s: suggestion.to_s,
     };
 
-    const duration =
-      suggestion.duration_seconds ??
-      (suggestion.to_s - suggestion.from_s);
+    const duration = Math.max(0, currentRange.to_s - currentRange.from_s);
+    const validModifiedRange =
+      Number.isFinite(currentRange.from_s) &&
+      Number.isFinite(currentRange.to_s) &&
+      currentRange.from_s >= 0 &&
+      currentRange.to_s > currentRange.from_s &&
+      (!selectedVideo || currentRange.to_s <= selectedVideo.duration);
 
     return (
       <div
@@ -1254,7 +1613,7 @@ if (renderingVideo || savingApprovedEdits) return;
           fontSize: 12,
           margin: "10px 0",
         }}>
-          {suggestion.from_s.toFixed(2)}s - {suggestion.to_s.toFixed(2)}s
+          {currentRange.from_s.toFixed(2)}s - {currentRange.to_s.toFixed(2)}s
           {" | "}
           Duration: {duration.toFixed(2)}s
         </p>
@@ -1285,11 +1644,14 @@ if (renderingVideo || savingApprovedEdits) return;
 
           <div>
             <strong style={{ color: "#a995ed", fontSize: 10 }}>
-              REVIEW STATUS
+              YOUR DECISION
             </strong>
-            <p style={{ color: "white", fontSize: 11, margin: "4px 0" }}>
-              {(suggestion.review_status || "pending").toUpperCase()}
+            <p style={{ color: approved ? "#72d6a8" : rejected ? "#ff9b9b" : modified ? "#f0c878" : "#e5c477", fontSize: 11, margin: "4px 0", fontWeight: 700 }}>
+              {approved ? "APPROVED" : rejected ? "REJECTED" : modified ? "MODIFIED — REVIEW RANGE" : "PENDING YOUR REVIEW"}
             </p>
+            <span style={{ color: "#aaa5bd", fontSize: 10 }}>
+              Planner status: {(suggestion.review_status || "pending").toUpperCase()}
+            </span>
           </div>
         </div>
 
@@ -1330,6 +1692,16 @@ if (renderingVideo || savingApprovedEdits) return;
             }}>
               Type: {suggestion.evidence.type}
             </p>
+            {suggestion.evidence.reason && (
+              <p style={{ color: "#d1cce0", fontSize: 11, margin: "5px 0" }}>
+                Evidence note: {suggestion.evidence.reason}
+              </p>
+            )}
+            {suggestion.evidence.transcript_text && (
+              <p style={{ color: "#d1cce0", fontSize: 11, margin: "5px 0" }}>
+                Nearby transcript: “{suggestion.evidence.transcript_text}”
+              </p>
+            )}
           </div>
         )}
 
@@ -1381,6 +1753,55 @@ if (renderingVideo || savingApprovedEdits) return;
           </p>
         </div>
 
+        {suggestion.visual_context && (
+          <div style={{
+            marginTop: 10,
+            padding: 10,
+            background: "#211e32",
+            border: "1px solid #514574",
+            borderRadius: 6,
+          }}>
+            <strong style={{ color: "#b9a8f5", fontSize: 11 }}>
+              NEARBY VISUAL CONTEXT
+            </strong>
+            <p style={{ color: "#aaa5bd", fontSize: 10, margin: "5px 0" }}>
+              {suggestion.visual_context.note}
+            </p>
+            {suggestion.visual_context.frames.length > 0 ? (
+              suggestion.visual_context.frames.slice(0, 4).map((frame, index) => (
+                <div key={`${frame.candidate_id ?? "frame"}-${frame.timestamp_seconds}-${index}`} style={{
+                  marginTop: 7,
+                  paddingTop: 7,
+                  borderTop: "1px solid #514574",
+                }}>
+                  <strong style={{ color: "#d8cdfd", fontSize: 10 }}>
+                    {frame.timestamp_seconds.toFixed(2)}s
+                    {frame.primary_category && frame.primary_category !== "unknown"
+                      ? ` · ${frame.primary_category}` : ""}
+                  </strong>
+                  {frame.caption && (
+                    <p style={{ color: "#d1cce0", fontSize: 11, margin: "3px 0" }}>
+                      {frame.caption}
+                    </p>
+                  )}
+                  {Array.isArray(frame.scene_tags) && frame.scene_tags.length > 0 && (
+                    <p style={{ color: "#aaa5bd", fontSize: 10, margin: 0 }}>
+                      Tags: {frame.scene_tags.join(", ")}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <p style={{ color: "#aaa5bd", fontSize: 11, margin: "5px 0 0" }}>
+                No nearby visual observations were available.
+              </p>
+            )}
+            <p style={{ color: "#e7c69f", fontSize: 10, margin: "8px 0 0" }}>
+              Context only — not visual verification and not proof that the cut is safe.
+            </p>
+          </div>
+        )}
+
         {Array.isArray(suggestion.validation_warnings) &&
           suggestion.validation_warnings.length > 0 && (
             <div style={{
@@ -1404,6 +1825,12 @@ if (renderingVideo || savingApprovedEdits) return;
               ))}
             </div>
           )}
+
+        {modified && !validModifiedRange && (
+          <p style={{ color: "#ffb4a8", fontSize: 11, margin: "8px 0" }}>
+            Invalid modified range. Start and end must be valid, end must be after start, and the range must stay within the selected source video's duration.
+          </p>
+        )}
 
         {modified && (
           <div style={{
@@ -1595,7 +2022,7 @@ if (renderingVideo || savingApprovedEdits) return;
 
     <button
   onClick={handlePremiereExport}
-  disabled={exportingPremiere || approvedSuggestions.length === 0}
+  disabled={exportingPremiere || !allSuggestionsReviewed || !transcriptionJobId}
   style={{
     padding: "10px 16px",
     borderRadius: 8,
@@ -1606,9 +2033,17 @@ if (renderingVideo || savingApprovedEdits) return;
     marginLeft: 10,
   }}
 >
-  {exportingPremiere ? "Creating XML..." : "Export to Premiere Pro"}
+  {exportingPremiere ? "Creating XML..." : "Create Premiere XML"}
 </button>
 
+    <p style={{ color: "#aaa5bd", fontSize: 11, marginTop: 9 }}>
+      Creates an XML interchange file from saved decisions. Import it into Premiere Pro, or use the CreatorStudio AI CEP panel to build an approved native timeline. This button does not remotely control Premiere.
+    </p>
+    {editingPlan && !allSuggestionsReviewed && (
+      <p style={{ color: "#e7c69f", fontSize: 11 }}>
+        Review progress: {reviewedSuggestionCount}/{editingPlan.suggestions.length}. Every suggestion needs an explicit decision before handoff.
+      </p>
+    )}
     {premiereExportMessage && (
   <p style={{ color: "#a995ed", fontSize: 13 }}>
     {premiereExportMessage}
@@ -1887,7 +2322,7 @@ if (renderingVideo || savingApprovedEdits) return;
           </div>
 
           <div className="lower-grid">
-            <section className="panel media">
+            <section id="media-library" className="panel media">
               <div className="panel-header">
                 <div>
                   <span className="eyebrow">03 / ASSETS</span>
@@ -1980,7 +2415,7 @@ if (renderingVideo || savingApprovedEdits) return;
             </section>
 
 
-<section className="panel properties">
+<section id="workspace-tools" className="panel properties">
   <div className="panel-header">
     <div>
       <span className="eyebrow">04 / WORKSPACE</span>
@@ -1989,7 +2424,96 @@ if (renderingVideo || savingApprovedEdits) return;
     <span className="panel-menu">•••</span>
   </div>
 
-  {active === "Reference Library" ? (
+  {active === "Projects" ? (
+    <div className="property-content">
+      <div className="property-icon">▣</div>
+      <strong>Local Project Library</strong>
+      <p>Save and reopen CreatorStudio project settings on this computer. Source videos and full Premiere projects are not copied into these project records.</p>
+      <button type="button" onClick={() => void refreshStudioProjects()} disabled={projectsLoading}>
+        {projectsLoading ? "Refreshing..." : "Refresh Projects"}
+      </button>
+      {projectsError && <p role="alert">{projectsError}</p>}
+      {studioProjects.length === 0 && !projectsLoading && <p>No saved projects loaded. Select Refresh Projects to check the local library.</p>}
+      <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
+        {studioProjects.map(item => (
+          <div key={item.project_id} style={{ padding: 12, border: "1px solid #49415f", borderRadius: 8 }}>
+            <strong>{item.name}</strong>
+            <p style={{ margin: "6px 0" }}>Source: {item.source_name || "Not selected"}</p>
+            <small>{item.saved_at ? new Date(item.saved_at).toLocaleString() : "Saved time unavailable"}</small>
+            <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+              <button type="button" onClick={() => void openStudioProject(item.project_id)}>Open</button>
+              <button type="button" onClick={() => void removeStudioProject(item.project_id)}>Delete Entry</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <small>Opening restores supported settings. Re-import footage and regenerate transcription/editing plans. Deleting an entry never deletes source media.</small>
+    </div>
+  ) : active === "Premiere Pro" ? (
+    <div className="property-content">
+      <div className="property-icon">◉</div>
+      <strong>Premiere Pro connection diagnostics</strong>
+      <p>Check whether the local backend can see the required media tools, Premiere installation and CreatorStudio CEP panel.</p>
+      <button type="button" onClick={() => void runLocalDiagnostics()} disabled={diagnosticsLoading}>
+        {diagnosticsLoading ? "Checking local setup..." : "Run Diagnostics"}
+      </button>
+      {diagnosticsError && <p role="alert">{diagnosticsError}</p>}
+      {localDiagnostics && (
+        <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
+          {([
+            ["Backend", localDiagnostics.backend],
+            ["FFmpeg", localDiagnostics.ffmpeg],
+            ["FFprobe", localDiagnostics.ffprobe],
+            ["Premiere Pro", localDiagnostics.premiere_pro],
+            ["CEP Panel", localDiagnostics.cep_panel],
+          ] as const).map(([label, item]) => (
+            <div key={label} style={{ padding: 10, border: "1px solid #49415f", borderRadius: 8 }}>
+              <strong>{label}: {item.available ? "Detected" : "Not detected"}</strong>
+              {"detail" in item && <p>{item.detail}</p>}
+              {"path" in item && item.path && <small style={{ overflowWrap: "anywhere" }}>{item.path}</small>}
+            </div>
+          ))}
+          <small>{localDiagnostics.note}</small>
+        </div>
+      )}
+    </div>
+  ) : active === "Subtitles" ? (
+    <div className="property-content">
+      <div className="property-icon">CC</div>
+      <strong>Transcript and subtitle workspace</strong>
+      <p>{transcript ? "Transcript loaded for the current transcription job." : "Import footage and run transcription in AI Director to make transcript text available here."}</p>
+      {transcript ? (
+        <pre style={{ whiteSpace: "pre-wrap", maxHeight: 360, overflow: "auto" }}>{transcript}</pre>
+      ) : (
+        <button type="button" onClick={() => navigateTo("AI Director")}>Open AI Director</button>
+      )}
+      <small>Subtitle styling, timing edits and SRT export are not connected yet.</small>
+    </div>
+  ) : active === "Motion Graphics" ? (
+    <div className="property-content">
+      <div className="property-icon">◈</div>
+      <strong>Motion graphics workspace</strong>
+      <p>Reference analysis can identify motion-graphics styles. Automatic title, animation and Premiere graphics placement are not yet enabled.</p>
+      <p>Analyzed motion-graphics references: {references.filter(item => item.category === "Motion_Graphics" && item.analysis_status === "completed").length}</p>
+      <button type="button" onClick={() => navigateTo("Reference Library")}>Manage Motion Graphics References</button>
+    </div>
+  ) : active === "Audio Studio" ? (
+    <div className="property-content">
+      <div className="property-icon">♫</div>
+      <strong>Audio workspace</strong>
+      <p>Audio analysis currently supports reference profiling and transcription preparation. Music placement, mixing and audio-effect execution are not connected yet.</p>
+      <p>{transcript ? "A transcript is available for the selected source." : "No transcript is loaded for the current source."}</p>
+      <button type="button" onClick={() => navigateTo("AI Director")}>Open source analysis</button>
+    </div>
+  ) : active === "Color Studio" ? (
+    <div className="property-content">
+      <div className="property-icon">◉</div>
+      <strong>Color workspace</strong>
+      <p>Color grading controls are not connected yet. Source media remains unchanged; no color effects are applied by this panel.</p>
+      <p>Selected source: {selectedVideo?.original_name || "None"}</p>
+      <p>Resolution: {selectedVideo?.width && selectedVideo?.height ? `${selectedVideo.width} × ${selectedVideo.height}` : "Not available"}</p>
+    </div>
+  ) : active === "Reference Library" ? (
     <div className="property-content">
       <div className="property-icon">▤</div>
       <strong>Reference Video Library</strong>
@@ -2042,16 +2566,43 @@ if (renderingVideo || savingApprovedEdits) return;
         <p>{referenceMessage}</p>
       )}
 
-      <div style={{ marginTop: "20px" }}>
-        <strong>Saved References ({references.length})</strong>
+      <div style={{ marginTop: "20px", width: "100%", textAlign: "left" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <strong>Saved References ({references.length})</strong>
+          <small style={{ color: "#aaa5bd" }}>{analyzedReferenceCount} analyzed · {selectedReferenceIds.length} selected</small>
+        </div>
+
+        <input
+          type="search"
+          aria-label="Search reference videos"
+          placeholder="Search by name or category..."
+          value={referenceSearch}
+          onChange={event => setReferenceSearch(event.target.value)}
+          style={{ width: "100%", boxSizing: "border-box", marginTop: 10, padding: 9, borderRadius: 6 }}
+        />
+        <select
+          aria-label="Filter reference analysis status"
+          value={referenceStatusFilter}
+          onChange={event => setReferenceStatusFilter(event.target.value as typeof referenceStatusFilter)}
+          style={{ width: "100%", marginTop: 8, padding: 9, borderRadius: 6 }}
+        >
+          <option value="all">All analysis statuses</option>
+          <option value="completed">Analyzed and ready</option>
+          <option value="pending">Pending analysis</option>
+          <option value="processing">Analysis in progress</option>
+          <option value="failed">Analysis failed</option>
+        </select>
 
         {referenceLoading && <p>Working...</p>}
 
         {references.length === 0 && (
           <p>No reference videos uploaded yet.</p>
         )}
+        {references.length > 0 && filteredReferences.length === 0 && (
+          <p>No references match this search and status filter.</p>
+        )}
 
-        {references.map((reference) => (
+        {filteredReferences.map((reference) => (
           <div
             key={reference.reference_id}
             style={{
@@ -2119,7 +2670,7 @@ if (renderingVideo || savingApprovedEdits) return;
 </section>
           </div>
 
-          <section className="panel timeline">
+          <section id="review-export" className="panel timeline">
             <div className="panel-header">
               <div>
                 <span className="eyebrow">05 / SEQUENCER</span>
@@ -2134,6 +2685,9 @@ if (renderingVideo || savingApprovedEdits) return;
               </div>
             </div>
 
+            <p style={{ color: "#aaa5bd", fontSize: 11, margin: "0 0 10px" }}>
+              Workspace preview only. Native clip placement and timeline execution happen in Premiere Pro after all suggestions are reviewed and saved.
+            </p>
             <div className="ruler">
               <span>00:00</span>
               <span>00:10</span>

@@ -4,7 +4,8 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from typing import Literal
+from typing import Literal, Any
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import os
@@ -23,7 +24,7 @@ app = FastAPI(title="CreatorStudio AI")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "null"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "null"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -155,6 +156,11 @@ def get_or_restore_job(job_id):
         return None
 
 
+class StudioProjectSaveRequest(BaseModel):
+    name: str
+    snapshot: dict[str, Any]
+
+
 class TranscriptionRequest(BaseModel):
     filename: str
     language: Literal["en", "hi"] = "en"
@@ -162,6 +168,10 @@ class EditingPlanRequest(BaseModel):
     remove_pauses: bool = True
     intensity: Literal["Light", "Balanced", "Aggressive"] = "Balanced"
     reference_ids: list[str] = []
+    # The brief is persisted with the project for review and future execution.
+    # Existing clients remain compatible because both fields are optional.
+    prompt: str = ""
+    director_preferences: dict[str, str | bool] = {}
 
 class EditingDecision(BaseModel):
     id: int
@@ -173,6 +183,18 @@ class EditingDecision(BaseModel):
 class ApprovedEditsRequest(BaseModel):
     approved_ids: list[int] = []
     decisions: list[EditingDecision] = []
+class PremiereExecutionHistoryRequest(BaseModel):
+    job_id: str
+    run_id: str
+    status: Literal["BUILD_STARTED", "SUCCESS_TRACKS_VERIFIED", "CREATED_VERIFY_WARNING",
+                    "EXISTING_SEQUENCE", "RECOVERY_REQUIRED", "RECOVERY_INSPECTED", "FAILED_PARTIAL", "FAILED", "UNEXPECTED",
+                    "CANCELLED", "MANIFEST_FAILED"]
+    sequence_name: str = ""
+    created_segments: int = 0
+    track_summary: str = ""
+    message: str = ""
+
+
 class PremiereExportRequest(BaseModel):
     sequence_format: Literal[
         "source",
@@ -1879,9 +1901,140 @@ def get_transcript(job_id: str):
         )
 
 
+STUDIO_PROJECTS_DIR = os.path.join(PROJECTS_DIR, "studio_projects")
+PREMIERE_HISTORY_DIR = os.path.join(PROJECTS_DIR, "premiere_execution_history")
+os.makedirs(PREMIERE_HISTORY_DIR, exist_ok=True)
+premiere_history_lock = threading.Lock()
+os.makedirs(STUDIO_PROJECTS_DIR, exist_ok=True)
+studio_projects_lock = threading.Lock()
+
+
+def _studio_project_path(project_id: str) -> str:
+    try:
+        normalized = str(uuid.UUID(project_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid project ID")
+    if normalized != project_id:
+        raise HTTPException(status_code=400, detail="Invalid project ID")
+    return os.path.join(STUDIO_PROJECTS_DIR, f"{normalized}.json")
+
+
+@app.get("/projects")
+def list_studio_projects():
+    projects = []
+    with studio_projects_lock:
+        for filename in os.listdir(STUDIO_PROJECTS_DIR):
+            if not filename.endswith(".json"):
+                continue
+            project_id = filename[:-5]
+            try:
+                path = _studio_project_path(project_id)
+                with open(path, "r", encoding="utf-8") as handle:
+                    record = json.load(handle)
+                snapshot = record.get("snapshot", {})
+                projects.append({
+                    "project_id": project_id,
+                    "name": record.get("name", "Untitled Project"),
+                    "saved_at": record.get("saved_at"),
+                    "source_name": (snapshot.get("source_video") or {}).get("original_name"),
+                })
+            except (OSError, json.JSONDecodeError, HTTPException, AttributeError):
+                continue
+    projects.sort(key=lambda item: item.get("saved_at") or "", reverse=True)
+    return {"projects": projects}
+
+
+@app.post("/projects")
+def save_studio_project(request: StudioProjectSaveRequest):
+    name = request.name.strip()
+    if not name or len(name) > 120:
+        raise HTTPException(status_code=422, detail="Project name must be 1–120 characters")
+    snapshot = request.snapshot
+    if snapshot.get("format") != "creatorstudio-project-snapshot" or snapshot.get("schema_version") != 1:
+        raise HTTPException(status_code=422, detail="Unsupported CreatorStudio project snapshot")
+    try:
+        snapshot_size = len(json.dumps(snapshot, ensure_ascii=False).encode("utf-8"))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="Project snapshot contains unsupported data")
+    if snapshot_size > 2 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Project snapshot exceeds the 2 MB limit")
+    project_id = str(uuid.uuid4())
+    record = {
+        "project_id": project_id,
+        "name": name,
+        "saved_at": datetime.now(timezone.utc).isoformat(),
+        "snapshot": snapshot,
+    }
+    path = _studio_project_path(project_id)
+    temporary_path = path + ".tmp"
+    try:
+        with studio_projects_lock:
+            with open(temporary_path, "w", encoding="utf-8") as handle:
+                json.dump(record, handle, ensure_ascii=False, indent=2)
+            os.replace(temporary_path, path)
+    except OSError as error:
+        try:
+            if os.path.exists(temporary_path):
+                os.remove(temporary_path)
+        except OSError:
+            pass
+        raise HTTPException(status_code=500, detail=f"Could not save project: {error}")
+    return {"project_id": project_id, "name": name, "saved_at": record["saved_at"]}
+
+
+@app.get("/projects/{project_id}")
+def get_studio_project(project_id: str):
+    path = _studio_project_path(project_id)
+    try:
+        with studio_projects_lock:
+            with open(path, "r", encoding="utf-8") as handle:
+                record = json.load(handle)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Project not found")
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=500, detail="Saved project could not be read")
+    return record
+
+
+@app.delete("/projects/{project_id}")
+def delete_studio_project(project_id: str):
+    path = _studio_project_path(project_id)
+    try:
+        with studio_projects_lock:
+            os.remove(path)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Project not found")
+    except OSError as error:
+        raise HTTPException(status_code=500, detail=f"Could not delete project: {error}")
+    return {"deleted": True, "project_id": project_id}
+
+
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+
+@app.get("/diagnostics")
+def local_diagnostics():
+    """Report local prerequisites without launching or modifying external applications."""
+    ffmpeg_path = shutil.which("ffmpeg")
+    ffprobe_path = shutil.which("ffprobe")
+    premiere_candidates = [
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2023", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2024", "Adobe Premiere Pro.exe"),
+        os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Adobe", "Adobe Premiere Pro 2025", "Adobe Premiere Pro.exe"),
+    ]
+    premiere_path = next((candidate for candidate in premiere_candidates if os.path.isfile(candidate)), None)
+    appdata = os.environ.get("APPDATA")
+    cep_path = os.path.join(appdata, "Adobe", "CEP", "extensions", "CreatorStudioAI") if appdata else None
+    return {
+        "backend": {"available": True, "detail": "CreatorStudio AI backend is responding."},
+        "ffmpeg": {"available": bool(ffmpeg_path), "path": ffmpeg_path},
+        "ffprobe": {"available": bool(ffprobe_path), "path": ffprobe_path},
+        "premiere_pro": {"available": bool(premiere_path), "path": premiere_path},
+        "cep_panel": {"available": bool(cep_path and os.path.isdir(cep_path)), "path": cep_path if cep_path and os.path.isdir(cep_path) else None},
+        "note": "Presence checks only. This does not verify Premiere connectivity, active project state, or timeline execution.",
+    }
 
 
 @app.get("/media/{filename}")
@@ -2575,6 +2728,66 @@ def analyze_scene_boundaries(
     return result_data
 
 
+
+
+def analyze_prompt_intent(prompt: str) -> dict:
+    """Identify explicit editing topics without claiming to execute them."""
+    rules = [
+        ("pause_removal", r"\b(pause|pauses|silence|silent gaps)\b"),
+        ("mistake_cleanup", r"\b(mistake|mistakes|retake|retakes|stutter|repetition|repeated words)\b"),
+        ("captions", r"\b(caption|captions|subtitles)\b"),
+        ("short_clips", r"\b(shorts|short clips|reels|tiktok clips)\b"),
+        ("b_roll", r"\b(b.?roll|cutaway|cutaways)\b"),
+        ("motion_graphics", r"\b(motion graphics|animation|animated text|lower thirds)\b"),
+        ("transitions", r"\b(transition|transitions)\b"),
+        ("audio", r"\b(audio|voice|music|sound effects|volume)\b"),
+        ("color", r"\b(color grade|colour grade|color correction|colour correction|grading)\b"),
+        ("reframing", r"\b(vertical|9:16|reframe|reframing|crop)\b"),
+        ("pacing", r"\b(pacing|faster|slower|dynamic|rhythm)\b"),
+    ]
+    lowered = prompt.casefold()
+    implementation_status = {
+        "pause_removal": "planner_signal_only",
+        "mistake_cleanup": "not_supported_yet",
+        "captions": "not_supported_yet",
+        "short_clips": "not_supported_yet",
+        "b_roll": "not_supported_yet",
+        "motion_graphics": "not_supported_yet",
+        "transitions": "not_supported_yet",
+        "audio": "not_supported_yet",
+        "color": "not_supported_yet",
+        "reframing": "not_supported_yet",
+        "pacing": "not_supported_yet",
+    }
+    detected = [
+        {
+            "intent": name,
+            "matched_terms": sorted(set(
+                match.group(0) for match in re.finditer(pattern, lowered)
+            )),
+            "implementation_status": implementation_status[name],
+        }
+        for name, pattern in rules
+        if re.search(pattern, lowered)
+    ]
+    not_supported = [
+        item["intent"] for item in detected
+        if item["implementation_status"] == "not_supported_yet"
+    ]
+    return {
+        "status": "intent_tags_only" if detected else ("empty" if not prompt else "unclassified"),
+        "detected_intents": detected,
+        "not_supported_yet": not_supported,
+        "execution_status": "not_executed",
+        "recognized_count": len(detected),
+        "note": (
+            "Keyword matching only. A detected topic is not a parsed instruction. "
+            "No prompt topic is executed automatically. Pause removal still follows "
+            "the separate user-selected planner setting and review workflow."
+        ),
+    }
+
+
 @app.post("/jobs/{job_id}/editing-plan")
 def create_editing_plan(job_id: str, request: EditingPlanRequest):
 
@@ -2627,6 +2840,45 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
             "original_name": reference.get("original_name"),
             "style_profile": reference["style_profile"],
         })
+
+    prompt = (request.prompt or "").strip()
+    if len(prompt) > 4000:
+        raise HTTPException(
+            status_code=422,
+            detail="Creative instructions must be 4,000 characters or fewer"
+        )
+
+    allowed_preference_keys = {
+        "videoType", "platform", "style", "intensity",
+        "removePauses", "removeMistakes", "captions",
+        "createClips", "targetDuration"
+    }
+    director_preferences = {
+        key: value
+        for key, value in request.director_preferences.items()
+        if key in allowed_preference_keys
+        and isinstance(value, (str, bool))
+    }
+
+    # Persist the exact user brief alongside the generated plan. This makes
+    # the request auditable without pretending the current heuristic cut
+    # planner understands or executes every natural-language instruction.
+    creative_brief = {
+        "prompt": prompt,
+        "director_preferences": director_preferences,
+        "reference_ids": request.reference_ids,
+        "intensity": request.intensity,
+        "remove_pauses": request.remove_pauses,
+    }
+    brief_path = os.path.join(work_path, "director_brief.json")
+    try:
+        with open(brief_path, "w", encoding="utf-8") as file:
+            json.dump(creative_brief, file, indent=2, ensure_ascii=False)
+    except OSError:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not save the creative editing brief"
+        )
 
     reference_guidance_path = os.path.join(
         work_path,
@@ -3004,6 +3256,8 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
             ),
         }
 
+    prompt_analysis = analyze_prompt_intent(prompt)
+
     reference_recommendations = []
 
     for reference in selected_references:
@@ -3066,7 +3320,14 @@ def create_editing_plan(job_id: str, request: EditingPlanRequest):
         "visual_analysis": visual_analysis_summary,
         "scene_classification": scene_classification_summary,
         "reference_recommendations": reference_recommendations,
-        "message": "Preview plan created. No video was rendered.",
+        "creative_brief": creative_brief,
+        "prompt_analysis": prompt_analysis,
+        "message": (
+            "Preview plan created. The creative brief and selected references "
+            "were saved with this project. Suggested cuts remain review-only; "
+            "natural-language instructions are recorded but are not yet "
+            "automatically translated into timeline operations. No video was rendered."
+        ),
     }
 
 
@@ -3104,6 +3365,19 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
 
     if not isinstance(removed, list):
         raise HTTPException(status_code=500, detail="Invalid editing plan format")
+
+    # Use the source duration recorded by the dry-run plan when available.
+    # Older plans without this field remain backward compatible.
+    source_duration = None
+    plan_summary = plan.get("summary", {})
+    if isinstance(plan_summary, dict):
+        raw_duration = plan_summary.get("original_seconds")
+        try:
+            parsed_duration = float(raw_duration)
+            if math.isfinite(parsed_duration) and parsed_duration > 0:
+                source_duration = parsed_duration
+        except (TypeError, ValueError, OverflowError):
+            source_duration = None
 
     decisions_by_id = {}
 
@@ -3148,6 +3422,11 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
 
         if original_start < 0 or original_end <= original_start:
             raise HTTPException(status_code=400, detail="Invalid original timestamp range")
+        if source_duration is not None and original_end > source_duration + 0.05:
+            raise HTTPException(
+                status_code=400,
+                detail="Original suggestion extends beyond the source video duration"
+            )
 
         start = original_start
         end = original_end
@@ -3171,6 +3450,7 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
                 or not math.isfinite(end)
                 or start < 0
                 or end <= start
+                or (source_duration is not None and end > source_duration + 0.05)
             ):
                 raise HTTPException(
                     status_code=400,
@@ -3383,6 +3663,69 @@ def list_premiere_approved_jobs():
 
     results.sort(key=lambda item: item["saved_at"], reverse=True)
     return {"jobs": results}
+
+
+@app.post("/premiere/execution-history")
+def append_premiere_execution_history(request: PremiereExecutionHistoryRequest):
+    """Append a bounded local audit event for a Premiere timeline build attempt."""
+    try:
+        job_id = str(uuid.UUID(request.job_id))
+        run_id = str(uuid.UUID(request.run_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid job or execution run identifier")
+    if job_id != request.job_id or run_id != request.run_id:
+        raise HTTPException(status_code=400, detail="Identifiers must be canonical UUIDs")
+    if request.created_segments < 0 or request.created_segments > 500:
+        raise HTTPException(status_code=400, detail="Created segment count is outside the supported range")
+    event = {
+        "job_id": job_id, "run_id": run_id, "status": request.status,
+        "sequence_name": request.sequence_name[:240],
+        "created_segments": request.created_segments,
+        "track_summary": request.track_summary[:500],
+        "message": request.message[:2000],
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+    }
+    path = os.path.join(PREMIERE_HISTORY_DIR, job_id + ".json")
+    with premiere_history_lock:
+        try:
+            if os.path.isfile(path):
+                with open(path, "r", encoding="utf-8") as handle:
+                    events = json.load(handle)
+                if not isinstance(events, list):
+                    events = []
+            else:
+                events = []
+            events = (events + [event])[-200:]
+            temporary = path + "." + str(uuid.uuid4()) + ".tmp"
+            with open(temporary, "w", encoding="utf-8") as handle:
+                json.dump(events, handle, ensure_ascii=False, indent=2)
+            os.replace(temporary, path)
+        except (OSError, json.JSONDecodeError, TypeError) as error:
+            raise HTTPException(status_code=500, detail="Could not persist Premiere execution history") from error
+    return {"saved": True, "event": event}
+
+
+@app.get("/premiere/execution-history/{job_id}")
+def get_premiere_execution_history(job_id: str):
+    """Return recent execution events for one validated editing job."""
+    try:
+        normalized = str(uuid.UUID(job_id))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid job identifier")
+    if normalized != job_id:
+        raise HTTPException(status_code=400, detail="Job identifier must be canonical")
+    path = os.path.join(PREMIERE_HISTORY_DIR, job_id + ".json")
+    with premiere_history_lock:
+        if not os.path.isfile(path):
+            return {"job_id": job_id, "events": []}
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                events = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            raise HTTPException(status_code=500, detail="Could not read Premiere execution history")
+    if not isinstance(events, list):
+        raise HTTPException(status_code=500, detail="Execution history has an invalid format")
+    return {"job_id": job_id, "events": events[-200:]}
 
 
 @app.get("/premiere/jobs/{job_id}/manifest")

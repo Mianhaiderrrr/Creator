@@ -15,6 +15,8 @@
       <p class="sub">Approval-first editing assistant</p>
     </header>
 
+    <p id="backendStatus" class="action-message">Local services: checking…</p>
+
     <section class="status-card">
       <div class="status-line"><span id="statusDot" class="dot"></span><strong id="statusTitle">Not connected</strong></div>
       <p id="statusMessage">Connect to the active Premiere Pro session to inspect its project.</p>
@@ -46,11 +48,19 @@
         <option value="">No approved jobs loaded</option>
       </select>
       <p id="planMessage" class="action-message">Connect Premiere and refresh after saving editing decisions in CreatorStudio AI.</p>
+      <button id="inspectRecoveryButton" class="secondary" disabled>Run Timeline Quality Check</button>
+      <div class="quality-report-card">
+        <div class="section-label">TIMELINE QUALITY REPORT</div>
+        <pre id="timelineQualityReport" class="quality-report">Select an approved job, then run the timeline quality check.</pre>
+      </div>
       <button id="buildButton" class="primary build-button" disabled>Build Approved Timeline</button>
       <p class="safety-note">Build creates a separate sequence from approved keep-ranges. Existing sequences and original media are not removed.</p>
+      <div class="section-label history-label">RECENT EXECUTION HISTORY</div>
+      <pre id="executionHistory" class="execution-history">Select an approved job to view its Premiere execution history.</pre>
     </section>
 
     <footer>
+      <button id="openStudioButton" class="tertiary">Open Full Studio</button>
       <span>Local-first</span><span>•</span><span>Approval required before timeline build</span>
     </footer>
   </main>
