@@ -345,8 +345,8 @@
       }
       var inspectionSequenceName = manifest.sequence_name + " - CSAI-" + job.job_id.substring(0, 8);
       var inspectionRanges = manifest.kept_ranges.map(function (range) {
-        if (!range || !/^\\d+$/.test(String(range.start_ticks)) ||
-            !/^\\d+$/.test(String(range.end_ticks))) {
+        if (!range || !/^\d+$/.test(String(range.start_ticks)) ||
+            !/^\d+$/.test(String(range.end_ticks))) {
           throw new Error("The approved manifest contains invalid Premiere tick ranges.");
         }
         return String(range.start_ticks) + "," + String(range.end_ticks);
