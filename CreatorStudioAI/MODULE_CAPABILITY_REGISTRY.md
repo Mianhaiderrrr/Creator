@@ -277,3 +277,69 @@ The original blueprint has now been recovered from prior project planning record
 - A module may map to multiple files and multiple skills. A single skill may support multiple modules. Record these as many-to-many relationships.
 - Where a module has no code, mark it **Absent**; where only a skill document exists, mark it **Instruction-only**; where code exists but integration is incomplete, mark it **Prototype** or **Integrated** as evidence supports.
 - Do not mark any module **Verified** based only on file existence, historical test output, a successful build, or a documentation claim. Require current acceptance tests and target-machine end-to-end evidence.
+
+
+## I. Frontend-to-backend integration trace — first pass
+
+Audit source: `frontend/src/App.tsx`, `frontend/src/api.ts`, and `main.py` on `timeline-forensics-phase2`. This is static source tracing, not a live runtime test.
+
+### Main workspace navigation
+
+The active App defines nine navigation entries:
+
+| Workspace entry | Current evidence | First-pass assessment |
+|---|---|---|
+| Media | Main App and `importVideo()` → `POST /import-video`; media serving route exists | Import and media foundation present; full media-bin/editor interactions require further audit |
+| AI Director | App passes prompt, reference IDs, pause toggle, intensity and director preference object to `createEditingPlan()` | Request reaches backend; only selected fields currently drive cut-planner execution |
+| Motion Graphics | Navigation entry exists; separate `scripts/render.py`, `engine/` and styles are present | Separate renderer; no proven end-to-end main-App orchestration |
+| Audio Studio | Navigation entry exists | No dedicated audio editing API family found in the first-pass route inventory |
+| Subtitles | Navigation entry exists; `scripts/captions.py` exists | Separate caption workflow; no complete subtitle-editing API family found in first-pass route inventory |
+| Color Studio | Navigation entry exists | No dedicated color-grading API family found in first-pass route inventory |
+| Export | Main render and Premiere XML export API functions exist | Approved-cut render and Premiere XML handoff present; full delivery presets/QC need further audit |
+| Reference Library | Upload/list/analyze API functions and endpoints exist | Main reference lifecycle is wired |
+| Projects | Project list/save/get/delete API functions and endpoints exist | Basic project persistence API is wired; full recovery/version semantics require tests |
+
+### API client functions and backend routes
+
+| Frontend API function | Backend route | First-pass result |
+|---|---|---|
+| `importVideo` | `POST /import-video` | Route match |
+| `startTranscription` | `POST /transcribe` | Route match |
+| `getTranscriptionJob` | `GET /jobs/{job_id}` | Route match |
+| `getTranscript` | `GET /jobs/{job_id}/transcript` | Route match |
+| `createEditingPlan` | `POST /jobs/{job_id}/editing-plan` | Route match |
+| `saveApprovedEdits` | `POST /jobs/{job_id}/editing-plan/approve` | Route match |
+| `exportPremiereXML` | `POST /jobs/{job_id}/premiere-export` | Route match |
+| `uploadReference` | `POST /references/import` | Route match |
+| `getReferences` | `GET /references` | Route match |
+| `analyzeReference` | `POST /references/{reference_id}/analyze` | Route match |
+| `renderApprovedVideo` | `POST /jobs/{job_id}/render` | Route match |
+| `getLocalDiagnostics` | `GET /diagnostics` | Route match |
+| `listStudioProjects` | `GET /projects` | Route match |
+| `saveStudioProject` | `POST /projects` | Route match |
+| `getStudioProject` | `GET /projects/{project_id}` | Route match |
+| `deleteStudioProject` | `DELETE /projects/{project_id}` | Route match |
+
+Additional backend routes found without a matching exported API client function in this first pass include `GET /health`, `GET /media/{filename}`, `GET /premiere/approved-jobs`, Premiere execution-history read/write, `GET /premiere/jobs/{job_id}/manifest`, job restore and edited-video download. Some may be consumed by the CEP extension or other scripts; verify before treating them as orphaned.
+
+### AI Director execution boundary — important finding
+
+The active App passes these fields to the API: `videoType`, `platform`, `style`, `intensity`, `removePauses`, `removeMistakes`, `captions`, `createClips`, and `targetDuration`, plus prompt and reference IDs.
+
+The API client serializes the preference object as `director_preferences`. The backend validates and persists the supported preference keys to `director_brief.json`. However, the inspected `create_editing_plan()` command construction uses the requested pause-removal setting and intensity to run `cut.py`; the other creative preferences are not shown being executed by that cut-planning command. Therefore:
+
+- **Request wiring:** present for the full preference object.
+- **Persistence/audit trail:** present for allowed keys.
+- **Execution:** only pause removal and intensity are confirmed to affect the current cut-planner invocation.
+- **Not yet proven executable:** video type, platform, style, mistake removal, captions, clip creation and target duration.
+
+Do not describe these preferences as fully implemented editing controls until each has a real execution path and a test that proves the resulting plan/output changes as expected.
+
+### First-pass integration priorities
+
+1. Complete an App component audit of every navigation panel, button, form and state transition; distinguish active controls from visual placeholders.
+2. Trace all CEP panel actions to backend routes and host JSX functions, including execution-history and timeline-manifest paths.
+3. Define typed request/response contracts for each module family; remove silent extra fields and validate unsupported preferences visibly.
+4. Add end-to-end tests proving each AI Director preference either executes or is explicitly labelled as saved-only/planned.
+5. Build the missing audio, subtitle, color, motion-graphics and delivery workflows as integrated services, reusing existing scripts where suitable.
+6. Run the full Windows target-machine verification suite before assigning **Verified** status.
