@@ -34,6 +34,15 @@
     </section>
 
     <section class="action-card">
+      <div class="section-label">SEQUENCE COMPOSITE DIAGNOSTICS</div>
+      <p class="action-copy">Render a separate copy of the active sequence through Media Encoder. This does not edit or save the Premiere project.</p>
+      <button id="diagnosticExportButton" class="secondary" disabled>Render Diagnostic Copy</button>
+      <button id="diagnosticStatusButton" class="tertiary" disabled>Refresh Diagnostic Status</button>
+      <pre id="diagnosticExportStatus" class="quality-report">Connect to Premiere and select an active sequence.</pre>
+      <p class="safety-note">Choose an existing .epr preset and a parent output folder. The diagnostic render is separate from your source and final exports. Queue acceptance is not proof of completion.</p>
+    </section>
+
+    <section class="action-card">
       <div class="section-label">MEDIA INTAKE</div>
       <p class="action-copy">Import source media into the Premiere Project panel. This does not add clips to a sequence or timeline.</p>
       <button id="importButton" class="secondary" disabled>Import Media to Project</button>

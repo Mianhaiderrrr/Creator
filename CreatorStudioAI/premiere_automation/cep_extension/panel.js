@@ -20,6 +20,9 @@
   var planMessage = document.getElementById("planMessage");
   var historyMessage = document.getElementById("executionHistory");
   var qualityReport = document.getElementById("timelineQualityReport");
+  var diagnosticExportButton = document.getElementById("diagnosticExportButton");
+  var diagnosticStatusButton = document.getElementById("diagnosticStatusButton");
+  var diagnosticExportStatus = document.getElementById("diagnosticExportStatus");
 
   var premiereConnected = false;
   var projectIsAutoSave = false;
@@ -33,6 +36,8 @@
     message.textContent = String(reason || "Premiere did not return a response.");
     card.className = "project-card hidden";
     importButton.disabled = true;
+    if (diagnosticExportButton) diagnosticExportButton.disabled = true;
+    if (diagnosticStatusButton) diagnosticStatusButton.disabled = true;
     updateBuildState();
   }
 
@@ -229,6 +234,8 @@
     var fields = raw.substring(3).split(/\r?\n/);
     projectIsAutoSave = fields[4] === "1";
     premiereConnected = true;
+    if (diagnosticExportButton) diagnosticExportButton.disabled = projectIsAutoSave || !fields[1];
+    if (diagnosticStatusButton) diagnosticStatusButton.disabled = false;
 
     dot.className = "dot ok";
     title.textContent = "Connected to Premiere Pro";
@@ -660,6 +667,59 @@
     }
   }
 
+
+  function refreshDiagnosticStatus() {
+    if (!diagnosticExportStatus || !premiereConnected) return;
+    var script = "(typeof $._CreatorStudioAI !== 'undefined' && typeof $._CreatorStudioAI.getDiagnosticExportStatus === 'function') ? $._CreatorStudioAI.getDiagnosticExportStatus() : 'DIAGNOSTIC_STATUS\\nUNAVAILABLE'";
+    window.CreatorStudioCEP.evalScript(script, function (raw) {
+      var parts = String(raw || "").split(/\\r?\\n/);
+      if (parts[0] !== "DIAGNOSTIC_STATUS") {
+        diagnosticExportStatus.textContent = "Could not read Media Encoder status: " + String(raw || "No response");
+        return;
+      }
+      diagnosticExportStatus.textContent = [
+        "State: " + (parts[1] || "UNKNOWN"),
+        "Media Encoder job ID: " + (parts[2] || "—"),
+        "Captured sequence: " + (parts[4] || "—"),
+        "Sequence ID: " + (parts[3] || "—"),
+        "Output: " + (parts[7] || "—"),
+        "Updated: " + (parts[8] || "—"),
+        "Message: " + (parts[9] || "")
+      ].join("\\n");
+    });
+  }
+
+  function startDiagnosticExport() {
+    if (!premiereConnected || projectIsAutoSave || !diagnosticExportButton) return;
+    diagnosticExportButton.disabled = true;
+    diagnosticExportButton.textContent = "Preparing diagnostic export…";
+    diagnosticExportStatus.textContent = "Choose an existing .epr preset and a diagnostics parent folder in Premiere.";
+    var script = "(typeof $._CreatorStudioAI !== 'undefined' && typeof $._CreatorStudioAI.startDiagnosticExport === 'function') ? $._CreatorStudioAI.startDiagnosticExport() : 'ERROR\\nDiagnostic export host code is unavailable. Restart Premiere and reconnect.'";
+    window.CreatorStudioCEP.evalScript(script, function (raw) {
+      diagnosticExportButton.disabled = projectIsAutoSave || !premiereConnected;
+      diagnosticExportButton.textContent = "Render Diagnostic Copy";
+      if (raw === "CANCELLED") {
+        diagnosticExportStatus.textContent = "Diagnostic export cancelled. No export was queued.";
+        return;
+      }
+      if (raw === "SAVE_COPY_FIRST") {
+        diagnosticExportStatus.textContent = "Save a normal working project with File > Save As before exporting diagnostics.";
+        diagnosticExportButton.disabled = true;
+        return;
+      }
+      if (raw && raw.indexOf("DIAGNOSTIC_QUEUED\\n") === 0) {
+        var fields = raw.split(/\\r?\\n/);
+        diagnosticExportStatus.textContent = "State: QUEUED (not yet verified complete)\\nJob ID: " +
+          (fields[1] || "—") + "\\nSequence ID: " + (fields[2] || "—") +
+          "\\nSequence: " + (fields[3] || "—") + "\\nOutput: " + (fields[4] || "—") +
+          "\\nUse Refresh Diagnostic Status to check terminal events.";
+        return;
+      }
+      diagnosticExportStatus.textContent = "Diagnostic export was not queued: " + String(raw || "No response from Premiere.");
+      refreshDiagnosticStatus();
+    });
+  }
+
   approvedJobSelect.addEventListener("change", renderSelectedJob);
   connectButton.addEventListener("click", connect);
   importButton.addEventListener("click", importMedia);
@@ -667,6 +727,8 @@
   buildButton.addEventListener("click", buildApprovedTimeline);
   if (inspectRecoveryButton) inspectRecoveryButton.addEventListener("click", inspectPremiereRecovery);
   if (openStudioButton) openStudioButton.addEventListener("click", openFullStudio);
+  if (diagnosticExportButton) diagnosticExportButton.addEventListener("click", startDiagnosticExport);
+  if (diagnosticStatusButton) diagnosticStatusButton.addEventListener("click", refreshDiagnosticStatus);
 
   updateBuildState();
   checkBackend(0);
