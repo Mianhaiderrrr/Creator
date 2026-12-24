@@ -51,7 +51,7 @@ function createHarness(options = {}) {
   };
   const sequenceCollection = { numSequences: options.preExistingSequence ? 1 : 0 };
   if (options.preExistingSequence) sequenceCollection[0] = {
-    name: "CreatorStudio Test - CSAI-" + jobId.substring(0, 8),
+    name: "CreatorStudio Test",
     sequenceID: "sequence-existing"
   };
   const project = {
