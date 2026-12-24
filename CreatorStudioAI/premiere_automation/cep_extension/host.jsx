@@ -261,7 +261,7 @@ $._CreatorStudioAI.inspectRecovery = function (encodedPayload) {
         var previousEnd = null;
         for (var r = 0; r < rangeParts.length; r++) {
             var pair = rangeParts[r].split(",");
-            if (pair.length !== 2 || !/^\\d+$/.test(pair[0]) || !/^\\d+$/.test(pair[1]) ||
+            if (pair.length !== 2 || !/^\d+$/.test(pair[0]) || !/^\d+$/.test(pair[1]) ||
                 Number(pair[1]) <= Number(pair[0]) ||
                 (previousEnd !== null && Number(pair[0]) < previousEnd)) {
                 return "ERROR\nRecovery manifest contains invalid or overlapping source ranges.";
