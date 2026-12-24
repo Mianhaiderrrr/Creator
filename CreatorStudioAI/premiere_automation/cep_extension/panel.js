@@ -411,7 +411,7 @@
         var responseParts = String(raw || "").split(/\r?\n/);
         var executionStatus = classifyExecution(raw);
         recordExecution(job, executionRunId, executionStatus, {
-          sequence_name: executionStatus === "FAILED_PARTIAL" ? "" : (responseParts[1] || ""),
+          sequence_name: (executionStatus === "FAILED_PARTIAL" || executionStatus === "RECOVERY_REQUIRED") ? "" : (responseParts[1] || ""),
           created_segments: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (parseInt(responseParts[2], 10) || 0) :
             (executionStatus === "FAILED_PARTIAL" || executionStatus === "RECOVERY_REQUIRED") ? (parseInt(responseParts[1], 10) || 0) : 0,
           track_summary: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (responseParts[3] || "") : "",
