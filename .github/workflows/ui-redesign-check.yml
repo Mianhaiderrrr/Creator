@@ -1,13 +1,17 @@
 name: CreatorStudio AI UI Redesign Check
 
 on:
-  push:
-    branches:
-      - ui-redesign-foundation
   pull_request:
     branches:
       - main
       - premiere-hybrid-foundation
+  workflow_dispatch:
+
+# A feature-branch commit already updates its open PR. Running both push and
+# pull_request checks produced duplicate CI runs and duplicate notifications.
+concurrency:
+  group: creatorstudio-ui-redesign-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   frontend-build:
