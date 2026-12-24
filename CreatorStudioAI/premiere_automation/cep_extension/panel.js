@@ -91,6 +91,7 @@
     if (raw && (raw.indexOf("CREATED_VERIFY_WARNING\n") === 0 || raw.indexOf("CREATED_SAVE_WARNING\n") === 0)) return "CREATED_VERIFY_WARNING";
     if (raw && raw.indexOf("EXISTING_SEQUENCE\n") === 0) return "EXISTING_SEQUENCE";
     if (raw && raw.indexOf("FAILED_PARTIAL\n") === 0) return "FAILED_PARTIAL";
+    if (raw && raw.indexOf("RECOVERY_REQUIRED\n") === 0) return "RECOVERY_REQUIRED";
     if (raw && (raw.indexOf("BUILD_BUSY\n") === 0 || raw.indexOf("ERROR\n") === 0)) return "FAILED";
     return "UNEXPECTED";
   }
@@ -412,9 +413,9 @@
         recordExecution(job, executionRunId, executionStatus, {
           sequence_name: executionStatus === "FAILED_PARTIAL" ? "" : (responseParts[1] || ""),
           created_segments: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (parseInt(responseParts[2], 10) || 0) :
-            executionStatus === "FAILED_PARTIAL" ? (parseInt(responseParts[1], 10) || 0) : 0,
+            (executionStatus === "FAILED_PARTIAL" || executionStatus === "RECOVERY_REQUIRED") ? (parseInt(responseParts[1], 10) || 0) : 0,
           track_summary: executionStatus === "SUCCESS_TRACKS_VERIFIED" ? (responseParts[3] || "") : "",
-          message: responseParts.slice(executionStatus === "FAILED_PARTIAL" ? 2 : 3).join(" ").substring(0, 1800)
+          message: responseParts.slice((executionStatus === "FAILED_PARTIAL" || executionStatus === "RECOVERY_REQUIRED") ? 2 : 3).join(" ").substring(0, 1800)
         });
         buildInProgress = false;
         buildButton.textContent = "Build Approved Timeline";
