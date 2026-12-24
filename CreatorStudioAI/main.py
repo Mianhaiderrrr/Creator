@@ -2597,21 +2597,44 @@ def analyze_prompt_intent(prompt: str) -> dict:
         ("pacing", r"\b(pacing|faster|slower|dynamic|rhythm)\b"),
     ]
     lowered = prompt.casefold()
+    implementation_status = {
+        "pause_removal": "planner_signal_only",
+        "mistake_cleanup": "not_supported_yet",
+        "captions": "not_supported_yet",
+        "short_clips": "not_supported_yet",
+        "b_roll": "not_supported_yet",
+        "motion_graphics": "not_supported_yet",
+        "transitions": "not_supported_yet",
+        "audio": "not_supported_yet",
+        "color": "not_supported_yet",
+        "reframing": "not_supported_yet",
+        "pacing": "not_supported_yet",
+    }
     detected = [
-        {"intent": name, "matched_terms": sorted(set(
-            match.group(0) for match in re.finditer(pattern, lowered)
-        ))}
+        {
+            "intent": name,
+            "matched_terms": sorted(set(
+                match.group(0) for match in re.finditer(pattern, lowered)
+            )),
+            "implementation_status": implementation_status[name],
+        }
         for name, pattern in rules
         if re.search(pattern, lowered)
+    ]
+    not_supported = [
+        item["intent"] for item in detected
+        if item["implementation_status"] == "not_supported_yet"
     ]
     return {
         "status": "intent_tags_only" if detected else ("empty" if not prompt else "unclassified"),
         "detected_intents": detected,
+        "not_supported_yet": not_supported,
         "execution_status": "not_executed",
         "recognized_count": len(detected),
         "note": (
-            "These are keyword-based topic indicators only. They do not interpret "
-            "full meaning, select timestamps, create edits, or execute instructions."
+            "Keyword matching only. A detected topic is not a parsed instruction. "
+            "No prompt topic is executed automatically. Pause removal still follows "
+            "the separate user-selected planner setting and review workflow."
         ),
     }
 
