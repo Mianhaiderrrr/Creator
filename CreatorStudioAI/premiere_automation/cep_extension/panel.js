@@ -350,12 +350,13 @@
       ].join("|");
       var script = "$._CreatorStudioAI.inspectRecovery(" + JSON.stringify(payload) + ")";
       window.CreatorStudioCEP.evalScript(script, function (raw) {
-        var parts = String(raw || "").split(/\\r?\\n/);
+        try {
+        var parts = String(raw || "").split(/\r?\n/);
         var runId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
           var r = Math.random() * 16 | 0;
           return (c === "x" ? r : (r & 3 | 8)).toString(16);
         });
-        if (raw && raw.indexOf("RECOVERY_REPORT\\n") === 0) {
+        if (raw && raw.indexOf("RECOVERY_REPORT\n") === 0) {
           var disposition = parts[1] || "UNKNOWN";
           var sequenceExists = parts[2] === "1";
           var foundCount = parseInt(parts[3], 10) || 0;
@@ -386,11 +387,14 @@
           planMessage.textContent = "Save a normal working copy with File > Save As before inspecting recovery.";
         } else {
           planMessage.textContent = "Recovery inspection could not complete: " + String(raw || "No response from Premiere.");
+        } finally {
+          buildInProgress = false;
+          inspectRecoveryButton.textContent = "Inspect Recovery";
+          updateBuildState();
         }
       });
     }).catch(function (error) {
       planMessage.textContent = "Recovery inspection failed: " + String(error.message || error);
-    }).then(function () {
       buildInProgress = false;
       inspectRecoveryButton.textContent = "Inspect Recovery";
       updateBuildState();
@@ -532,7 +536,7 @@
           return;
         }
         if (raw && raw.indexOf("RECOVERY_REQUIRED\n") === 0) {
-          var recoveryParts = raw.split(/\\r?\\n/);
+          var recoveryParts = raw.split(/\r?\n/);
           planMessage.textContent = "Recovery required: Premiere already contains " + recoveryParts[1] +
             " generated subclip(s) from an earlier incomplete attempt. No duplicates were created. " +
             recoveryParts.slice(2).join(" ");
