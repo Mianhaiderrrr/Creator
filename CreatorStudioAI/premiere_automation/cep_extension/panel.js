@@ -6,6 +6,7 @@
   var importButton = document.getElementById("importButton");
   var refreshJobsButton = document.getElementById("refreshJobsButton");
   var buildButton = document.getElementById("buildButton");
+  var inspectRecoveryButton = document.getElementById("inspectRecoveryButton");
   var approvedJobSelect = document.getElementById("approvedJobSelect");
   var dot = document.getElementById("statusDot");
   var title = document.getElementById("statusTitle");
@@ -105,6 +106,11 @@
       job &&
       job.pending_count === 0
     );
+    if (inspectRecoveryButton) {
+      inspectRecoveryButton.disabled = !(
+        premiereConnected && !projectIsAutoSave && !buildInProgress && job && job.pending_count === 0
+      );
+    }
   }
 
   function renderSelectedJob() {
@@ -312,6 +318,85 @@
     });
   }
 
+  function inspectPremiereRecovery() {
+    var job = selectedJob();
+    if (!job || !premiereConnected || projectIsAutoSave || buildInProgress) return;
+    if (job.pending_count !== 0) {
+      renderSelectedJob();
+      return;
+    }
+    buildInProgress = true;
+    updateBuildState();
+    inspectRecoveryButton.textContent = "Inspecting…";
+    planMessage.textContent = "Checking this job's existing Premiere sequence and generated Project panel items. No project changes will be made.";
+    fetch(API_BASE + "/premiere/jobs/" + encodeURIComponent(job.job_id) + "/manifest", {
+      method: "GET", cache: "no-store", credentials: "omit"
+    }).then(function (response) {
+      return response.json().then(function (manifest) {
+        if (!response.ok) throw new Error(manifest.detail || ("Backend returned " + response.status));
+        return manifest;
+      });
+    }).then(function (manifest) {
+      if (!manifest || manifest.job_id !== job.job_id ||
+          !Array.isArray(manifest.kept_ranges) ||
+          manifest.kept_ranges.length < 1 || manifest.kept_ranges.length > 500 ||
+          typeof manifest.sequence_name !== "string" || !manifest.sequence_name) {
+        throw new Error("The approved manifest is incomplete or belongs to another job.");
+      }
+      var payload = [
+        encodeURIComponent(job.job_id),
+        encodeURIComponent(manifest.sequence_name),
+        String(manifest.kept_ranges.length)
+      ].join("|");
+      var script = "$._CreatorStudioAI.inspectRecovery(" + JSON.stringify(payload) + ")";
+      window.CreatorStudioCEP.evalScript(script, function (raw) {
+        var parts = String(raw || "").split(/\\r?\\n/);
+        var runId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0;
+          return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
+        if (raw && raw.indexOf("RECOVERY_REPORT\\n") === 0) {
+          var disposition = parts[1] || "UNKNOWN";
+          var sequenceExists = parts[2] === "1";
+          var foundCount = parseInt(parts[3], 10) || 0;
+          var expectedCount = parseInt(parts[4], 10) || 0;
+          var sequenceName = parts[5] || "";
+          var names = parts[6] || "";
+          var needsRecovery = disposition === "ORPHANED_SUBCLIPS" ||
+            disposition === "SEQUENCE_ITEM_COUNT_MISMATCH";
+          var explanation = disposition === "ORPHANED_SUBCLIPS"
+            ? "Generated subclips exist but the expected sequence was not found. Inspect the listed Project panel items manually; nothing was changed."
+            : disposition === "SEQUENCE_ITEM_COUNT_MISMATCH"
+              ? "A matching sequence exists, but generated subclip count differs from the manifest. Inspect manually; nothing was changed."
+              : disposition === "NO_PRIOR_BUILD"
+                ? "No matching sequence or generated subclips were found."
+                : "The matching sequence and generated subclip count were found. No recovery action is indicated.";
+          planMessage.textContent = "Recovery inspection: " + disposition +
+            ". Sequence: " + (sequenceExists ? sequenceName : "not found") +
+            ". Generated subclips: " + foundCount + " (expected " + expectedCount + "). " +
+            explanation + (names ? " Items: " + names : "");
+          recordExecution(job, runId, needsRecovery ? "RECOVERY_REQUIRED" : "RECOVERY_INSPECTED", {
+            sequence_name: sequenceExists ? sequenceName : "",
+            created_segments: foundCount,
+            message: (disposition + ": " + explanation + (names ? " Items: " + names : "")).substring(0, 1800)
+          });
+          return;
+        }
+        if (raw === "SAVE_COPY_FIRST") {
+          planMessage.textContent = "Save a normal working copy with File > Save As before inspecting recovery.";
+        } else {
+          planMessage.textContent = "Recovery inspection could not complete: " + String(raw || "No response from Premiere.");
+        }
+      });
+    }).catch(function (error) {
+      planMessage.textContent = "Recovery inspection failed: " + String(error.message || error);
+    }).then(function () {
+      buildInProgress = false;
+      inspectRecoveryButton.textContent = "Inspect Recovery";
+      updateBuildState();
+    });
+  }
+
   function buildApprovedTimeline() {
     var job = selectedJob();
     if (!job || !premiereConnected || projectIsAutoSave || buildInProgress) return;
@@ -489,6 +574,7 @@
   importButton.addEventListener("click", importMedia);
   refreshJobsButton.addEventListener("click", refreshApprovedJobs);
   buildButton.addEventListener("click", buildApprovedTimeline);
+  if (inspectRecoveryButton) inspectRecoveryButton.addEventListener("click", inspectPremiereRecovery);
 
   updateBuildState();
 }());
