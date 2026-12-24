@@ -422,7 +422,9 @@ setPlanError("");
       transcriptionJobId,
       directorPreferences.removePauses,
       directorPreferences.intensity as "Light" | "Balanced" | "Aggressive",
-      selectedReferenceIds
+      selectedReferenceIds,
+      prompt,
+      directorPreferences
     );
 
     setEditingPlan(plan);
@@ -963,9 +965,17 @@ if (renderingVideo || savingApprovedEdits) return;
 
               <textarea
                 value={prompt}
-                onChange={e => setPrompt(e.target.value)}
-                placeholder="Describe your editing vision. Example: Make my gaming video exciting with clean cuts and captions..."
+                onChange={e => {
+                  setPrompt(e.target.value.slice(0, 4000));
+                  setEditingBriefSaved(false);
+                }}
+                maxLength={4000}
+                placeholder="Describe your editing vision. Example: Keep the story intact, tighten long pauses, use clean animated captions, and create a strong opening..."
               />
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 12, color: "#aaa5bd", fontSize: 11, marginTop: 5 }}>
+                <span>Saved with the editing plan for review.</span>
+                <span>{prompt.length}/4000</span>
+              </div>
 
               <button
                 onClick={startNewEdit}
