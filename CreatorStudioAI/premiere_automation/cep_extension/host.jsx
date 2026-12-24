@@ -291,7 +291,20 @@ $._CreatorStudioAI.buildApprovedSequence = function (encodedPayload) {
             } catch (verifyAudioError) {}
         }
 
+        var activeSequenceVerified = false;
+        try {
+            var activeSequence = project.activeSequence;
+            activeSequenceVerified = !!(
+                activeSequence &&
+                $._CreatorStudioAI._safeText(activeSequence.sequenceID) ===
+                    $._CreatorStudioAI._safeText(sequence.sequenceID)
+            );
+        } catch (activeSequenceError) {}
+
         var verificationProblems = [];
+        if (!activeSequenceVerified) {
+            verificationProblems.push("Premiere did not confirm that the new sequence is active.");
+        }
         if (verifyVideoCount < 0) {
             verificationProblems.push("Premiere did not expose the first video track clip count.");
         } else if (verifyVideoCount !== ranges.length) {
