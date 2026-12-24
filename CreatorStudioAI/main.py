@@ -3217,6 +3217,19 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
     if not isinstance(removed, list):
         raise HTTPException(status_code=500, detail="Invalid editing plan format")
 
+    # Use the source duration recorded by the dry-run plan when available.
+    # Older plans without this field remain backward compatible.
+    source_duration = None
+    plan_summary = plan.get("summary", {})
+    if isinstance(plan_summary, dict):
+        raw_duration = plan_summary.get("original_seconds")
+        try:
+            parsed_duration = float(raw_duration)
+            if math.isfinite(parsed_duration) and parsed_duration > 0:
+                source_duration = parsed_duration
+        except (TypeError, ValueError, OverflowError):
+            source_duration = None
+
     decisions_by_id = {}
 
     # Backward compatibility with the existing frontend.
@@ -3260,6 +3273,11 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
 
         if original_start < 0 or original_end <= original_start:
             raise HTTPException(status_code=400, detail="Invalid original timestamp range")
+        if source_duration is not None and original_end > source_duration + 0.05:
+            raise HTTPException(
+                status_code=400,
+                detail="Original suggestion extends beyond the source video duration"
+            )
 
         start = original_start
         end = original_end
@@ -3283,6 +3301,7 @@ def save_approved_edits(job_id: str, request: ApprovedEditsRequest):
                 or not math.isfinite(end)
                 or start < 0
                 or end <= start
+                or (source_duration is not None and end > source_duration + 0.05)
             ):
                 raise HTTPException(
                     status_code=400,
