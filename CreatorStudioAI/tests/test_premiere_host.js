@@ -61,27 +61,27 @@ function payload({ audio = true, ranges = "0,100;100,200" } = {}) {
 }
 
 const success = createHarness().buildApprovedSequence(payload());
-assert.match(success, /^BUILT\\n/);
+assert.match(success, /^BUILT\n/);
 assert.match(success, /video=2;audio=2/);
 
 const activeMismatch = createHarness({ activeSequenceMismatch: true })
   .buildApprovedSequence(payload());
-assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(activeMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(activeMismatch, /new sequence is active/);
 
 const audioMismatch = createHarness({ audioCount: 1 })
   .buildApprovedSequence(payload());
-assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\\n/);
+assert.match(audioMismatch, /^CREATED_VERIFY_WARNING\n/);
 assert.match(audioMismatch, /Expected 2 audio clips/);
 
 const invalidRange = createHarness().buildApprovedSequence(
   payload({ ranges: "100,100" })
 );
-assert.match(invalidRange, /^ERROR\\n/);
+assert.match(invalidRange, /^ERROR\n/);
 assert.match(invalidRange, /zero or negative duration/);
 
 const saveFailure = createHarness({ saveFails: true })
   .buildApprovedSequence(payload());
-assert.match(saveFailure, /^CREATED_SAVE_WARNING\\n/);
+assert.match(saveFailure, /^CREATED_SAVE_WARNING\n/);
 
-process.stdout.write("Premiere host tests passed: success, active-sequence mismatch, audio mismatch, invalid range, save failure.\\n");
+process.stdout.write("Premiere host tests passed: success, active-sequence mismatch, audio mismatch, invalid range, save failure.\n");
