@@ -133,6 +133,13 @@ export type EditingPlan = {
     title: string;
     detail: string;
   }[];
+  prompt_analysis?: {
+    status: string;
+    detected_intents: { intent: string; matched_terms: string[] }[];
+    execution_status: string;
+    recognized_count: number;
+    note: string;
+  };
   creative_brief?: {
     prompt: string;
     director_preferences: Record<string, string | boolean>;
