@@ -271,6 +271,67 @@ function App() {
     setStatus("Project snapshot downloaded. Source media remains in your media folder.");
   }
 
+  async function restoreProjectSnapshot(file: File) {
+    try {
+      if (file.size > 2 * 1024 * 1024) {
+        throw new Error("Snapshot file is unexpectedly large.");
+      }
+      const snapshot = JSON.parse(await file.text()) as Record<string, unknown>;
+      if (
+        snapshot.format !== "creatorstudio-project-snapshot" ||
+        snapshot.schema_version !== 1 ||
+        typeof snapshot.project_name !== "string" ||
+        !snapshot.creative_brief ||
+        typeof snapshot.creative_brief !== "object"
+      ) {
+        throw new Error("This is not a supported CreatorStudio AI snapshot.");
+      }
+      const brief = snapshot.creative_brief as Record<string, unknown>;
+      const preferences = brief.director_preferences;
+      const allowedFormats: OutputFormat[] = ["source", "9:16", "16:9", "1:1"];
+      const allowedLanguages: TranscriptionLanguage[] = ["en", "hi"];
+      if (
+        !preferences || typeof preferences !== "object" ||
+        typeof brief.prompt !== "string" || brief.prompt.length > 4000
+      ) {
+        throw new Error("Snapshot creative brief is invalid.");
+      }
+      const candidate = preferences as Record<string, unknown>;
+      const restoredPreferences: DirectorPreferences = {
+        videoType: typeof candidate.videoType === "string" ? candidate.videoType : initialPreferences.videoType,
+        platform: typeof candidate.platform === "string" ? candidate.platform : initialPreferences.platform,
+        style: typeof candidate.style === "string" ? candidate.style : initialPreferences.style,
+        intensity: typeof candidate.intensity === "string" ? candidate.intensity : initialPreferences.intensity,
+        removePauses: typeof candidate.removePauses === "boolean" ? candidate.removePauses : initialPreferences.removePauses,
+        removeMistakes: typeof candidate.removeMistakes === "boolean" ? candidate.removeMistakes : initialPreferences.removeMistakes,
+        captions: typeof candidate.captions === "string" ? candidate.captions : initialPreferences.captions,
+        createClips: typeof candidate.createClips === "boolean" ? candidate.createClips : initialPreferences.createClips,
+        targetDuration: typeof candidate.targetDuration === "string" ? candidate.targetDuration : initialPreferences.targetDuration,
+      };
+      setProject(snapshot.project_name.slice(0, 120));
+      setPrompt(brief.prompt);
+      setDirectorPreferences(restoredPreferences);
+      setOutputFormat(allowedFormats.includes(brief.output_format as OutputFormat) ? brief.output_format as OutputFormat : "source");
+      setLanguage(allowedLanguages.includes(brief.transcription_language as TranscriptionLanguage) ? brief.transcription_language as TranscriptionLanguage : "en");
+      const restoredIds = Array.isArray(brief.selected_reference_ids)
+        ? brief.selected_reference_ids.filter((id): id is string => typeof id === "string")
+        : [];
+      setSelectedReferenceIds(restoredIds.filter(id => references.some(reference => reference.reference_id === id)));
+      setEditingBriefSaved(false);
+      setEditingPlan(null);
+      setTranscriptionJobId(null);
+      setTranscript("");
+      setApprovedSuggestions([]);
+      setRejectedSuggestions([]);
+      setModifiedSuggestions([]);
+      setModifiedRanges({});
+      setRenderedVideo(null);
+      setStatus("Project settings restored. Re-import the source video and run transcription/planning to rebuild its working session.");
+    } catch (error) {
+      setStatus(error instanceof Error ? `Snapshot restore failed: ${error.message}` : "Snapshot restore failed.");
+    }
+  }
+
   async function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
@@ -734,10 +795,23 @@ if (renderingVideo || savingApprovedEdits) return;
           <button
             className="save-btn"
             onClick={saveProjectSnapshot}
-            title="Download project settings, source metadata and editing review decisions"
+            title="Download project settings and AI Director configuration"
           >
             Save Project Snapshot
           </button>
+          <label className="save-btn" style={{ cursor: "pointer" }} title="Restore project settings from a CreatorStudio snapshot">
+            Restore Settings
+            <input
+              type="file"
+              accept=".json,.creatorstudio.json,application/json"
+              hidden
+              onChange={event => {
+                const file = event.target.files?.[0];
+                if (file) void restoreProjectSnapshot(file);
+                event.target.value = "";
+              }}
+            />
+          </label>
           <button
             className="export-btn"
             onClick={() => navigateTo("Export")}
