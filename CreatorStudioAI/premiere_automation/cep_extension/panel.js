@@ -18,6 +18,7 @@
   var premiereConnected = false;
   var projectIsAutoSave = false;
   var approvedJobs = [];
+  var buildInProgress = false;
 
   function showFailure(reason) {
     premiereConnected = false;
@@ -42,6 +43,7 @@
     buildButton.disabled = !(
       premiereConnected &&
       !projectIsAutoSave &&
+      !buildInProgress &&
       job &&
       job.pending_count === 0
     );
@@ -252,12 +254,13 @@
 
   function buildApprovedTimeline() {
     var job = selectedJob();
-    if (!job || !premiereConnected || projectIsAutoSave) return;
+    if (!job || !premiereConnected || projectIsAutoSave || buildInProgress) return;
     if (job.pending_count !== 0) {
       renderSelectedJob();
       return;
     }
 
+    buildInProgress = true;
     buildButton.disabled = true;
     buildButton.textContent = "Preparing approved edit…";
     planMessage.textContent = "Loading the saved approval manifest and checking source timing…";
@@ -313,7 +316,10 @@
         "Expected duration: " + manifest.kept_duration_seconds + " seconds\n\n" +
         "Existing sequences and source media will not be removed. Premiere will add subclips and save the project.";
       if (!window.confirm(summary)) {
+        buildInProgress = false;
         planMessage.textContent = "Timeline build cancelled. No sequence was created.";
+        buildButton.textContent = "Build Approved Timeline";
+        updateBuildState();
         return;
       }
 
@@ -336,6 +342,7 @@
 
       planMessage.textContent = "Premiere is creating the new sequence from the approved source ranges. Please do not close Premiere.";
       window.CreatorStudioCEP.evalScript(script, function (raw) {
+        buildInProgress = false;
         buildButton.textContent = "Build Approved Timeline";
         updateBuildState();
 
@@ -369,6 +376,7 @@
         planMessage.textContent = "Premiere returned an unexpected response: " + String(raw);
       });
     }).catch(function (error) {
+      buildInProgress = false;
       planMessage.textContent = "Could not prepare the approved edit: " +
         (error && error.message ? error.message : String(error));
       buildButton.textContent = "Build Approved Timeline";
