@@ -1937,6 +1937,12 @@ def save_studio_project(request: StudioProjectSaveRequest):
     snapshot = request.snapshot
     if snapshot.get("format") != "creatorstudio-project-snapshot" or snapshot.get("schema_version") != 1:
         raise HTTPException(status_code=422, detail="Unsupported CreatorStudio project snapshot")
+    try:
+        snapshot_size = len(json.dumps(snapshot, ensure_ascii=False).encode("utf-8"))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=422, detail="Project snapshot contains unsupported data")
+    if snapshot_size > 2 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Project snapshot exceeds the 2 MB limit")
     project_id = str(uuid.uuid4())
     record = {
         "project_id": project_id,
