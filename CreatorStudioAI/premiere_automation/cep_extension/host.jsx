@@ -118,17 +118,44 @@ $._CreatorStudioAI._normalizePath = function (pathValue) {
         .toLowerCase();
 };
 
+/* Resolve imported media without relying on ProjectItem.type being a string.
+   Premiere versions/typings have exposed this enum inconsistently (string vs number).
+   Prefer Premiere's native path search, then verify an exact normalized path; retain
+   recursive traversal as a compatibility fallback. */
 $._CreatorStudioAI._findProjectItem = function (bin, targetPath, depth) {
     if (!bin || depth > 20) {
         return null;
     }
 
+    var normalizedTarget = $._CreatorStudioAI._normalizePath(targetPath);
+
     try {
-        if (bin.type === "CLIP" || bin.type === "FILE") {
+        if (typeof bin.findItemsMatchingMediaPath === "function") {
+            var matches = bin.findItemsMatchingMediaPath(targetPath, 1);
+            if (matches && typeof matches.length === "number") {
+                for (var m = 0; m < matches.length; m++) {
+                    var matchedPath = "";
+                    try {
+                        if (matches[m] && typeof matches[m].getMediaPath === "function") {
+                            matchedPath = matches[m].getMediaPath();
+                        }
+                    } catch (matchedPathError) {}
+                    if (matchedPath &&
+                        $._CreatorStudioAI._normalizePath(matchedPath) === normalizedTarget) {
+                        return matches[m];
+                    }
+                }
+            }
+        }
+    } catch (nativeSearchError) {}
+
+    /* Fallback: inspect every project item. Do not gate getMediaPath() on type. */
+    try {
+        if (typeof bin.getMediaPath === "function") {
             var mediaPath = "";
             try { mediaPath = bin.getMediaPath(); } catch (mediaPathError) {}
-            if (mediaPath && $._CreatorStudioAI._normalizePath(mediaPath) ===
-                $._CreatorStudioAI._normalizePath(targetPath)) {
+            if (mediaPath &&
+                $._CreatorStudioAI._normalizePath(mediaPath) === normalizedTarget) {
                 return bin;
             }
         }

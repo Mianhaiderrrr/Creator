@@ -18,7 +18,7 @@ function createHarness(options = {}) {
   const rootItem = { children: rootChildren };
   Object.defineProperty(rootItem.children, "numItems", { get: () => rootChildren.length });
   const projectItem = {
-    type: "CLIP",
+    type: options.numericProjectItemType ? 1 : "CLIP",
     name: "sample.mp4",
     getMediaPath: () => sourcePath,
     createSubClip: (...args) => {
@@ -135,6 +135,13 @@ assert.equal(successHarness.subclipCalls.length, 2);
 assert.deepEqual(successHarness.subclipCalls[0].slice(1), ["0", "254016000000", 1, 1, 1]);
 assert.equal(successHarness.sequenceCreationCalls, 1);
 assert.equal(successHarness.saveCalls, 1);
+
+const numericTypeHarness = createHarness({ numericProjectItemType: true, expectedClipCount: 2 });
+assert.match(
+  numericTypeHarness.host.buildApprovedSequence(payload()),
+  /^BUILT\\n/,
+  "project item lookup must work when Premiere exposes ProjectItem.type as a number"
+);
 
 const activeMismatch = createHarness({ activeSequenceMismatch: true })
   .host.buildApprovedSequence(payload());
