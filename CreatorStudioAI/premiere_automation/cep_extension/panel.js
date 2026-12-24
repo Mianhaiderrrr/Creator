@@ -291,8 +291,8 @@
 
       var previousEnd = null;
       manifest.kept_ranges.forEach(function (range, index) {
-        if (!range || !/^\\d+$/.test(String(range.start_ticks)) ||
-            !/^\\d+$/.test(String(range.end_ticks))) {
+        if (!range || !/^\d+$/.test(String(range.start_ticks)) ||
+            !/^\d+$/.test(String(range.end_ticks))) {
           throw new Error("Timeline segment " + (index + 1) + " has invalid Premiere tick values.");
         }
         var startTicks = Number(range.start_ticks);
