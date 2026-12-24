@@ -174,12 +174,12 @@ assert.match(saveFailure, /^CREATED_SAVE_WARNING\n/);
 
 const subclipFailureHarness = createHarness({ subclipFailsAt: 2 });
 const subclipFailure = subclipFailureHarness.host.buildApprovedSequence(payload());
-assert.match(subclipFailure, /^ERROR\n/);
+assert.match(subclipFailure, /^FAILED_PARTIAL\n1\n/);
 assert.equal(subclipFailureHarness.sequenceCreationCalls, 0);
 
 const sequenceFailureHarness = createHarness({ sequenceFails: true });
 const sequenceFailure = sequenceFailureHarness.host.buildApprovedSequence(payload());
-assert.match(sequenceFailure, /^ERROR\n/);
+assert.match(sequenceFailure, /^FAILED_PARTIAL\n2\n/);
 assert.equal(sequenceFailureHarness.saveCalls, 0);
 
 const missingSource = createHarness({ sourceMissing: true })
